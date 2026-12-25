@@ -28,12 +28,14 @@
   <p class="hint" id="calHint"></p>
  </details>
  <div class="desk">
-  <div class="acts"><button type="button" id="fill" hidden>เติมเฉพาะที่ขาด</button><button type="button" id="solve">จัดเวรให้</button><button type="button" class="small" id="undo" disabled>ย้อนกลับ</button><button type="button" class="small" id="toLine">คัดลอกลงไลน์</button><button type="button" class="small quiet" id="clear">ล้างเวรเดือนนี้</button></div>
+  <div class="acts"><button type="button" id="fill" hidden>เติมเฉพาะที่ขาด</button><button type="button" id="solve">จัดเวรให้</button><button type="button" class="small" id="undo" disabled>ย้อนกลับ</button><button type="button" class="small" id="toLine">คัดลอกลงไลน์</button></div>
   <div id="status" role="status" aria-live="polite"></div>
   <ul id="issues"></ul>
+  <div id="diff" role="status" hidden></div>
   <div class="brushes"><span class="lab" id="brushL">เลือกก่อน แล้วกดช่องในตาราง</span><div id="brush" role="radiogroup" aria-labelledby="brushL"></div></div>
   <div class="scroll" id="scroll" tabindex="-1"><table id="grid"></table></div>
   <p class="hint legend" id="legend"></p>
+  <div><button type="button" class="small quiet" id="clear">ล้างเวรเดือนนี้</button></div>
   <div id="keep0" hidden><p id="keepT"></p><button type="button" class="small" data-backup>บันทึกไฟล์สำรอง</button></div>
  </div>
 </section>
@@ -51,9 +53,8 @@
 <form id="form" novalidate autocomplete="off">
 <p id="line" hidden><a id="lineLink" href="#">เปิดในเบราว์เซอร์</a></p>
 <fieldset><legend><span class="plate">เอกสาร</span></legend>
- <div class="f" role="radiogroup" aria-labelledby="d1"><span class="lab" id="d1">ก่อนเริ่มเดือน</span><div class="types pair"><label><input type="radio" name="doc" value="roster" checked>ตารางเวร</label><label><input type="radio" name="doc" value="ask">ขออนุมัติและคำสั่ง</label></div></div>
- <div class="f" role="radiogroup" aria-labelledby="d2"><span class="lab" id="d2">สิ้นเดือน <span class="opt">แก้ตารางให้ตรงกับที่มาจริงก่อน</span></span><div class="types trio"><label><input type="radio" name="doc" value="sign">บัญชีลงเวลา</label><label><input type="radio" name="doc" value="pay">หลักฐานจ่ายเงิน</label><label><input type="radio" name="doc" value="claim">ขอเบิกเงิน</label></div></div>
- <div class="types one"><label><input type="radio" name="doc" value="all">ทั้งชุด 5 อย่างในไฟล์เดียว</label></div>
+ <div class="f" role="radiogroup" aria-labelledby="d1"><span class="lab" id="d1">ก่อนเริ่มเดือน</span><div class="types pair"><label><input type="radio" name="doc" value="roster" checked>ตารางเวร</label><label><input type="radio" name="doc" value="ask">ขออนุมัติและคำสั่ง</label></div><div class="types one"><label><input type="radio" name="doc" value="pre">ทั้งชุดก่อนเริ่มเดือน</label></div></div>
+ <div class="f" role="radiogroup" aria-labelledby="d2"><span class="lab" id="d2">สิ้นเดือน <span class="opt">แก้ตารางให้ตรงกับที่มาจริงก่อน</span></span><div class="types trio"><label><input type="radio" name="doc" value="sign">บัญชีลงเวลา</label><label><input type="radio" name="doc" value="pay">หลักฐานจ่ายเงิน</label><label><input type="radio" name="doc" value="claim">ขอเบิกเงิน</label></div><div class="types one"><label><input type="radio" name="doc" value="post">ทั้งชุดสิ้นเดือน</label></div></div>
 </fieldset>
 <fieldset><legend><span class="plate">ของใคร</span></legend><div class="types trio" id="sets" role="radiogroup" aria-label="ของใคร"></div></fieldset>
 <div id="docWarn" class="notice warn" role="status" hidden></div>

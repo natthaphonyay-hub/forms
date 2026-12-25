@@ -119,14 +119,16 @@ function claimPage(full){return squeeze(full,lh=>{const A=PAY(),{m,y:Y,last}=mNa
  signBox(195,s,216,'',val('rev'),val('revPos'),{lh,z:16});return signBox(425,s,232,'',val('dir'),[val('dir1'),val('dir2')],{lh,z:16})})}
 
 /* ---------- รวมหน้า ---------- */
-const NAMES={roster:'ตารางเวร',ask:'ขออนุมัติและคำสั่งโอที',sign:'บัญชีลงเวลาโอที',pay:'หลักฐานจ่ายเงินโอที',claim:'ขอเบิกเงินโอที',all:'เอกสารโอทีทั้งชุด'};
+const NAMES={roster:'ตารางเวร',ask:'ขออนุมัติและคำสั่งโอที',sign:'บัญชีลงเวลาโอที',pay:'หลักฐานจ่ายเงินโอที',claim:'ขอเบิกเงินโอที',pre:'เอกสารโอทีก่อนเริ่มเดือน',post:'เอกสารโอทีสิ้นเดือน'};
 const MAKE={
  roster:()=>{const c=chunk(crew(),19);return c.map((l,i)=>[NAMES.roster,f=>rosterPage(f,l,i*19+1,i+1,c.length)])},
  ask:()=>[['บันทึกขออนุมัติ',askPage],['คำสั่งโรงพยาบาล',orderPage]],
  sign:()=>{const c=signPages();return c.map((l,i)=>['บัญชีลงเวลา',f=>signPage(f,l,i+1,c.length)])},
  pay:()=>{const c=payPages();let sum=0,n=0;return c.map((l,i)=>{const a=sum,b=n;sum+=l.reduce((s,r)=>s+r.amount,0);n+=new Set(l.map(r=>r.pid)).size;return['หลักฐานจ่ายเงิน',f=>payPage(f,l,i+1,c.length,a,b)]})},
  claim:()=>[['บันทึกขอเบิก',claimPage]]};
-MAKE.all=()=>['roster','ask','sign','pay','claim'].flatMap(k=>MAKE[k]());
+/* ใบก่อนเริ่มเดือนกับใบสิ้นเดือนไม่รวมไฟล์เดียวกัน เพราะใบสิ้นเดือนรับรองว่ามาทำงานจริงแล้ว */
+const PACK={pre:['roster','ask'],post:['sign','pay','claim']},parts=()=>PACK[DOC()]||[DOC()],has=(...k)=>parts().some(x=>k.includes(x));
+for(const k in PACK)MAKE[k]=()=>PACK[k].flatMap(x=>MAKE[x]());
 const LIST=()=>(MAKE[DOC()]||MAKE.roster)(),PAGES=()=>LIST().length;
 function draw(full,page=cur){const l=LIST(),p=l[Math.min(page,l.length)-1];return p[1](full)}
 function flip(){const l=LIST();if(cur>l.length)cur=l.length;el('flipT').textContent='หน้า '+cur+' จาก '+l.length+' '+l[cur-1][0];el('prev').disabled=cur<2;el('next').disabled=cur>=l.length}
@@ -134,14 +136,16 @@ const moreText=()=>(val('sup')||'ยังไม่ใส่ผู้ควบ�
 const setName=()=>{const s=BK().sets.find(x=>x.id===SET());return s?s.name:'ทุกคน'};
 const pdfName=()=>NAMES[DOC()]+'_'+BK().name+'_'+setName()+'_'+YM();
 /* เรื่องที่ต้องรู้ก่อนพิมพ์ ไม่ห้ามบันทึก แต่ยอดเงินที่คิดไม่ครบจะเว้นว่าง ไม่ใส่ยอดผิด */
-function docWarnings(){const b=BK(),ym=YM(),n=Core.shorts(b),W=[],all=Core.team(b,ym).filter(p=>Core.hasDuty(b,ym,p.id)),d=DOC(),who=a=>a.map(i=>n[i.id||i]).join(', ');
+function docWarnings(){const b=BK(),ym=YM(),n=Core.shorts(b),W=[],all=Core.team(b,ym).filter(p=>Core.hasDuty(b,ym,p.id)),who=a=>a.map(i=>n[i.id||i]).join(', ');
  if(!all.length)W.push(['เดือนนี้ยังไม่ได้จัดเวร ใบจึงว่าง','roster','ไปที่ ตารางเวร']);else{const no=all.filter(p=>!b.sets.some(s=>s.id===Core.setOf(p,ym)));if(no.length&&SET())W.push(['ยังไม่ได้เลือกชุดเบิกของ '+who(no)+' จึงไม่อยู่ในใบนี้','people','ไปเลือกที่ คนและเงิน']);
-  if(['pay','claim','all'].includes(d)){const m=PAY().missing;if(m.length)W.push(['ยังไม่ได้ใส่อัตราเงินของ '+(m.length>6?m.length+' คน':who(m))+' ใบจึงเว้นยอดเงินไว้','people','ไปใส่ที่ คนและเงิน'])}
+  /* ใบที่รับรองว่ามาทำงานจริง พิมพ์ก่อนถึงวันเวรไม่ได้ · บัญชีลงเวลาแบบเว้นให้เขียนเอง พิมพ์เตรียมไว้ได้ */
+  if(has('pay','claim')||has('sign')&&el('clock').checked){const t=iso0(),D=[...new Set(crew().flatMap(p=>dutyDays(p.id)))].filter(x=>Core.iso(ym,x)>=t).sort((a,z)=>a-z),z=D.at(-1);if(D.length)W.push('อย่าเพิ่งพิมพ์ไปเซ็น ยังเหลือเวรอีก '+D.length+' วัน วันสุดท้าย '+Core.DAY[Core.dow(ym,z)]+'ที่ '+z+' '+Core.monthName(ym)+' ใบนี้รับรองว่ามาทำงานจริงแล้ว')}
+  if(has('pay','claim')){const m=PAY().missing;if(m.length)W.push(['ยังไม่ได้ใส่อัตราเงินของ '+(m.length>6?m.length+' คน':who(m))+' ใบจึงเว้นยอดเงินไว้','people','ไปใส่ที่ คนและเงิน'])}
   /* เวรทับวันลาและเวรในวันที่ปิด เตือนทุกใบ เพราะใบลงเวลากับใบจ่ายเงินนับเวรนั้นด้วย เรื่องอื่นเตือนเฉพาะใบก่อนเริ่มเดือน */
-  const k=Core.check(b,ym).filter(x=>['leave','closed'].includes(x.k)||['roster','ask','all'].includes(d)&&(Core.BROKEN.includes(x.k)||x.k==='empty'||x.k==='short'&&!Core.done(b,ym,x.d,iso0())));if(k.length)W.push(['ตารางเดือนนี้ยังมีเรื่องค้าง '+k.length+' เรื่อง','roster','ไปดูที่ ตารางเวร'])}
- if(['sup','rev','dir'].some(k=>d!=='sign'&&!(d==='pay'&&k==='dir')&&Core.fake(val(k))))W.push('ผู้ลงนามยังเป็นชื่อสมมติ ใส่ชื่อจริงที่ ผู้ลงนามและหัวกระดาษ');
+  const k=Core.check(b,ym).filter(x=>['leave','closed'].includes(x.k)||has('roster','ask')&&(Core.BROKEN.includes(x.k)||x.k==='empty'||x.k==='short'&&!Core.done(b,ym,x.d,iso0())));if(k.length)W.push(['ตารางเดือนนี้ยังมีเรื่องค้าง '+k.length+' เรื่อง','roster','ไปดูที่ ตารางเวร'])}
+ if(['sup','rev','dir'].some(k=>has(...(k==='dir'?['roster','ask','claim']:['roster','ask','pay','claim']))&&Core.fake(val(k))))W.push('ผู้ลงนามยังเป็นชื่อสมมติ ใส่ชื่อจริงที่ ผู้ลงนามและหัวกระดาษ');
  return W}
-function sync(){const d=DOC(),need=x=>d==='all'||x.dataset.for.split(' ').includes(d);let any=false;for(const x of document.querySelectorAll('[data-for]')){x.hidden=!need(x);any=any||!x.hidden}el('nums').hidden=!any;el('clockF').hidden=!['sign','all'].includes(d);
+function sync(){const need=x=>has(...x.dataset.for.split(' '));let any=false;for(const x of document.querySelectorAll('[data-for]')){x.hidden=!need(x);any=any||!x.hidden}el('nums').hidden=!any;el('clockF').hidden=!has('sign');
  for(const k of['askDate','orderDate','claimDate'])el(k+'T').textContent=thai(el(k).value,true);el('orderNoT').textContent='พิมพ์เฉพาะเลข ปีเติมให้ตามวันที่ของคำสั่ง';
  warn();clearTimeout(tight);tight=setTimeout(()=>warn(tooLong()),350);moreNow();flip()}
 let tight;
@@ -151,7 +155,7 @@ function tooLong(){if(el('v-docs').hidden)return[];const o=[];LIST().forEach(([n
 function check(){clearTimeout(timer);
  if(!crew().length){el('msg').textContent='ยังไม่มีเวรของ '+setName()+' ในเดือนนี้ จัดเวรก่อนที่ ตารางเวร';return false}
  /* จำเลขและวันที่ที่ลงใบไป พิมพ์ซ้ำสิ้นเดือนจะได้ตรงกับใบแรก · เลขคำสั่งที่หยิบมาจาก ทุกคน ไม่จดซ้ำ แก้ที่นั่นแล้วใบทีละชุดตามกัน */
- const s=store(),A=shared();for(const k of FIELD){const i=el(k);if(i.value&&i.value!==A[k]&&!i.closest('[data-for]').hidden)s[k]=i.value}App.save();
+ const s=store(),A=shared();for(const k of FIELD){const i=el(k);if(i.value&&i.value!==A[k]&&!i.closest('[data-for]').hidden)s[k]=i.value}if(has('roster','ask'))App.sent();App.save();
  el('msg').textContent='';return true}
 const store=()=>{const b=BK(),m=Core.ensure(b,YM()),k=SET()||'all';return m.doc[k]||(m.doc[k]={})};
 /* เลขคำสั่งที่ใส่ตอนเลือก ทุกคน ใช้กับใบทีละชุดด้วย ถ้าชุดนั้นยังไม่ได้ใส่เอง */
@@ -163,7 +167,7 @@ function load(){const s={...store()},A=shared();for(const k in A)if(!s[k]&&A[k])
 form.addEventListener('focusout',e=>{const t=e.target,y=t.type==='date'?+t.value.slice(0,4):0;if(y>0&&y<100){t.value=String(1957+y)+t.value.slice(4);t.dispatchEvent(new Event('input',{bubbles:true}))}});
 form.addEventListener('input',e=>{const t=e.target;if(t.name==='doc'){cur=1}else if(t.name==='set'){cur=1;load()}else if(FIELD.includes(t.id)){store()[t.id]=t.value;App.save()}else if(SIGN.includes(t.id)){BK().sign[t.id]=t.value;App.save()}el('msg').textContent='';sync();redraw()});
 const turn=d=>{cur+=d;flip();draw()};el('prev').addEventListener('click',()=>turn(-1));el('next').addEventListener('click',()=>turn(1));
-const Docs={show(){const b=BK(),was=SET(),fac=b.kind==='factory';for(const v of['ask','claim','all']){const i=document.querySelector('[name=doc][value='+v+']');i.closest('label').hidden=!fac;if(!fac&&i.checked)document.querySelector('[name=doc][value=roster]').checked=true}
+const Docs={show(){const b=BK(),was=SET(),fac=b.kind==='factory';for(const v of['ask','claim','pre','post']){const i=document.querySelector('[name=doc][value='+v+']');i.closest('label').hidden=!fac;if(!fac&&i.checked)document.querySelector('[name=doc][value=roster]').checked=true}
  const sets=[{id:'',name:'ทุกคน'},...(b.sets.length>1?b.sets:[])];el('sets').innerHTML=sets.map((s,i)=>'<label><input type="radio" name="set" value="'+esc(s.id)+'"'+((sets.some(x=>x.id===was)?s.id===was:!i)?' checked':'')+'>'+esc(s.name)+'</label>').join('');
  cur=1;load();sync();draw()}};
 window.Docs=Docs;boot();if(!el('v-docs').hidden)Docs.show();

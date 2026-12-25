@@ -56,6 +56,10 @@ button.small.quiet{background:none;border-color:var(--line);color:var(--ink);fon
 #issues li+li{border-top:1px solid var(--bar)}#issues li>div{min-width:0}#issues li button{flex:none}
 #issues .why{color:var(--mut);display:block;font-size:.94rem;line-height:1.5}
 #issues.many li:nth-child(n+5):not(.more){display:none}
+/* ใครมาแทนใคร และจุดบนช่องที่เพิ่งเปลี่ยน */
+#diff{padding:.7rem .95rem;border-radius:var(--r);background:var(--field);border:1px solid var(--soft)}#diff[hidden]{display:none}
+#diff ul{list-style:none;margin:.2rem 0 .6rem;padding:0;line-height:1.6}
+.cell.chg{position:relative}.cell.chg::before{content:"";position:absolute;left:4px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--pin);border:1.5px solid var(--s3)}
 /* แถบเลือกก่อนกดช่อง ติดบนจอ จะได้ไม่ต้องเลื่อนกลับไปเปลี่ยน */
 .brushes{position:sticky;top:0;z-index:5;background:var(--sheet);padding:.35rem 0 .45rem;margin-bottom:-.35rem}
 #brush{display:flex;flex-wrap:wrap;gap:.4rem}
@@ -144,7 +148,7 @@ button.small.quiet{background:none;border-color:var(--line);color:var(--ink);fon
 
 /* ---------- เอกสารโอที ---------- */
 .notice{border-radius:var(--r)}#docWarn{margin-bottom:1.25rem}#docWarn button{margin-top:.4rem}
-.types.one{grid-template-columns:minmax(0,1fr)}.types label{line-height:1.35;padding:.3rem .5rem;text-align:center}.types.pair label{text-align:left}
+.types.one{grid-template-columns:minmax(0,1fr);margin-top:.5rem}.types label{line-height:1.35;padding:.3rem .5rem;text-align:center}.types.pair label{text-align:left}
 
 /* ---------- ผลของการกดในตาราง ลอยล่างจอ ---------- */
 #toast{position:fixed;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;gap:.9rem;align-items:center;width:max-content;max-width:calc(100vw - 1.5rem);padding:.45rem .5rem .45rem 1rem;border-radius:var(--r);background:var(--s3);color:#fff;box-shadow:0 8px 28px rgb(11 35 38/.35)}
@@ -153,7 +157,7 @@ button.small.quiet{background:none;border-color:var(--line);color:var(--ink);fon
 /* ---------- กล่องถาม ---------- */
 dialog{border:0;border-radius:14px;padding:1.4rem;max-width:min(30rem,100vw - 2rem);background:var(--field);color:var(--ink);box-shadow:0 18px 50px rgb(11 35 38/.35)}
 dialog::backdrop{background:rgb(11 35 38/.45)}
-dialog h2{margin:0;font-size:1.25rem}dialog p{margin:.5rem 0 1.1rem}dialog .acts{justify-content:flex-end}dialog .acts button{width:auto;min-width:7rem;min-height:46px;font-size:1rem}
+dialog h2{margin:0;font-size:1.25rem}dialog p{margin:.5rem 0 1.1rem}dialog .acts{justify-content:flex-end}dialog .acts.acts button{width:auto;min-width:7rem;min-height:46px;font-size:1rem}
 
 /* แคบกว่านี้ ปฏิทินข้างตารางทำให้ 5 เสาร์ไม่พอดีจอ */
 @media(min-width:1060px){

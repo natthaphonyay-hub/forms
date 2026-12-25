@@ -69,6 +69,11 @@ const hasDuty=(b,ym,pid)=>Object.keys(month(b,ym).duty[pid]||{}).length>0;
 /* คนที่อยู่ในตารางเดือนนั้น: คนที่ยังขึ้นเวรอยู่ กับคนที่มีเวรจดไว้แล้ว */
 const team=(b,ym)=>b.people.filter(p=>active(p,ym)||hasDuty(b,ym,p.id));
 
+/* ---------- เทียบกับตารางเดิม ---------- */
+/* ใครเข้าใครออกแต่ละวัน เทียบเวรตอนนี้กับ old (เวรชุดก่อน รูปเดียวกับ duty) · ref ของเดือน = {duty, sent} ตารางที่ส่งให้ทีมแล้ว (sent) หรือที่จัดครั้งล่าสุด */
+function diff(b,ym,old){const o=[],now=month(b,ym).duty,at1=(x,p,d)=>(x[p.id]||{})[d],codes=[...new Set([...at(b,ym).shifts.map(s=>s.code),...[now,old].flatMap(x=>b.people.flatMap(p=>Object.values(x[p.id]||{})))])];
+ for(let d=1;d<=daysIn(ym);d++)for(const code of codes)for(const g of b.groups){const P=b.people.filter(p=>p.group===g.id),a=P.filter(p=>at1(now,p,d)===code&&at1(old,p,d)!==code).map(p=>p.id),z=P.filter(p=>at1(old,p,d)===code&&at1(now,p,d)!==code).map(p=>p.id);if(a.length||z.length)o.push({d,code,g:g.id,in:a,out:z})}return o}
+
 /* ---------- นับเวร ---------- */
 function count(b,ym,pid){const o={all:0};for(const s of at(b,ym).shifts)o[s.code]=0;const x=month(b,ym).duty[pid]||{};for(const d in x){if(+d>daysIn(ym))continue;o.all++;o[x[d]]=(o[x[d]]||0)+1}return o}
 /* ยอดสะสมในปีงบ รวมเดือนนี้ */
@@ -204,4 +209,4 @@ function pharmacy(){return{kind:'pharmacy',name:'เภสัช',unit:'กล�
  setup:[{from:'',shifts:[{code:'ช',name:'เช้าวันหยุด',start:'08:00',end:'16:00',pay:'day',auto:[0,6],hol:true,need:{ph:2}},{code:'บ',name:'บ่าย',start:'16:00',end:'00:00',pay:'day',auto:[0,1,2,3,4,5,6],hol:true,need:{ph:1}},{code:'ด',name:'ดึก',start:'00:00',end:'08:00',pay:'day',auto:[0,1,2,3,4,5,6],hol:true,need:{ph:1}}],
  rules:{maxRun:0,workweek:false,minRest:8,maxNight:2,sunVol:false}}],people:[1,2,3,4,5,6,7].map(i=>person({id:'t'+i,name:'เภสัชกร '+i+' สมมติ',pos:'เภสัชกร',group:'ph',set:'staff'})),months:{}}}
 
-return{MONTH,DAY,DAY2,HOLIDAYS,HOL_FROM,HOL_TO,HOL_GUESS,daysIn,dow,iso,addMonth,monthName,fiscal,fiscalBefore,month,ensure,at,edit,holiday,isOff,openOn,openDays,shift,need,duty,wish,pinned,span,hours,isNight,bare,fake,shorts,active,hasDuty,team,count,total,carry,regular,works,check,BROKEN,blockedBy,why,problem,apply,rateOf,setRate,setOf,setSet,gaps,fillGaps,done,clash,pay,person,newId,factory,pharmacy}});
+return{MONTH,DAY,DAY2,HOLIDAYS,HOL_FROM,HOL_TO,HOL_GUESS,daysIn,dow,iso,addMonth,monthName,fiscal,fiscalBefore,month,ensure,at,edit,holiday,isOff,openOn,openDays,shift,need,duty,wish,pinned,span,hours,isNight,bare,fake,shorts,active,hasDuty,team,diff,count,total,carry,regular,works,check,BROKEN,blockedBy,why,problem,apply,rateOf,setRate,setOf,setSet,gaps,fillGaps,done,clash,pay,person,newId,factory,pharmacy}});
