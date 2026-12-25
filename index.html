@@ -4,35 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#6b2d5c">
+<meta name="theme-color" content="#00636b">
 <meta name="description" content="สารบัญแบบเอกสาร กรอกแล้วบันทึกเป็น PDF ได้เลย">
 <meta property="og:title" content="แบบเอกสารกรอกง่าย">
 <meta property="og:description" content="เลือกเอกสาร กรอก แล้วบันทึกเป็น PDF">
 <title>แบบเอกสารกรอกง่าย</title>
-<style>
-:root{--bg:#efeaee;--ink:#2a1a26;--soft:#5f4d5a;--line:#86727f;--accent:#6b2d5c;--tint:#f0e0eb}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Thai","Leelawadee UI",Thonburi,sans-serif}
-header{background:var(--accent);color:#fff}
-header>div,main{max-width:760px;margin:0 auto;padding:20px}
-h1{font-size:24px;line-height:1.4;margin:0}
-header p{margin:4px 0 0}
-h2{font-size:18px;margin:8px 0 10px}
-ul{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:10px}
-li a{display:block;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;color:var(--ink);text-decoration:none}
-li a:hover{background:var(--tint);border-color:var(--accent)}
-li b{display:block;font-size:18px;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
-a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.note{color:var(--soft);margin:0}
-</style>
+<link rel="icon" type="image/svg+xml" href="chicken-kit.svg">
+<link rel="preload" as="image" href="chicken-kit-clear.svg">
+<link rel="stylesheet" href="theme.css?v=8">
 </head>
-<body>
-<header><div><h1>แบบเอกสารกรอกง่าย</h1><p>เลือกเอกสาร กรอก บันทึก PDF แล้วพิมพ์ไปเซ็น</p></div></header>
+<body class="home">
+<script src="loader.js?v=1"></script>
+<header><div><h1>แบบเอกสารกรอกง่าย</h1><p>เลือกเอกสาร กรอก บันทึก PDF แล้วพิมพ์ไปเซ็น</p></div><img class="logo" src="chicken-kit-clear.svg" width="96" height="96" alt="โลโก้ไก่ขาวถือเข็มฉีดยาและแคปซูล"></header>
 <main>
 <!-- เพิ่มเอกสารใหม่: ทำโฟลเดอร์ใหม่ที่มี index.html แล้วเพิ่ม <li> ใต้หมวดที่ตรง -->
 <h2>งานบุคคล</h2>
 <ul>
-<li><a href="leave-holiday/index.html"><b>แบบรับรองการมอบหมายงาน <span style="white-space:nowrap">(ลาคร่อมวันหยุด)</span></b>แนบใบลา เมื่อลาก่อนหรือหลังวันหยุดให้หยุดต่อเนื่องกัน</a></li>
+<li><a href="leave-holiday/index.html"><b>แบบรับรองการมอบหมายงาน <span class="nb">(ลาคร่อมวันหยุด)</span></b>แนบใบลา เมื่อลาก่อนหรือหลังวันหยุดให้หยุดต่อเนื่องกัน</a></li>
 </ul>
 <p class="note">ข้อมูลที่กรอกไม่ถูกส่งหรือเก็บไว้ส่วนกลาง</p>
 </main>

@@ -4,91 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#6b2d5c">
+<meta name="theme-color" content="#00636b">
 <meta name="description" content="กรอกแล้วบันทึกเป็น PDF ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง">
 <meta property="og:title" content="แบบรับรองการมอบหมายงาน (ลาคร่อมวันหยุด)">
 <meta property="og:description" content="กรอกแล้วบันทึกเป็น PDF">
 <title>แบบรับรองการมอบหมายงาน (ลาคร่อมวันหยุด)</title>
-<style>
-@font-face{font-family:"Form";font-weight:400;src:url(../fonts/THSarabunNew.ttf)}
-@font-face{font-family:"Form";font-weight:700;src:url(../fonts/THSarabunNew-Bold.ttf)}
-:root{--bg:#efeaee;--ink:#2a1a26;--soft:#5f4d5a;--line:#86727f;--accent:#6b2d5c;--tint:#f0e0eb}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Thai","Leelawadee UI",Thonburi,sans-serif}
-header{background:var(--accent);color:#fff;padding:14px 20px}
-h1{font-size:20px;line-height:1.4;margin:0}
-.back{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-underline-offset:3px}
-.back:focus-visible{outline-color:#fff}
-header{padding-top:4px!important}
-header p{margin:2px 0 0;font-size:15px}
-.wrap{max-width:1240px;margin:0 auto;padding:20px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
-fieldset{border:0;padding:0;margin:0 0 24px;min-width:0}
-legend{font-weight:700;font-size:18px;padding:0;margin-bottom:8px}
-.f{margin-bottom:14px;min-width:0}
-.two{display:grid;gap:0 14px;grid-template-columns:repeat(2,minmax(0,1fr))}
-label,.lab{display:block;font-weight:600;margin-bottom:4px}
-input:not([type=radio]):not([type=checkbox]),textarea{width:100%;min-height:46px;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:9px 11px}
-textarea{resize:vertical}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-[aria-invalid=true]{border:2px solid #b3261e!important}
-.err{color:#a31d16;font-size:15px;margin:4px 0 0}
-.err:empty,.hint:empty{display:none}
-.hint{color:var(--soft);font-size:15px;margin:4px 0 0}
-.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.types label{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;margin:0;background:#fff;border:1px solid var(--line);border-radius:6px;cursor:pointer;font-weight:400}
-.types label:has(:checked){background:var(--tint);border:2px solid var(--accent);font-weight:700}
-input[type=radio],input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px;margin:0;flex:none}
-.check{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400;margin:0}
-details{margin-bottom:18px}
-summary{cursor:pointer;font-weight:600;min-height:44px;padding:9px 0}
-.act{display:flex;gap:10px}
-button{font:inherit;font-weight:700;min-height:48px;border-radius:6px;padding:8px 18px;cursor:pointer;border:2px solid var(--accent);background:#fff;color:var(--accent)}
-.act button{flex:1}
-button.main{background:var(--accent);color:#fff}
-#msg{margin:10px 0 0;min-height:26px;font-weight:600}
-.notice{background:#fff4d6;border:1px solid #8a6a12;border-radius:6px;padding:10px 12px;margin:0 0 18px;color:#3d2f05}
-.notice a{color:inherit;font-weight:700}
-.paper h2{font-size:18px;margin:0 0 8px}
-canvas{display:block;width:100%;height:auto;aspect-ratio:210/297;background:#fff;border:1px solid var(--line)}
-@media(min-width:960px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}.paper{position:sticky;top:16px}.paper canvas{width:min(100%,calc((100vh - 90px)*210/297))}}
-@page{size:A4 portrait;margin:0}
-/* พิมพ์: ย่อทั้งใบให้พอดีหน้ากระดาษจริง ไม่ว่าเครื่องตั้ง A4 หรือ Letter มีขอบหรือไม่มี */
-@media print{
- .safari canvas{display:none!important}
- .safari #pimg{display:block!important;width:190mm;height:auto;margin:0 auto}
- .safari,.safari body,.safari .wrap,.safari .paper{height:auto!important}
- html,body{background:#fff;margin:0}
- header,form,.paper h2{display:none!important}
- .wrap{display:block;padding:0;margin:0;max-width:none}
- .paper{position:static}
- html,body,.wrap,.paper{height:100%!important}
- .paper canvas{width:100%;max-width:210mm;height:99.5%;max-height:296.5mm;aspect-ratio:auto;object-fit:contain;margin:0 auto;border:0}
-}
-</style>
+<link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
+<link rel="preload" as="image" href="../chicken-kit-clear.svg">
+<link rel="stylesheet" href="../theme.css?v=8">
 </head>
 <body>
-<header><a class="back" href="../index.html">← สารบัญเอกสาร</a><h1>แบบรับรองการมอบหมายงาน <span style="white-space:nowrap">(ลาคร่อมวันหยุด)</span></h1><p>กรอก บันทึก PDF แล้วพิมพ์ไปเซ็น เว็บนี้ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง</p></header>
+<script src="../loader.js?v=1"></script>
+<header><a class="back" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>สารบัญเอกสาร</a><h1>แบบรับรองการมอบหมายงาน <span class="nb">(ลาคร่อมวันหยุด)</span></h1><p>กรอก บันทึก PDF แล้วพิมพ์ไปเซ็น เว็บนี้ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง</p><img class="logo" src="../chicken-kit-clear.svg" width="96" height="96" alt="โลโก้ไก่ขาวถือเข็มฉีดยาและแคปซูล"></header>
 <main class="wrap">
 <form id="form" novalidate autocomplete="on">
 <p class="notice" id="line" hidden>เปิดจากแอป LINE อาจบันทึก PDF ไม่ได้ <a id="lineLink" href="#">เปิดในเบราว์เซอร์</a></p>
-<fieldset><legend>ผู้ขอลา</legend>
+<fieldset><legend><span class="plate">ผู้ขอลา</span></legend>
  <div class="f"><label for="fullname">คำนำหน้า ชื่อ สกุล</label><input id="fullname" autocomplete="name"><p class="hint">เช่น นางสาวใจดี มีสุข</p></div>
  <div>
  <div class="f"><label for="position">ตำแหน่ง</label><input id="position"></div>
- <div class="f"><label for="unit">กลุ่มงาน/หน่วยงาน</label><input id="unit" list="units"><datalist id="units"><option value="การแพทย์แผนไทยและการแพทย์ทางเลือก"></datalist></div>
+ <div class="f"><label for="unit">กลุ่มงาน/หน่วยงาน</label><textarea id="unit" rows="1"></textarea><p class="hint">เช่น การแพทย์แผนไทยและการแพทย์ทางเลือก</p></div>
  </div>
 </fieldset>
-<fieldset><legend>การลา</legend>
+<fieldset><legend><span class="plate">การลา</span></legend>
  <div class="f" role="radiogroup" aria-labelledby="tl"><span class="lab" id="tl">ประเภท</span><div class="types" id="types">
   <label><input type="radio" name="kind" value="0" id="kind">ลาป่วย</label><label><input type="radio" name="kind" value="1">ลากิจ</label><label><input type="radio" name="kind" value="2">ลาพักผ่อน</label></div></div>
  <div class="two">
  <div class="f"><label for="from">ตั้งแต่วันที่</label><input type="date" id="from"><p class="hint" id="fromTh"></p></div>
  <div class="f"><label for="to">ถึงวันที่</label><input type="date" id="to"><p class="hint" id="toTh"></p></div>
  </div>
- <div class="f"><label for="days">รวมกี่วันทำการ</label><input id="days" inputmode="decimal"><p class="hint" id="daysHint" aria-live="polite">เลือกวันลาแล้วเว็บนับให้ แก้เองได้</p></div>
+ <div id="dateWarn" class="notice warn" role="status" hidden></div>
+ <div id="strip" aria-live="polite"></div>
+ <p class="hint" id="daysHint" aria-live="polite">เลือกวันลาแล้วเว็บนับวันให้</p>
+ <button type="button" class="small" id="daysBtn" aria-expanded="false" aria-controls="daysF" hidden>ลาครึ่งวัน หรือแก้จำนวนวัน</button>
+ <div class="f" id="daysF" hidden><label for="days">รวมกี่วันทำการ</label><input id="days" inputmode="decimal"></div>
  <div class="f"><label for="reason">เนื่องจาก</label><input id="reason"></div>
 </fieldset>
-<fieldset><legend>งานที่มอบหมายและผู้แทน</legend>
+<fieldset><legend><span class="plate">งานที่มอบหมายและผู้แทน</span></legend>
  <div class="f"><label for="work">งานที่มอบหมาย / เวรที่ต้องปฏิบัติแทน</label><textarea id="work" rows="2"></textarea></div>
  <div class="f"><label for="sub">คำนำหน้า ชื่อ สกุล ผู้ปฏิบัติงานแทน</label><input id="sub"></div>
  <div class="f"><label for="subpos">ตำแหน่งผู้ปฏิบัติงานแทน</label><input id="subpos"></div>
@@ -100,13 +52,11 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:210/297;background:#fff
  <div class="f"><label for="dir2">ตำแหน่งผู้บังคับบัญชา บรรทัดที่ 2</label><input id="dir2"></div>
  <div class="f"><label for="signed">วันที่เซ็นของผู้ขอลาและผู้แทน (เว้นว่างไว้เขียนเองได้)</label><input type="date" id="signed"><p class="hint" id="signedTh"></p></div>
 </details>
-<label class="check"><input type="checkbox" id="keep" checked>จำชื่อ ตำแหน่ง กลุ่มงาน และหัวหน้าไว้ในเครื่องนี้</label>
-<p class="hint" style="margin:0 0 16px">เครื่องที่ใช้ร่วมกันหลายคน ให้เอาเครื่องหมายออก ชื่อที่จำไว้จะถูกลบทันที</p>
-<div class="act"><button type="submit" class="main" id="pdf">บันทึก PDF</button></div>
-<p id="msg" role="status"></p>
-<p class="hint">หน้านี้ช่วยกรอกแบบแนบใบลาเท่านั้น ยังต้องยื่นใบลาตามขั้นตอนปกติ</p>
+<div class="keep"><label class="check"><input type="checkbox" id="keep" checked>จำชื่อ ตำแหน่ง กลุ่มงาน และหัวหน้าไว้ในเครื่องนี้</label>
+<p class="hint">เครื่องที่ใช้ร่วมกันหลายคน ให้เอาเครื่องหมายออก ชื่อที่จำไว้จะถูกลบทันที</p>
+</div>
 </form>
-<section class="paper" aria-label="ตัวอย่างใบจริง"><h2>ตัวอย่างใบจริง</h2><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างแบบรับรองการมอบหมายงานตามที่กรอก"></canvas><img id="pimg" alt="" hidden></section>
+<section class="paper" aria-label="ตัวอย่างใบจริง"><h2><span class="plate">ตัวอย่างใบจริง</span></h2><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างแบบรับรองการมอบหมายงานตามที่กรอก"></canvas><div class="save"><div id="dateWarn2" class="notice warn" hidden></div><button type="submit" form="form" id="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>บันทึก PDF</button><p id="msg" role="status"></p><p class="hint">หน้านี้ช่วยกรอกแบบแนบใบลาเท่านั้น ยังต้องยื่นใบลาตามขั้นตอนปกติ</p></div></section>
 </main>
 <script>
 'use strict';
@@ -124,21 +74,56 @@ const kind=()=>{const r=document.querySelector('[name=kind]:checked');return r?+
 
 function countDays(a,b){let n=0;const skipped=[];for(let d=utc(a);d<=utc(b);d.setUTCDate(d.getUTCDate()+1)){const k=d.toISOString().slice(0,10),w=d.getUTCDay();if(w===0||w===6)continue;if(HOLIDAYS[k]){skipped.push(d.getUTCDate()+' '+MONTHS[d.getUTCMonth()]+' '+HOLIDAYS[k]);continue}n++}return{n,skipped}}
 let daysEdited=false,toAuto=true,dirty=false;
+/* ช่องจำนวนวันซ่อนไว้ เปิดเมื่อกดปุ่ม เมื่อค่าผิด หรือเมื่อช่วงยาวจนไม่มีแถบวัน */
+function openDays(on){el('daysF').hidden=!on;el('daysBtn').setAttribute('aria-expanded',on)}
 function updateDays(){
  const a=el('from').value,b=el('to').value,h=el('daysHint');
- if(!a||!b||b<a||(utc(b)-utc(a))/864e5>366){el('days').value='';h.textContent='เลือกวันลาแล้วเว็บนับให้ แก้เองได้';return}
+ if(!a||!b||b<a||(utc(b)-utc(a))/864e5>366){el('days').value='';h.textContent='เลือกวันลาแล้วเว็บนับวันให้';el('daysBtn').hidden=true;openDays(false);return}
+ el('daysBtn').hidden=false;if((utc(b)-utc(a))/864e5>31)openDays(true);
  const r=countDays(a,b),old=el('days').value;el('days').value=r.n;
- let t=(daysEdited&&old&&old!==String(r.n)?'วันลาเปลี่ยน เว็บนับใหม่แทน '+old+' ที่แก้ไว้ ':'')+'เว็บนับให้โดยไม่นับเสาร์อาทิตย์'+(r.skipped.length?' และ '+r.skipped.join(', '):'')+' แก้เองได้';
+ let t=(daysEdited&&old&&old!==String(r.n)?'วันลาเปลี่ยน เว็บนับใหม่แทน '+old+' ที่แก้ไว้ ':'')+'เว็บนับให้โดยไม่นับเสาร์อาทิตย์'+(r.skipped.length?' และ '+r.skipped.join(', '):'')+'';
  if(a<HOL_FROM||b>HOL_TO)t+=' (ช่วงนี้ยังไม่มีตารางวันหยุดราชการครบ โปรดตรวจจำนวนวันเอง)';
  else if(b.slice(0,4)===UNCONFIRMED_YEAR)t+=' (วันหยุดปี 2570 ยังไม่ใช่ฉบับ ครม. ประกาศ โปรดตรวจจำนวนวันอีกครั้ง)';
  h.textContent=t}
 
+
+/* ---------- วันหยุดและคำเตือนวันที่ (เตือนอย่างเดียว ไม่ห้ามบันทึก ยกเว้นวันสุดท้ายมาก่อนวันแรก) ---------- */
+const step=(s,n)=>{const d=utc(s);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const off=s=>[0,6].includes(utc(s).getUTCDay())||!!HOLIDAYS[s];
+function dateWarnings(){
+ const a=el('from').value,b=el('to').value,w=[];
+ if(!a||a<'2020')return w;
+ const n=new Date(),today=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+ if(a<today)w.push('วันแรกที่ลาผ่านมาแล้ว ('+thai(a)+') ถ้าไม่ได้ลาย้อนหลัง โปรดแก้วันที่');
+ if(!b||b<a||(utc(b)-utc(a))/864e5>366)return w;
+ let work=0,hol=off(step(a,-1))||off(step(b,1));
+ for(let d=a;d<=b;d=step(d,1))off(d)?hol=true:work++;
+ if(!work)w.push('วันที่เลือกเป็นวันหยุดทั้งหมด ไม่มีวันทำการที่ต้องลา โปรดตรวจวันที่');
+ else if(!hol)w.push('วันลานี้ไม่ติดวันหยุด แบบนี้ใช้กับการลาก่อนหรือหลังวันหยุด โปรดตรวจวันที่'+(a<HOL_FROM||b>HOL_TO?' (เว็บยังไม่มีตารางวันหยุดราชการครบในช่วงนี้)':''));
+ return w}
+function warnDates(){
+ const w=dateWarnings();
+ for(const id of['dateWarn','dateWarn2']){const x=el(id);x.hidden=!w.length;x.replaceChildren(...w.map(m=>{const p=document.createElement('p');p.textContent=m;return p}))}
+ const a=el('from').value,b=el('to').value;if(a>='2020'&&b>='2020'&&b<a)setErr('to','วันสุดท้ายต้องไม่มาก่อนวันแรก')}
+
+/* ---------- แถบวันลา ---------- */
+function drawStrip(){
+ const box=el('strip'),a=el('from').value,b=el('to').value;box.textContent='';
+ if(!a||!b||b<a||(utc(b)-utc(a))/864e5>31)return;
+ let s=a,e=b;for(let i=0;i<10&&off(step(s,-1));i++)s=step(s,-1);for(let i=0;i<10&&off(step(e,1));i++)e=step(e,1);
+ const ol=document.createElement('ol');let n=0,leave=0;
+ for(let d=s;d<=e;d=step(d,1)){const o=off(d),x=utc(d),li=document.createElement('li'),num=document.createElement('b');n++;if(!o)leave++;
+  li.className=o?'off':'leave';num.textContent=x.getUTCDate();li.append(['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'][x.getUTCDay()],num,o?'หยุด':'ลา');if(HOLIDAYS[d])li.title=HOLIDAYS[d];ol.append(li)}
+ const p=document.createElement('p');p.textContent='หยุดต่อเนื่อง '+n+' วัน ใช้วันลา '+(arNum(val('days'))||leave)+' วันทำการ';box.append(p,ol)}
+
 /* ---------- วาดใบ (หน่วย pt บน A4) ใช้ภาพเดียวกันทั้งตัวอย่าง พิมพ์ และ PDF ---------- */
 const cv=el('c'),g=cv.getContext('2d',{alpha:false}),L=56.7,R=538.6;
 const font=(z,b)=>{g.font=(b?'700 ':'400 ')+z+'px Form'};
-const width=(t,z=16,b)=>{font(z,b);return g.measureText(t).width};
+/* ตัวเลขทุกตัวในใบเป็นเลขไทย แปลงตอนวาด ช่องกรอกพิมพ์เลขแบบไหนก็ได้ */
+const thNum=t=>String(t).replace(/[0-9]/g,c=>'๐๑๒๓๔๕๖๗๘๙'[c]),arNum=t=>t.replace(/[๐-๙]/g,c=>'๐๑๒๓๔๕๖๗๘๙'.indexOf(c));
+const width=(t,z=16,b)=>{font(z,b);return g.measureText(thNum(t)).width};
 let overflow=new Set();
-function ink(t,x,y,o={}){font(o.z||16,o.b);g.textAlign=o.a||'left';g.fillText(t,x,y)}
+function ink(t,x,y,o={}){font(o.z||16,o.b);g.textAlign=o.a||'left';g.fillText(thNum(t),x,y)}
 function dots(x1,x2,y){g.save();g.lineWidth=.9;g.setLineDash([.9,1.5]);g.beginPath();g.moveTo(x1,y+4.8);g.lineTo(x2,y+4.8);g.stroke();g.restore()}
 function fit(t,max,min=11){let z=16;while(z>min&&width(t,z)>max)z-=.5;return{z,ok:width(t,z)<=max}}
 function field(id,t,x1,x2,y){dots(x1,x2,y);if(!t)return;const f=fit(t,x2-x1-6);if(!f.ok)overflow.add(id);ink(t,x1+4,y,{z:f.z})}
@@ -196,9 +181,10 @@ function check(){
  if(kind()<0)e.kind='เลือกประเภทการลา';
  const a=el('from').value,b=el('to').value;if(a&&b&&b<a)e.to='วันสุดท้ายต้องไม่มาก่อนวันแรก';
  for(const k of ['from','to'])if(!e[k]&&(+el(k).value.slice(0,4)<2020||+el(k).value.slice(0,4)>2100))e[k]='ปีไม่ถูกต้อง โปรดเลือกวันใหม่';
- const d=val('days');if(d&&!(/^\d+(\.5)?$/.test(d)&&+d>0))e.days='กรอกเป็นตัวเลขมากกว่า 0 เช่น 3 หรือ 0.5';
+ const d=arNum(val('days'));if(d&&!(/^\d+(\.5)?$/.test(d)&&+d>0))e.days='กรอกเป็นตัวเลขมากกว่า 0 เช่น 3 หรือ 0.5';
  else if(d&&a&&b&&b>=a&&+d>(utc(b)-utc(a))/864e5+1)e.days='จำนวนวันมากกว่าช่วงวันที่เลือก';
  overflow.forEach(k=>{if(!e[k])e[k]='ข้อความยาวเกินช่องในใบ โปรดย่อให้สั้นลง'});
+ if(!a||!b||b<a)delete e.days;if(e.days)openDays(true);
  ALL.forEach(k=>setErr(k,e[k]));const bad=ALL.filter(k=>e[k]);
  if(bad.length){if(bad.some(k=>/^(head|dir)/.test(k)))el('more').open=true;el('msg').textContent='ยังไม่ครบหรือไม่ถูก '+bad.length+' ช่อง ดูข้อความสีแดงใต้ช่อง';el(bad[0]).focus();return false}
  el('msg').textContent='';return true}
@@ -228,21 +214,25 @@ function recall(){Object.entries(DIR).forEach(([k,v])=>el(k).value=v);try{el('ke
 const form=el('form');
 form.addEventListener('input',e=>{const id=e.target.name==='kind'?'kind':e.target.id;
  if(e.target.type==='date'&&+e.target.value.slice(0,4)>=2400)e.target.value=(+e.target.value.slice(0,4)-543)+e.target.value.slice(4);
- if(id==='from'||id==='to'){if(id==='to')toAuto=false;else if(toAuto||!el('to').value||el('to').value<el('from').value){el('to').value=el('from').value;toAuto=true}updateDays();daysEdited=false;['from','to','days'].forEach(k=>el(k+'-err')&&setErr(k))}
- if(id==='days')daysEdited=true;if(id!=='keep')dirty=true;el('msg').textContent='';
+ if(id==='from'||id==='to'){if(id==='to')toAuto=false;else if(toAuto||!el('to').value||el('to').value<el('from').value){el('to').value=el('from').value;toAuto=true}updateDays();drawStrip();daysEdited=false;['from','to','days'].forEach(k=>el(k+'-err')&&setErr(k))}
+ if(id==='days'){daysEdited=true;drawStrip()}if(id!=='keep')dirty=true;el('msg').textContent='';
  if(id==='signed')el('signedTh').textContent=thai(el('signed').value,1);
  el('fromTh').textContent=thai(el('from').value,1);el('toTh').textContent=thai(el('to').value,1);
- if(el(id+'-err'))setErr(id);if(id==='keep')remember();redraw()});
+ if(el(id+'-err'))setErr(id);if(id==='from'||id==='to')warnDates();if(id==='keep')remember();redraw()});
+el('daysBtn').addEventListener('click',()=>{const on=el('daysF').hidden;openDays(on);if(on){el('days').focus();el('days').select()}});
 form.addEventListener('submit',e=>{e.preventDefault();if(check()){remember();dirty=false;savePdf()}});
 /* Safari พิมพ์หน้าเว็บนี้ออกมาเป็นหน้าว่าง (พบ 2026-12-25) จึงไม่มีปุ่มพิมพ์ ให้พิมพ์จาก PDF */
 const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),SAFARI=!IOS&&/Safari\//.test(UA)&&!/Chrome|Chromium|Edg|Firefox/.test(UA);
 /* กด Command + P ที่หน้านี้เองใน Safari: ใช้ภาพที่เตรียมไว้แทน canvas */
-if(IOS||SAFARI){document.documentElement.classList.add('safari');const im=el('pimg');let pt;const prep=()=>{draw(true);im.src=cv.toDataURL('image/jpeg',.92);draw()};
+if(IOS||SAFARI){document.documentElement.classList.add('safari');const im=new Image();im.id='pimg';im.alt='';im.hidden=true;cv.after(im);let pt;const prep=()=>{draw(true);im.src=cv.toDataURL('image/jpeg',.92);draw()};
  form.addEventListener('input',()=>{clearTimeout(pt);pt=setTimeout(prep,500)});document.fonts.ready.then(()=>setTimeout(prep,300))}
 if(!IOS&&!SAFARI){addEventListener('beforeprint',()=>{clearTimeout(timer);draw(true)});addEventListener('afterprint',()=>draw())}addEventListener('resize',redraw);
 form.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.preventDefault()});
 addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
 if(/\bLine\//.test(navigator.userAgent)&&location.protocol.startsWith('http')){const u=new URL(location.href);u.searchParams.set('openExternalBrowser','1');el('lineLink').href=u;el('line').hidden=false}
+/* ช่องกลุ่มงานตัดบรรทัดบนจอได้ แต่ค่าต้องเป็นบรรทัดเดียว */
+el('unit').addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});el('unit').addEventListener('input',e=>{if(/\n/.test(e.target.value))e.target.value=e.target.value.replace(/\s*\n\s*/g,' ')},true);
+{const pa=document.querySelector('.paper');new ResizeObserver(()=>pa.style.setProperty('--h',pa.offsetHeight+'px')).observe(pa)}
 recall();draw();Promise.all([document.fonts.load('400 16px Form','ก'),document.fonts.load('700 16px Form','ก')]).then(()=>draw());
 </script>
 </body></html>
