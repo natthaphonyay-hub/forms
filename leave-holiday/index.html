@@ -54,6 +54,9 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:210/297;background:#fff
 @page{size:A4 portrait;margin:0}
 /* พิมพ์: ย่อทั้งใบให้พอดีหน้ากระดาษจริง ไม่ว่าเครื่องตั้ง A4 หรือ Letter มีขอบหรือไม่มี */
 @media print{
+ .safari canvas{display:none!important}
+ .safari #pimg{display:block!important;width:190mm;height:auto;margin:0 auto}
+ .safari,.safari body,.safari .wrap,.safari .paper{height:auto!important}
  html,body{background:#fff;margin:0}
  header,form,.paper h2{display:none!important}
  .wrap{display:block;padding:0;margin:0;max-width:none}
@@ -103,7 +106,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:210/297;background:#fff
 <p id="msg" role="status"></p>
 <p class="hint">หน้านี้ช่วยกรอกแบบแนบใบลาเท่านั้น ยังต้องยื่นใบลาตามขั้นตอนปกติ</p>
 </form>
-<section class="paper" aria-label="ตัวอย่างใบจริง"><h2>ตัวอย่างใบจริง</h2><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างแบบรับรองการมอบหมายงานตามที่กรอก"></canvas></section>
+<section class="paper" aria-label="ตัวอย่างใบจริง"><h2>ตัวอย่างใบจริง</h2><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างแบบรับรองการมอบหมายงานตามที่กรอก"></canvas><img id="pimg" alt="" hidden></section>
 </main>
 <script>
 'use strict';
@@ -231,8 +234,18 @@ form.addEventListener('input',e=>{const id=e.target.name==='kind'?'kind':e.targe
  el('fromTh').textContent=thai(el('from').value,1);el('toTh').textContent=thai(el('to').value,1);
  if(el(id+'-err'))setErr(id);if(id==='keep')remember();redraw()});
 form.addEventListener('submit',e=>{e.preventDefault();if(check()){remember();dirty=false;savePdf()}});
-el('print').addEventListener('click',()=>{if(check()){remember();dirty=false;draw(true);window.print()}});
-addEventListener('beforeprint',()=>{clearTimeout(timer);draw(true)});addEventListener('afterprint',()=>draw());addEventListener('resize',redraw);
+/* Safari พิมพ์หน้าเว็บนี้ออกมาเป็นหน้าว่าง (พบ 2026-12-25) จึงพิมพ์จาก PDF แทน */
+const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),SAFARI=!IOS&&/Safari\//.test(UA)&&!/Chrome|Chromium|Edg|Firefox/.test(UA);
+function printPdf(){
+ if(IOS){savePdf();return}
+ const u=URL.createObjectURL(makePdf()),w=window.open(u,'_blank');
+ if(!w){URL.revokeObjectURL(u);savePdf();return}
+ el('msg').textContent='เปิดใบเป็น PDF ในแท็บใหม่แล้ว กด Command + P ที่แท็บนั้นเพื่อพิมพ์'}
+el('print').addEventListener('click',()=>{if(!check())return;remember();dirty=false;if(IOS||SAFARI)printPdf();else{draw(true);window.print()}});
+/* กด Command + P ที่หน้านี้เองใน Safari: ใช้ภาพที่เตรียมไว้แทน canvas */
+if(IOS||SAFARI){document.documentElement.classList.add('safari');const im=el('pimg');let pt;const prep=()=>{draw(true);im.src=cv.toDataURL('image/jpeg',.92);draw()};
+ form.addEventListener('input',()=>{clearTimeout(pt);pt=setTimeout(prep,500)});document.fonts.ready.then(()=>setTimeout(prep,300))}
+if(!IOS&&!SAFARI){addEventListener('beforeprint',()=>{clearTimeout(timer);draw(true)});addEventListener('afterprint',()=>draw())}addEventListener('resize',redraw);
 form.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.preventDefault()});
 addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
 if(/\bLine\//.test(navigator.userAgent)&&location.protocol.startsWith('http')){const u=new URL(location.href);u.searchParams.set('openExternalBrowser','1');el('lineLink').href=u;el('line').hidden=false}
