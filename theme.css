@@ -139,6 +139,8 @@ form .row{display:grid;gap:.4rem .6rem;grid-template-columns:minmax(0,1fr) auto;
 form .spell{display:grid;gap:.6rem .9rem;border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem .9rem}
 .spell h3{margin:0;font-size:1rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem;min-height:44px}
 .spell h3 button{font-size:.94rem}
+/* ช่องที่มีปุ่มลบต่อท้าย */
+.with{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:.5rem}.with button{width:46px;min-height:46px;padding:0;margin:0;background:var(--field);color:var(--p);border:1px solid var(--line)}.with button:hover{background:var(--soft-p)}
 /* กล่องช่วงงานแบบกระชับ: จอกว้าง 2 แถว มือถือ 3 แถว (12 คอลัมน์ย่อย เรียง ประเภท ชื่อ จังหวัด ระดับ ตั้งแต่ ถึง รวม) */
 form .spell{gap:.3rem;padding:.55rem .8rem .7rem}.spell h3{min-height:0}.spell h3 button{border:0;background:none;text-decoration:underline;text-underline-offset:3px;padding:0 .3rem;margin:-.45rem -.3rem -.45rem 0}
 .spell h3{gap:.2rem .7rem}.spell h3>span:first-child{white-space:nowrap}.spell .line{flex:1;min-width:0;font-weight:400;line-height:1.35}.spell h3 button{flex:none}.spell.shut{padding:.45rem .8rem}.spell.shut .sg{display:none}.spell.shut h3{min-height:30px}
@@ -178,3 +180,6 @@ form .now{margin:0;min-height:46px;display:flex;align-items:center;font-weight:6
  html,body,.wrap,.paper{height:100%!important}
  .paper canvas{width:100%;max-width:210mm;height:99.5%;max-height:296.5mm;aspect-ratio:auto;object-fit:contain;margin:0 auto;border:0}
 }
+
+/* ปุ่มบันทึกคู่ PDF และ Word */
+.saves{display:grid;grid-template-columns:3fr 2fr;gap:.6rem}.saves button{padding-inline:.6rem}.save #word{background:var(--field);color:#a33a00;border:2px solid #b54100}.save #word:hover{background:#fff1e8}

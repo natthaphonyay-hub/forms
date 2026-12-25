@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#00636b">
-<meta name="description" content="กรอกแล้วบันทึกเป็น PDF ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง">
+<meta name="description" content="กรอกแล้วบันทึกเป็น PDF หรือ Word ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง">
 <meta property="og:title" content="แบบรับรองการมอบหมายงาน (ลาคร่อมวันหยุด)">
-<meta property="og:description" content="กรอกแล้วบันทึกเป็น PDF">
+<meta property="og:description" content="กรอกแล้วบันทึกเป็น PDF หรือ Word">
 <title>แบบรับรองการมอบหมายงาน (ลาคร่อมวันหยุด)</title>
 <link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
 <link rel="preload" as="image" href="../chicken-kit-clear.svg">
-<link rel="stylesheet" href="../theme.css?v=19">
+<link rel="stylesheet" href="../theme.css?v=21">
 </head>
 <body>
 <script src="../loader.js?v=1"></script>
-<header><a class="back" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>สารบัญเอกสาร</a><h1>แบบรับรองการมอบหมายงาน <span class="nb">(ลาคร่อมวันหยุด)</span></h1><p>กรอก บันทึก PDF แล้วพิมพ์ไปเซ็น เว็บนี้ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง</p><img class="logo" src="../chicken-kit-clear.svg" width="96" height="96" alt="โลโก้ไก่ขาวถือเข็มฉีดยาและแคปซูล"></header>
+<header><a class="back" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>สารบัญเอกสาร</a><h1>แบบรับรองการมอบหมายงาน <span class="nb">(ลาคร่อมวันหยุด)</span></h1><p>กรอก บันทึก PDF หรือ Word แล้วพิมพ์ไปเซ็น เว็บนี้ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง</p><img class="logo" src="../chicken-kit-clear.svg" width="96" height="96" alt="โลโก้ไก่ขาวถือเข็มฉีดยาและแคปซูล"></header>
 <main class="wrap">
 <form id="form" novalidate autocomplete="on">
-<p class="notice" id="line" hidden>เปิดจากแอป LINE อาจบันทึก PDF ไม่ได้ <a id="lineLink" href="#">เปิดในเบราว์เซอร์</a></p>
+<p class="notice" id="line" hidden>เปิดจากแอป LINE อาจบันทึกไฟล์ไม่ได้ <a id="lineLink" href="#">เปิดในเบราว์เซอร์</a></p>
 <fieldset><legend><span class="plate">ผู้ขอลา</span></legend>
  <div class="g2">
  <div class="f"><label for="fullname">คำนำหน้า ชื่อ สกุล</label><input id="fullname" autocomplete="name"></div>
@@ -64,7 +64,7 @@
 </form>
 <section class="paper" aria-label="ตัวอย่างใบจริง"><h2><span class="plate">ตัวอย่างใบจริง</span></h2><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างแบบรับรองการมอบหมายงานตามที่กรอก"></canvas><div class="save"><div id="dateWarn2" class="notice warn" hidden></div><button type="submit" form="form" id="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>บันทึก PDF</button><p id="msg" role="status"></p><p class="hint">หน้านี้ช่วยกรอกแบบแนบใบลาเท่านั้น ยังต้องยื่นใบลาตามขั้นตอนปกติ</p></div></section>
 </main>
-<script src="../form.js?v=6"></script>
+<script src="../form.js?v=7"></script>
 <script>
 'use strict';
 /* ---------- วันหยุดราชการ: คัดจาก HR02 00-สถานะ.md เมื่อ 2026-12-25 แก้ปีใหม่ที่นี่ ---------- */
@@ -139,7 +139,7 @@ function draw(full){
  person(val('fullname'),A,y,W);person(val('sub'),B,y,W);nl();
  [[A,'position'],[B,'subpos']].forEach(([c,id])=>{const v=val(id),t='ตำแหน่ง '+(v||'..................................'),f=fit(t,W);if(!f.ok)overflow.add(id);ink(t,c,y,{a:'center',z:f.z})});nl();
  [A,B].forEach(c=>ink('วันที่ '+(thai(el('signed').value)||'..............................'),c,y,{a:'center'}));nl(.8);
- g.lineWidth=1.2;g.beginPath();g.moveTo(L-1,y);g.lineTo(R,y);g.stroke();y+=19;
+ note({k:'line',x1:L-1,y1:y,x2:R,y2:y,w:1.2});g.lineWidth=1.2;g.beginPath();g.moveTo(L-1,y);g.lineTo(R,y);g.stroke();y+=19;
  ink('ความเห็นของหัวหน้ากลุ่มงาน / หัวหน้าหน่วยงานต้นสังกัด',L,y,{b:1});nl(.9);
  box(L,y);ink('ได้ตรวจสอบแล้ว มีการจัดอัตรากำลัง/เวร ครอบคลุม ไม่เสียหายแก่ราชการ เห็นควรอนุญาต',L+12,y);nl(.9);
  box(L,y);ink('อื่น ๆ .........................................................................................................',L+12,y);nl(1.5);
@@ -174,4 +174,5 @@ el('daysBtn').addEventListener('click',()=>{const on=el('daysF').hidden;openDays
 const pdfName=()=>'แบบลาคร่อม_'+val('fullname')+'_'+thai(el('from').value);
 boot();
 </script>
+<script src="../word.js?v=1"></script>
 </body></html>

@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#4c0d99">
-<meta name="description" content="กรอกแล้วบันทึกเป็น PDF ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง">
+<meta name="description" content="กรอกแล้วบันทึกเป็น PDF หรือ Word ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง">
 <meta property="og:title" content="บันทึกข้อความ ชี้แจงไม่ได้ลงเวลา">
-<meta property="og:description" content="กรอกแล้วบันทึกเป็น PDF">
+<meta property="og:description" content="กรอกแล้วบันทึกเป็น PDF หรือ Word">
 <title>บันทึกข้อความ ชี้แจงไม่ได้ลงเวลา</title>
 <link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
 <link rel="preload" as="image" href="../chicken-kit-clear.svg">
-<link rel="stylesheet" href="../theme.css?v=19">
+<link rel="stylesheet" href="../theme.css?v=21">
 </head>
 <body>
 <script src="../loader.js?v=1"></script>
-<header><a class="back" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>สารบัญเอกสาร</a><h1>บันทึกข้อความ <span class="nb">ชี้แจงไม่ได้ลงเวลา</span></h1><p>กรอก บันทึก PDF แล้วพิมพ์ไปเซ็น เว็บนี้ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง</p><img class="logo" src="../chicken-kit-clear.svg" width="96" height="96" alt="โลโก้ไก่ขาวถือเข็มฉีดยาและแคปซูล"></header>
+<header><a class="back" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>สารบัญเอกสาร</a><h1>บันทึกข้อความ <span class="nb">ชี้แจงไม่ได้ลงเวลา</span></h1><p>กรอก บันทึก PDF หรือ Word แล้วพิมพ์ไปเซ็น เว็บนี้ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง</p><img class="logo" src="../chicken-kit-clear.svg" width="96" height="96" alt="โลโก้ไก่ขาวถือเข็มฉีดยาและแคปซูล"></header>
 <main class="wrap">
 <form id="form" novalidate autocomplete="on">
-<p class="notice" id="line" hidden>เปิดจากแอป LINE อาจบันทึก PDF ไม่ได้ <a id="lineLink" href="#">เปิดในเบราว์เซอร์</a></p>
+<p class="notice" id="line" hidden>เปิดจากแอป LINE อาจบันทึกไฟล์ไม่ได้ <a id="lineLink" href="#">เปิดในเบราว์เซอร์</a></p>
 <fieldset><legend><span class="plate">ผู้ชี้แจง</span></legend>
  <div class="g2">
  <div class="f"><label for="fullname">คำนำหน้า ชื่อ สกุล</label><input id="fullname" autocomplete="name"></div>
@@ -67,8 +67,8 @@
 </form>
 <section class="paper" aria-label="ตัวอย่างใบจริง"><h2><span class="plate">ตัวอย่างใบจริง</span></h2><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างบันทึกข้อความตามที่กรอก"></canvas><div class="save"><div id="warn2" class="notice warn" hidden></div><button type="submit" form="form" id="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>บันทึก PDF</button><p id="msg" role="status"></p><p class="hint">พิมพ์แล้วเซ็น ออกเลขหนังสือ และเสนอตามขั้นตอนปกติ</p></div></section>
 </main>
-<script src="../form.js?v=6"></script>
-<script src="../memo.js?v=2"></script>
+<script src="../form.js?v=7"></script>
+<script src="../memo.js?v=4"></script>
 <script>
 'use strict';
 const KEEP=['fullname','position','unit','office','noPrefix','selfKeep','head','headpos','headrole','dir','dir1','dir2'];
@@ -128,4 +128,5 @@ form.addEventListener('input',e=>{const id=e.target.name==='kind'?'kind':e.targe
 const pdfName=()=>'ชี้แจงลงเวลา_'+val('fullname')+'_'+MONTHS[el('month').value-1]+' '+el('year').value;
 boot();el('self').checked=el('selfKeep').value==='1';sync();draw();
 </script>
+<script src="../word.js?v=1"></script>
 </body></html>

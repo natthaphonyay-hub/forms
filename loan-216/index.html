@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#187815">
-<meta name="description" content="กรอกแล้วบันทึกเป็น PDF ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง">
+<meta name="description" content="กรอกแล้วบันทึกเป็น PDF หรือ Word ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง">
 <meta property="og:title" content="สัญญาการยืมเงิน แบบ 216">
-<meta property="og:description" content="กรอกแล้วบันทึกเป็น PDF">
+<meta property="og:description" content="กรอกแล้วบันทึกเป็น PDF หรือ Word">
 <title>สัญญาการยืมเงิน แบบ 216</title>
 <link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
 <link rel="preload" as="image" href="../chicken-kit-clear.svg">
-<link rel="stylesheet" href="../theme.css?v=19">
+<link rel="stylesheet" href="../theme.css?v=21">
 </head>
 <body>
 <script src="../loader.js?v=1"></script>
-<header><a class="back" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>สารบัญเอกสาร</a><h1>สัญญาการยืมเงิน <span class="nb">แบบ 216</span></h1><p>กรอก บันทึก PDF แล้วพิมพ์ไปเซ็น เว็บนี้ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง</p><img class="logo" src="../chicken-kit-clear.svg" width="96" height="96" alt="โลโก้ไก่ขาวถือเข็มฉีดยาและแคปซูล"></header>
+<header><a class="back" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>สารบัญเอกสาร</a><h1>สัญญาการยืมเงิน <span class="nb">แบบ 216</span></h1><p>กรอก บันทึก PDF หรือ Word แล้วพิมพ์ไปเซ็น เว็บนี้ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง</p><img class="logo" src="../chicken-kit-clear.svg" width="96" height="96" alt="โลโก้ไก่ขาวถือเข็มฉีดยาและแคปซูล"></header>
 <main class="wrap">
 <form id="form" novalidate autocomplete="on">
-<p class="notice" id="line" hidden>เปิดจากแอป LINE อาจบันทึก PDF ไม่ได้ <a id="lineLink" href="#">เปิดในเบราว์เซอร์</a></p>
+<p class="notice" id="line" hidden>เปิดจากแอป LINE อาจบันทึกไฟล์ไม่ได้ <a id="lineLink" href="#">เปิดในเบราว์เซอร์</a></p>
 <fieldset><legend><span class="plate">ผู้ยืม</span></legend>
  <div class="g2">
  <div class="f"><label for="fullname">คำนำหน้า ชื่อ สกุล</label><input id="fullname" autocomplete="name"></div>
@@ -73,7 +73,7 @@
 </form>
 <section class="paper" aria-label="ตัวอย่างใบจริง"><h2><span class="plate">ตัวอย่างใบจริง</span></h2><div class="types pages" role="radiogroup" aria-label="เลือกหน้าที่ดู"><label><input type="radio" name="view" value="1" checked>หน้าแรก</label><label><input type="radio" name="view" value="2">หน้าหลัง</label></div><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างสัญญาการยืมเงินตามที่กรอก"></canvas><div class="save"><button type="submit" form="form" id="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>บันทึก PDF</button><p id="msg" role="status"></p><p class="hint">PDF มีทั้งหน้าแรกและหน้าหลัง (ตารางส่งใช้เงินคืน) เลือกพิมพ์สองด้านจะได้แผ่นเดียว พิมพ์ 2 ชุดแล้วเซ็นผู้ยืม ช่องเลขที่ วันครบกำหนด และจำนวนวัน เว้นไว้ให้การเงิน</p></div></section>
 </main>
-<script src="../form.js?v=6"></script>
+<script src="../form.js?v=7"></script>
 <script src="../money.js?v=1"></script>
 <script>
 'use strict';
@@ -81,7 +81,7 @@ const KEEP=['fullname','position'],PAGES=2,MAX=5,Z=14.4; /* Z = ขนาดต�
 const moreText=()=>'ยื่นต่อ '+(val('to')||'ยังไม่ใส่')+' ยืมจาก '+(val('lender')||'ยังไม่ใส่');
 const ROWS=[1,2,3,4,5],shown=()=>ROWS.filter(i=>!el('row'+i).hidden),filled=()=>shown().filter(i=>val('item'+i)||val('amt'+i));
 const total=()=>filled().reduce((t,i)=>t+(satang('amt'+i)||0),0);
-const line=(x1,y1,x2,y2,w=1.6)=>{g.lineWidth=w;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()};
+const line=(x1,y1,x2,y2,w=1.6)=>{note({k:'line',x1,y1,x2,y2,w});g.lineWidth=w;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()};
 /* ข้อความในช่อง: ย่อตัวให้พอดี ยาวเกินจริงจึงเตือน */
 function put(id,t,x,y,max,o={}){let z=o.z||Z;while(z>10.5&&width(t,z,o.b)>max)z-=.3;if(id&&width(t,z,o.b)>max)overflow.add(id);ink(t,x,y,{...o,z})}
 const DOTS='........................................';
@@ -120,15 +120,22 @@ function draw(full,page=view()){
  T('ไปเป็นการถูกต้องแล้ว',X,q(695.5));T('ลายมือชื่อ',X,q(728.1));T('ผู้รับเงิน',317.5,q(728.1),{a:'right'});T('วันที่',322.6,q(728.1));
  return q(733.4)}
 function fitJob(t){for(let z=Z;z>=11;z-=.4){const L=[''];for(const p of pieces(t)){if(width(L.at(-1)+p,z)>306&&L.at(-1))L.push(p.trimStart());else L[L.length-1]+=p}if(L.length<=2&&L.every(x=>width(x,z)<=306))return{z,lines:L};if(z-.4<11){overflow.add('job');return{z,lines:L.slice(0,2)}}}}
+/* ตารางหน้าหลังในไฟล์ Word เป็นตารางจริง พิมพ์ลงช่องได้ */
+function backTable(C,left,h1,h2,rh){const W=(a,b)=>tw(C[b]-C[a]),cell=(a,b,t,o='')=>'<w:tc><w:tcPr><w:tcW w:w="'+W(a,b)+'" w:type="dxa"/>'+(b-a>1?'<w:gridSpan w:val="'+(b-a)+'"/>':'')+o+'<w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="'+tw(14)+'" w:lineRule="exact"/><w:jc w:val="center"/></w:pPr>'+(t?run(t,{z:12.6}):'')+'</w:p></w:tc>',row=(h,x)=>'<w:tr><w:trPr><w:trHeight w:val="'+tw(h)+'" w:hRule="exact"/></w:trPr>'+x+'</w:tr>',V='<w:vMerge w:val="restart"/>',v='<w:vMerge/>';
+ const side=(t,o)=>cell(5,7,t&&'ค้าง',o)+cell(7,8,t&&'ลายมือชื่อผู้รับ',o)+cell(8,9,t&&'ใบรับเลขที่',o),B=()=>['top','left','bottom','right','insideH','insideV'].map(k=>'<w:'+k+' w:val="single" w:sz="'+(k.startsWith('inside')?6:11)+'" w:space="0" w:color="000000"/>').join('');
+ return'<w:tbl><w:tblPr><w:tblW w:w="'+W(0,9)+'" w:type="dxa"/><w:tblInd w:w="'+tw(C[0]-left)+'" w:type="dxa"/><w:tblBorders>'+B()+'</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="20" w:type="dxa"/><w:right w:w="20" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+C.slice(1).map((x,i)=>'<w:gridCol w:w="'+W(i,i+1)+'"/>').join('')+'</w:tblGrid>'
+  +row(h1,cell(0,1,'ครั้งที่',V)+cell(1,2,'วันเดือนปี',V)+cell(2,5,'รายการส่งใช้')+side(1,V))+row(h2,cell(0,1,'',v)+cell(1,2,'',v)+cell(2,3,'เงินสดหรือใบสำคัญ')+cell(3,5,'จำนวนเงิน')+side(0,v))
+  +row(rh,C.slice(1).map((x,i)=>cell(i,i+1,'')).join('')).repeat(21)+'</w:tbl>'}
 /* หน้าที่ 2 รายการส่งใช้เงินคืน เป็นตารางเปล่าให้การเงินเขียน */
 function back(){
  const z=12.6,T=(t,x,y,o)=>ink(t,x,y,{z,...o}),C=[42.4,91.5,155,230.6,307,321,397.5,411.5,487,562.5],top=87,mid=108,h=140.3,bot=483.5,rh=(bot-h)/21;
  ink('แบบ 216',578.3,36.9,{z:Z,a:'right'});ink('รายการส่งใช้เงินคืน',303,75.6,{z:21.6,b:1,a:'center'});
+ if(REC)note({k:'table',y:top+1,top,bottom:bot,xml:left=>backTable(C,left,mid-top,h-mid,rh)});else{
  for(const y of[top,h,bot])line(C[0],y,C[9],y,1.4);line(C[2],mid,C[5],mid,1);
  for(let i=1;i<21;i++)line(C[0],h+i*rh,C[9],h+i*rh,.7);
  C.forEach((x,i)=>line(x,i===3?mid:i===4||i===6?h:top,x,bot,i===0||i===9?1.4:.8));
  const c=(t,a,b,y)=>T(t,(a+b)/2,y,{a:'center'});
- c('ครั้งที่',C[0],C[1],117);c('วันเดือนปี',C[1],C[2],117);c('รายการส่งใช้',C[2],C[5],101);c('เงินสดหรือใบสำคัญ',C[2],C[3],127.5);c('จำนวนเงิน',C[3],C[5],127.5);c('ค้าง',C[5],C[7],117);c('ลายมือชื่อผู้รับ',C[7],C[8],117);c('ใบรับเลขที่',C[8],C[9],117);
+ c('ครั้งที่',C[0],C[1],117);c('วันเดือนปี',C[1],C[2],117);c('รายการส่งใช้',C[2],C[5],101);c('เงินสดหรือใบสำคัญ',C[2],C[3],127.5);c('จำนวนเงิน',C[3],C[5],127.5);c('ค้าง',C[5],C[7],117);c('ลายมือชื่อผู้รับ',C[7],C[8],117);c('ใบรับเลขที่',C[8],C[9],117)}
  T('หมายเหตุ',49.9,512,{b:1});
  [['ยื่นต่อ ผู้อำนวยการกองคลัง หัวหน้ากองคลัง หัวหน้าแผนกคลัง หรือตำแหน่งอื่นใด ปฏิบัติงานเช่นเดียวกันแล้วแต่กรณี',512],['ให้ระบุชื่อส่วนราชการที่จ่ายเงินยืม',537],['ระบุวัตถุประสงค์ที่จะนำเงินยืมไปใช้จ่าย',562],['เสนอต่อผู้ที่มีอำนาจอนุมัติ',587]].forEach(([t,y],i)=>{T('('+(i+1)+')',142.1,y);T(t,157.4,y)});
  return bot}
@@ -153,4 +160,5 @@ form.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)r
 const pdfName=()=>'สัญญายืมเงิน_'+val('fullname')+'_'+money(total()).replace(/,|\.00$/g,'')+' บาท';
 boot();sync();
 </script>
+<script src="../word.js?v=1"></script>
 </body></html>

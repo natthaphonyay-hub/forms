@@ -20,8 +20,10 @@ const font=(z,b)=>{g.font=(b?'700 ':'400 ')+z+'px Form'};
 const thNum=t=>String(t).replace(/[0-9]/g,c=>'๐๑๒๓๔๕๖๗๘๙'[c]),arNum=t=>t.replace(/[๐-๙]/g,c=>'๐๑๒๓๔๕๖๗๘๙'.indexOf(c));
 const width=(t,z=16,b)=>{font(z,b);return g.measureText(thNum(t)).width};
 let overflow=new Set();
-function ink(t,x,y,o={}){font(o.z||16,o.b);g.textAlign=o.a||'left';g.fillText(thNum(t),x,y)}
-function dots(x1,x2,y){g.save();g.lineWidth=.9;g.setLineDash([.9,1.5]);g.beginPath();g.moveTo(x1,y+4.8);g.lineTo(x2,y+4.8);g.stroke();g.restore()}
+/* REC = รายการที่ word.js ใช้จดว่าใบมีอะไรตรงไหน ปกติเป็น null */
+let REC=null;const note=o=>{if(REC)REC.push(o)};
+function ink(t,x,y,o={}){if(REC){const w=width(t,o.z||16,o.b),l=o.a==='center'?x-w/2:o.a==='right'?x-w:x;note({k:'ink',t,x,y,z:o.z||16,b:o.b,a:o.a,l,r:l+w})}font(o.z||16,o.b);g.textAlign=o.a||'left';g.fillText(thNum(t),x,y)}
+function dots(x1,x2,y){note({k:'dots',l:x1,r:x2,y});g.save();g.lineWidth=.9;g.setLineDash([.9,1.5]);g.beginPath();g.moveTo(x1,y+4.8);g.lineTo(x2,y+4.8);g.stroke();g.restore()}
 function fit(t,max,min=11){let z=16;while(z>min&&width(t,z)>max)z-=.5;return{z,ok:width(t,z)<=max}}
 function field(id,t,x1,x2,y){dots(x1,x2,y);if(!t)return;const f=fit(t,x2-x1-6);if(!f.ok)overflow.add(id);ink(t,x1+4,y,{z:f.z})}
 function pieces(t){return typeof Intl!=='undefined'&&Intl.Segmenter?[...new Intl.Segmenter('th',{granularity:'word'}).segment(t)].map(s=>s.segment):t.split(/(?<= )/)}
@@ -30,7 +32,7 @@ function wrap(id,t,w1,w2){ // ไม่เกิน 2 บรรทัด
  for(let z=16;z>=12;z-=.5){const lines=[''];for(const p of pieces(t)){const max=(lines.length===1?w1:w2)-6;if(width(lines.at(-1)+p,z)>max&&lines.at(-1)){lines.push(p.trimStart())}else lines[lines.length-1]+=p}
   if(lines.length<=2&&lines.every((l,i)=>width(l,z)<=(i?w2:w1)-6))return{z,lines};
   if(z===12){overflow.add(id);return{z,lines:lines.slice(0,2)}}}}
-function box(x,y,on){g.lineWidth=.8;g.strokeRect(x,y-8,8,8);if(on){g.save();g.lineWidth=1.6;g.beginPath();g.moveTo(x+1.2,y-4.5);g.lineTo(x+3.6,y-1.4);g.lineTo(x+8.8,y-10);g.stroke();g.restore()}}
+function box(x,y,on){note({k:'box',l:x,r:x+10,y,on});g.lineWidth=.8;g.strokeRect(x,y-8,8,8);if(on){g.save();g.lineWidth=1.6;g.beginPath();g.moveTo(x+1.2,y-4.5);g.lineTo(x+3.6,y-1.4);g.lineTo(x+8.8,y-10);g.stroke();g.restore()}}
 function person(t,x,y,max){if(t){const f=fit('( '+t+' )',max);ink('( '+t+' )',x,y,{a:'center',z:f.z});return f.ok}ink('( ........................................ )',x,y,{a:'center'});return true}
 const FULL=2480;
 /* เตรียมกระดาษเปล่าก่อนวาดทุกครั้ง */
@@ -63,11 +65,14 @@ function makePdf(){
  return new Blob(out,{type:'application/pdf'})}
 async function savePdf(){
  if(pageCount()>3){el('msg').textContent='กำลังทำ PDF '+pageCount()+' ใบ';await new Promise(r=>setTimeout(r,60))}
- const name=pdfName().replace(/[\\/:*?"<>|\s]+/g,'-')+'.pdf',blob=makePdf(),file=new File([blob],name,{type:'application/pdf'});
+ return deliver(makePdf(),pdfName(),'pdf','PDF')}
+/* ส่งไฟล์ให้ผู้ใช้: มือถือเปิดหน้าต่างแชร์ คอมดาวน์โหลด ใช้ทั้ง PDF และ Word */
+async function deliver(blob,base,ext,kind){
+ const name=base.replace(/[\\/:*?"<>|\s]+/g,'-')+'.'+ext,file=new File([blob],name,{type:blob.type});
  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){
-  try{await navigator.share({files:[file]});el('msg').textContent='ส่งไฟล์ PDF ให้แล้ว';return}catch(e){if(e.name==='AbortError'){el('msg').textContent='ยังไม่ได้บันทึก กดบันทึก PDF อีกครั้งได้';return}}}
+  try{await navigator.share({files:[file]});el('msg').textContent='ส่งไฟล์ '+kind+' ให้แล้ว';return}catch(e){if(e.name==='AbortError'){el('msg').textContent='ยังไม่ได้บันทึก กดบันทึก '+kind+' อีกครั้งได้';return}}}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
- el('msg').textContent='บันทึก PDF แล้ว เปิดไฟล์ในโฟลเดอร์ดาวน์โหลดเพื่อพิมพ์ ชื่อ '+name}
+ el('msg').textContent='บันทึก '+kind+' แล้ว เปิดไฟล์ในโฟลเดอร์ดาวน์โหลดเพื่อ'+(ext==='pdf'?'พิมพ์':'แก้หรือพิมพ์')+' ชื่อ '+name}
 
 /* ---------- จำข้อมูลในเครื่อง (เก็บรวมทุกแบบ แบบหนึ่งไม่ลบช่องของอีกแบบ) ---------- */
 const stored=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return{}}};

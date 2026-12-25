@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#9b1179">
-<meta name="description" content="กรอกแล้วบันทึกเป็น PDF ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง">
+<meta name="description" content="กรอกแล้วบันทึกเป็น PDF หรือ Word ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง">
 <meta property="og:title" content="ใบขอรับเงินค่าตอบแทนเบี้ยเลี้ยงเหมาจ่าย (ฉ.11)">
-<meta property="og:description" content="กรอกแล้วบันทึกเป็น PDF">
+<meta property="og:description" content="กรอกแล้วบันทึกเป็น PDF หรือ Word">
 <title>ใบขอรับเงินค่าตอบแทนเบี้ยเลี้ยงเหมาจ่าย (ฉ.11)</title>
 <link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
 <link rel="preload" as="image" href="../chicken-kit-clear.svg">
-<link rel="stylesheet" href="../theme.css?v=19">
+<link rel="stylesheet" href="../theme.css?v=21">
 </head>
 <body>
 <script src="../loader.js?v=1"></script>
-<header><a class="back" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>สารบัญเอกสาร</a><h1>ใบขอรับเงินค่าตอบแทน เบี้ยเลี้ยงเหมาจ่าย <span class="nb">(ฉ.11)</span></h1><p>กรอก บันทึก PDF แล้วพิมพ์ไปเซ็น เว็บนี้ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง</p><img class="logo" src="../chicken-kit-clear.svg" width="96" height="96" alt="โลโก้ไก่ขาวถือเข็มฉีดยาและแคปซูล"></header>
+<header><a class="back" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>สารบัญเอกสาร</a><h1>ใบขอรับเงินค่าตอบแทน เบี้ยเลี้ยงเหมาจ่าย <span class="nb">(ฉ.11)</span></h1><p>กรอก บันทึก PDF หรือ Word แล้วพิมพ์ไปเซ็น เว็บนี้ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง</p><img class="logo" src="../chicken-kit-clear.svg" width="96" height="96" alt="โลโก้ไก่ขาวถือเข็มฉีดยาและแคปซูล"></header>
 <main class="wrap">
 <form id="form" novalidate autocomplete="on">
-<p class="notice" id="line" hidden>เปิดจากแอป LINE อาจบันทึก PDF ไม่ได้ <a id="lineLink" href="#">เปิดในเบราว์เซอร์</a></p>
+<p class="notice" id="line" hidden>เปิดจากแอป LINE อาจบันทึกไฟล์ไม่ได้ <a id="lineLink" href="#">เปิดในเบราว์เซอร์</a></p>
 <fieldset><legend><span class="plate">ผู้ขอรับเงิน</span></legend>
  <div class="g2">
  <div class="f"><label for="fullname">คำนำหน้า ชื่อ สกุล</label><input id="fullname" autocomplete="name"></div>
@@ -129,7 +129,7 @@
 </form>
 <section class="paper" aria-label="ตัวอย่างใบจริง"><h2><span class="plate">ตัวอย่างใบจริง</span></h2><div class="flip" id="flip" hidden><button type="button" class="small" id="prev">ก่อนหน้า</button><span id="flipT" role="status"></span><button type="button" class="small" id="next">ถัดไป</button></div><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างใบขอรับเงินค่าตอบแทนตามที่กรอก"></canvas><div class="save"><div id="warn2" class="notice warn" hidden></div><button type="submit" form="form" id="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>บันทึก PDF</button><p id="msg" role="status"></p><p class="hint">พิมพ์แล้วเซ็น ข้อ 1 (ฝึกเพิ่มพูนทักษะ) เฉพาะแพทย์ เว้นไว้ให้เขียนเอง</p></div></section>
 </main>
-<script src="../form.js?v=6"></script>
+<script src="../form.js?v=7"></script>
 <script src="../money.js?v=1"></script>
 <script src="rates.js?v=1"></script>
 <script>
@@ -164,9 +164,9 @@ const TYPES=['รพศ.','รพท.','รพ.','รพ.สต.'];let cur=1;
 function draw(full,page=cur){
  sheet(full);const k=page-1,S=shown(),last=S.at(-1),tot=total(k),any=spans(k).some(Boolean),sp=spans(k),end=lastDay(k),[mi,yy]=sheetMonth(k),s=pay(k);
  const T=(t,x,y,o)=>ink(t,x,y,{z:Z,...o});
- const F=(id,t,x1,x2,y)=>{g.save();g.lineWidth=.8;g.setLineDash([.8,1.4]);g.beginPath();g.moveTo(x1,y+1.8);g.lineTo(x2,y+1.8);g.stroke();g.restore();if(t===''||t==null)return;let z=Z;while(z>10&&width(t,z)>x2-x1-2)z-=.25;if(id&&width(t,z)>x2-x1-2)overflow.add(id);T(t,(x1+x2)/2,y,{a:'center',z})};
+ const F=(id,t,x1,x2,y)=>{note({k:'dots',l:x1,r:x2,y});g.save();g.lineWidth=.8;g.setLineDash([.8,1.4]);g.beginPath();g.moveTo(x1,y+1.8);g.lineTo(x2,y+1.8);g.stroke();g.restore();if(t===''||t==null)return;let z=Z;while(z>10&&width(t,z)>x2-x1-2)z-=.25;if(id&&width(t,z)>x2-x1-2)overflow.add(id);T(t,(x1+x2)/2,y,{a:'center',z})};
  /* ประเภทหน่วยบริการ: ขีดฆ่าตัวที่ไม่ใช่ ช่วงที่ยังว่างไม่ขีด */
- const type=(x,y,on)=>TYPES.forEach((t,i)=>{T(t,x,y);const w=width(t,Z);if(on&&t!==on){g.lineWidth=.8;g.beginPath();g.moveTo(x,y-3.6);g.lineTo(x+w,y-3.6);g.stroke()}x+=w;if(i<3){T('/',x,y);x+=width('/',Z)}});
+ const type=(x,y,on)=>TYPES.forEach((t,i)=>{T(t,x,y);const w=width(t,Z);if(on&&t!==on){if(REC)REC.at(-1).s=1;g.lineWidth=.8;g.beginPath();g.moveTo(x,y-3.6);g.lineTo(x+w,y-3.6);g.stroke()}x+=w;if(i<3){T('/',x,y);x+=width('/',Z)}});
  const n=v=>v||'-';
  ink('ใบขอรับเงินค่าตอบแทนเบี้ยเลี้ยงเหมาจ่ายสำหรับเจ้าหน้าที่',311.7,45.4,{z:18.6,b:1,a:'center'});ink('ที่ปฏิบัติงานในหน่วยบริการหรือหน่วยบริการในเครือข่าย',311.7,68.4,{z:15,b:1,a:'center'});
  T('หน่วยบริการ',323,88.4);F('hosp',val('hosp'),374,539,88.4);T('ประจำเดือน',323,108.1);F('',MONTHS[mi],372,459,108.1);T('พ.ศ.',461,108.1);F('',yy+543,479,539,108.1);
@@ -176,7 +176,7 @@ function draw(full,page=cur){
  T('เงินจำนวน',71,206.2);F('',s?money(s).replace('.00',''):'',114,213,206.2);T('บาท (',215,206.2);F('',s?baht(s):'',240,432,206.2);T(')',434,206.2);
  T('โดยมีรายละเอียดการปฏิบัติงาน ดังนี้ (เฉพาะสายแพทย์ตอบข้อ ๑ ด้วย)',71,225.9);
  T('๑. ฝึกเพิ่มพูนทักษะ (ปีที่ ๑) รวมระยะเวลาการปฏิบัติงาน',71,245.6);F('','',295,357,245.6);T('ปี',359,245.6);F('','',367,429,245.6);T('เดือน  ดังนี้',431,245.6);
- for(const y of[267.6,289.5]){g.beginPath();g.arc(113.5,y-4,2.2,0,7);g.fill();T('รพศ./รพท',128,y);F('','',171,275,y);T('จังหวัด',277,y);F('','',305,370,y);T('ตั้งแต่',372,y);F('','',394,429,y);T('ถึง',431,y);F('','',442,539,y)}
+ for(const y of[267.6,289.5]){note({k:'ink',t:'•',x:111,y,z:Z,l:111,r:115});g.beginPath();g.arc(113.5,y-4,2.2,0,7);g.fill();T('รพศ./รพท',128,y);F('','',171,275,y);T('จังหวัด',277,y);F('','',305,370,y);T('ตั้งแต่',372,y);F('','',394,429,y);T('ถึง',431,y);F('','',442,539,y)}
  for(let r=0;r<6;r++){const a=309.2+39.35*r,b=a+19.65,i=S[r],p=i?'h'+i:'',d=i&&sp[r];
   T((r+2)+'.',71,a);T('ปฏิบัติงานที่',83,a);type(134,a,i&&el(p+'t').value);F(p+'p',i?val(p+'p'):'',232,321,a);T('จังหวัด',323,a);F(p+'v',i?val(p+'v'):'',351,429,a);T('จัดระดับ',431,a);F(p+'l',i?val(p+'l'):'',467,539,a);
   T('ตั้งแต่วันที่',84,b);F('',i?thai(el(p+'f').value):'',125,214,b);T('ถึงวันที่',216,b);F('',i&&el(p+'f').value?thai(endOf(i,k)):'',246,357,b);T('รวม',359,b);F('',d?n(d[0]):'',376,429,b);T('ปี',431,b);F('',d?n(d[1]):'',439,465,b);T('เดือน',467,b);F('',d?n(d[2]):'',489,524,b);T('วัน',526,b)}
@@ -246,4 +246,5 @@ const pdfName=()=>'ฉ11_'+val('fullname')+'_'+(PAGES()===12?'ปีงบ '+el(
 boot();{const d=stored();if(d.unit&&d.unit!==GROUP.unit&&!d.grp)el('grp').value=''}guessed=guessJob(val('position'));reveal();draw();
 el('reset').addEventListener('click',()=>{guessed='';reveal();redraw()});
 </script>
+<script src="../word.js?v=1"></script>
 </body></html>

@@ -8,15 +8,18 @@ GARUDA.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAO4AAAEFCAMAAADTxCvlAA
 function para(tokens,y){
  const P=[];for(const k of tokens)if(Array.isArray(k))P.push(k[0]);else if(k.t!==undefined)P.push(...k.t.split(/(?<= )/));else P.push(...pieces(k));
  const lines=[''];for(const p of P){const x=lines.length===1?MT:ML;if(lines.at(-1)&&width((lines.at(-1)+p).trimEnd())>MR-x+7)lines.push(p.trimStart());else lines[lines.length-1]+=p}
+ if(REC){/* ก้อนห้ามตัด (เวลา เลขหนังสือ) ใช้เว้นวรรคแบบไม่ขึ้นบรรทัดใหม่ */note({k:'para',t:tokens.map(k=>Array.isArray(k)?k[0].replace(/(\S) +(?=\S)/g,'$1\u00a0'):k.t??k).join('').trim(),y,n:lines.length});return y+LH*lines.length}
  lines.forEach((raw,i)=>{const t=raw.trimEnd(),x=i?ML:MT,last=i===lines.length-1;
   if(last&&width(t)<=MR-x)ink(t,x,y);else{const c=t.match(/[\s\S][\u0e31\u0e33-\u0e3a\u0e47-\u0e4e]*/g),gap=(MR-x-width(t))/(c.length-1);let s='';c.forEach((q,j)=>{ink(q,x+width(s)+gap*j,y);s+=q})}
   y+=LH});
  return y}
-function memoHead({office,no,date,subject}){
- if(GARUDA.complete&&GARUDA.naturalWidth)g.drawImage(GARUDA,ML,64.5,38.8,42.5);
+function memoHead({office,no,date,subject,subjectId='subject'}){
+ note({k:'pic',x:ML,y:64.5,w:38.8,h:42.5});if(GARUDA.complete&&GARUDA.naturalWidth)g.drawImage(GARUDA,ML,64.5,38.8,42.5);
  ink('บันทึกข้อความ',(ML+MR)/2,96.6,{a:'center',z:30,b:1});
  const row=(id,label,t,x,x1,x2,y)=>{ink(label,x,y,{z:18,b:1});const s=x+width(label,18,1)+1;dots(s,x2,y-2.8);if(!t)return;const f=fit(t,x2-x1);if(!f.ok)overflow.add(id);ink(t,x1,y,{z:f.z})};
- row('office','ส่วนราชการ',office,ML,MT,MR,125.8);row('no','ที่',no,ML,100.5,318,149.6);row('date','วันที่',date,322.1,351.5,MR,149.6);row('subject','เรื่อง',subject,ML,113.4,MR,173.1);
- ink('เรียน',ML,200.8);ink('ผู้อำนวยการโรงพยาบาลพนา',113.4,200.8);return 223.6}
+ row('office','ส่วนราชการ',office,ML,MT,MR,125.8);row('no','ที่',no,ML,100.5,318,149.6);row('date','วันที่',date,322.1,351.5,MR,149.6);/* เรื่องยาว: ขึ้นบรรทัดที่สอง แล้วเลื่อนส่วนที่เหลือลงหนึ่งบรรทัด */
+ let down=0;if(subject&&width(subject,14)>MR-113.4){const w=wrap(subjectId,subject,MR-113.4,MR-113.4);row('subject','เรื่อง','',ML,113.4,MR,173.1);dots(113.4,MR,173.1+LH-2.8);w.lines.forEach((t,i)=>ink(t.trimEnd(),113.4,173.1+LH*i,{z:w.z}));down=LH}
+ else row('subject','เรื่อง',subject,ML,113.4,MR,173.1);
+ ink('เรียน',ML,200.8+down);ink('ผู้อำนวยการโรงพยาบาลพนา',113.4,200.8+down);return 223.6+down}
 /* ก้อนลงนาม: เว้นที่เซ็นเอง ชื่อว่าง = เส้นให้เขียน */
 function signer(rows,x,y,max){for(const [id,t] of rows){const f=fit(t,max);if(!f.ok)overflow.add(id);ink(t,x,y,{a:'center',z:f.z});y+=LH}return y}

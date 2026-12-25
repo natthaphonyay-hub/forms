@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="th" class="c-blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1546b8">
+<meta name="description" content="กรอกแล้วบันทึกเป็น PDF หรือ Word ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง">
+<meta property="og:title" content="บันทึกข้อความ ขออนุมัติไปราชการ">
+<meta property="og:description" content="กรอกแล้วบันทึกเป็น PDF หรือ Word">
+<title>บันทึกข้อความ ขออนุมัติไปราชการ</title>
+<link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
+<link rel="preload" as="image" href="../chicken-kit-clear.svg">
+<link rel="stylesheet" href="../theme.css?v=21">
+</head>
+<body>
+<script src="../loader.js?v=1"></script>
+<header><a class="back" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>สารบัญเอกสาร</a><h1>บันทึกข้อความ <span class="nb">ขออนุมัติไปราชการ</span></h1><p>กรอก บันทึก PDF หรือ Word แล้วพิมพ์ไปเซ็น เว็บนี้ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง</p><img class="logo" src="../chicken-kit-clear.svg" width="96" height="96" alt="โลโก้ไก่ขาวถือเข็มฉีดยาและแคปซูล"></header>
+<main class="wrap">
+<form id="form" novalidate autocomplete="on">
+<p class="notice" id="line" hidden>เปิดจากแอป LINE อาจบันทึกไฟล์ไม่ได้ <a id="lineLink" href="#">เปิดในเบราว์เซอร์</a></p>
+<fieldset><legend><span class="plate">ผู้ขอ</span></legend>
+ <div class="g2">
+ <div class="f"><label for="fullname">คำนำหน้า ชื่อ สกุล</label><input id="fullname" autocomplete="name"></div>
+ <div class="f"><label for="position">ตำแหน่ง</label><input id="position"></div>
+ </div>
+ <div class="f"><label for="unit">กลุ่มงาน/หน่วยงาน</label><textarea id="unit" rows="1" data-one></textarea></div>
+ <div class="mate g2" id="row1" hidden>
+  <div class="f"><label for="m1n">ผู้ร่วมเดินทางคนที่ 1</label><input id="m1n" autocomplete="off"></div>
+  <div class="f"><label for="m1p">ตำแหน่ง</label><span class="with"><input id="m1p" autocomplete="off"><button type="button" data-del="1" aria-label="ลบผู้ร่วมเดินทางคนที่ 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></span></div>
+ </div>
+ <div class="mate g2" id="row2" hidden>
+  <div class="f"><label for="m2n">ผู้ร่วมเดินทางคนที่ 2</label><input id="m2n" autocomplete="off"></div>
+  <div class="f"><label for="m2p">ตำแหน่ง</label><span class="with"><input id="m2p" autocomplete="off"><button type="button" data-del="2" aria-label="ลบผู้ร่วมเดินทางคนที่ 2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></span></div>
+ </div>
+ <div class="mate g2" id="row3" hidden>
+  <div class="f"><label for="m3n">ผู้ร่วมเดินทางคนที่ 3</label><input id="m3n" autocomplete="off"></div>
+  <div class="f"><label for="m3p">ตำแหน่ง</label><span class="with"><input id="m3p" autocomplete="off"><button type="button" data-del="3" aria-label="ลบผู้ร่วมเดินทางคนที่ 3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></span></div>
+ </div>
+ <div class="mate g2" id="row4" hidden>
+  <div class="f"><label for="m4n">ผู้ร่วมเดินทางคนที่ 4</label><input id="m4n" autocomplete="off"></div>
+  <div class="f"><label for="m4p">ตำแหน่ง</label><span class="with"><input id="m4p" autocomplete="off"><button type="button" data-del="4" aria-label="ลบผู้ร่วมเดินทางคนที่ 4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></span></div>
+ </div>
+ <div class="mate g2" id="row5" hidden>
+  <div class="f"><label for="m5n">ผู้ร่วมเดินทางคนที่ 5</label><input id="m5n" autocomplete="off"></div>
+  <div class="f"><label for="m5p">ตำแหน่ง</label><span class="with"><input id="m5p" autocomplete="off"><button type="button" data-del="5" aria-label="ลบผู้ร่วมเดินทางคนที่ 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></span></div>
+ </div>
+ <button type="button" class="small" id="add">+ เพิ่มผู้ร่วมเดินทาง</button>
+</fieldset>
+<fieldset><legend><span class="plate">ไปทำอะไร ที่ไหน</span></legend>
+ <div class="f"><label for="act">ไปเพื่อ</label><select id="act"><option value="">เลือกเหตุที่ไป</option><option>เข้าร่วมประชุม</option><option>เข้ารับการอบรม</option><option>เป็นวิทยากร</option><option>ศึกษาดูงาน</option><option>นำเสนอผลงาน</option><option>เข้ารับรางวัล</option><option>ติดต่อราชการ</option><option value="-">อื่นๆ (พิมพ์เองในช่องถัดไป)</option></select></div>
+ <div class="f"><label for="topic">ชื่องานหรือเรื่อง</label><textarea id="topic" rows="1" data-one></textarea><p class="hint">พิมพ์ชื่อเต็มตามหนังสือเชิญ</p></div>
+ <div class="g2">
+ <div class="f"><label for="place">สถานที่</label><input id="place"></div>
+ <div class="f"><label for="prov">จังหวัด</label><input id="prov"></div>
+ </div>
+ <div class="g4">
+ <div class="f"><label for="from">วันงาน ตั้งแต่</label><input type="date" id="from"><p class="hint" id="fromT"></p></div>
+ <div class="f"><label for="to">วันงาน ถึง</label><input type="date" id="to"><p class="hint" id="toT"></p></div>
+ <div class="f"><label for="go">ออกเดินทาง</label><input type="date" id="go"><p class="hint" id="goT"></p></div>
+ <div class="f"><label for="back">กลับถึง</label><input type="date" id="back"><p class="hint" id="backT"></p></div>
+ </div>
+ <p class="hint" id="days" role="status"></p>
+ <div id="warn" class="notice warn" role="status" hidden></div>
+</fieldset>
+<fieldset><legend><span class="plate">การเดินทางและค่าใช้จ่าย</span></legend>
+ <div class="g2">
+ <div class="f"><label for="by">เดินทางโดย</label><select id="by"><option value="">เลือกพาหนะ</option><option>รถยนต์ราชการ</option><option>รถโดยสารประจำทาง</option><option>เครื่องบิน</option><option>พาหนะส่วนตัว</option><option value="-">อื่นๆ</option></select></div>
+ <div class="f" id="vehF"><label for="veh" id="vehK">ทะเบียนรถ</label><input id="veh"></div>
+ </div>
+ <div class="f" role="radiogroup" aria-labelledby="pl"><span class="lab" id="pl">ค่าใช้จ่าย</span><div class="types" id="pays">
+<label><input type="radio" name="pay" value="0" id="pay">เบิกจาก รพ.พนา</label><label><input type="radio" name="pay" value="1">ผู้จัดออกให้</label><label><input type="radio" name="pay" value="2">ไม่ขอเบิก</label>
+ </div></div>
+ <div class="f" id="costF" role="group" aria-labelledby="cl"><span class="lab" id="cl">รายการที่ขอเบิก</span><div class="types pair">
+<label><input type="checkbox" name="cost" value="ค่าเบี้ยเลี้ยง" id="cost">ค่าเบี้ยเลี้ยง</label><label><input type="checkbox" name="cost" value="ค่าที่พัก">ค่าที่พัก</label><label><input type="checkbox" name="cost" value="ค่าพาหนะ">ค่าพาหนะ</label><label><input type="checkbox" name="cost" value="ค่าลงทะเบียน">ค่าลงทะเบียน</label>
+ </div></div>
+</fieldset>
+<fieldset><legend><span class="plate">หนังสือเชิญและรายละเอียด <span class="opt">ไม่มีเว้นว่างได้</span></span></legend>
+ <div class="g3">
+ <div class="f"><label for="org">ผู้จัดงาน</label><input id="org"></div>
+ <div class="f"><label for="let">เลขที่หนังสือเชิญ</label><input id="let"></div>
+ <div class="f"><label for="letD">ลงวันที่</label><input type="date" id="letD"><p class="hint" id="letDT"></p></div>
+ </div>
+ <div class="f"><label for="why">เหตุผลเพิ่มเติม</label><textarea id="why" rows="2" data-one></textarea><p class="hint">เช่น ผลงานที่ได้รับรางวัล หรือสิ่งที่จะนำกลับมาใช้</p></div>
+ <label class="check"><input type="checkbox" id="att" checked>มีเอกสารแนบ (หนังสือเชิญ กำหนดการ)</label>
+</fieldset>
+<fieldset><legend><span class="plate">เลขที่และวันที่ <span class="opt">เว้นไว้เขียนเองได้</span></span></legend>
+ <div class="g3">
+ <div class="f"><label for="noPrefix">เลขกลุ่มงาน (หน้า /)</label><input id="noPrefix"></div>
+ <div class="f"><label for="no">เลขรัน (หลัง /)</label><input id="no" inputmode="numeric"></div>
+ <div class="f"><label for="date">วันที่ในบันทึก</label><input type="date" id="date"><p class="hint" id="dateT"></p></div>
+ </div>
+</fieldset>
+<details id="more"><summary>หัวหน้า ผู้อำนวยการ และส่วนราชการ<span id="moreNow"></span></summary>
+ <div class="in">
+  <label class="check"><input type="checkbox" id="self">ผู้ขอเป็นหัวหน้ากลุ่มงานเอง</label>
+  <div class="g2" id="headF">
+  <div class="f"><label for="head">ชื่อหัวหน้ากลุ่มงาน</label><input id="head"><p class="hint">เว้นว่าง = เส้นให้เขียน</p></div>
+  <div class="f"><label for="headpos">ตำแหน่งหัวหน้า</label><input id="headpos"></div>
+  </div>
+  <div class="f"><label for="headrole">หน้าที่ใต้ชื่อหัวหน้า</label><textarea id="headrole" rows="1" data-one></textarea><p class="hint">เว้นว่าง = หัวหน้า ตามด้วยชื่อกลุ่มงาน</p></div>
+  <div class="f"><label for="office">ส่วนราชการบนหัวกระดาษ</label><textarea id="office" rows="1" data-one></textarea><p class="hint">เว้นว่าง = ใช้ชื่อกลุ่มงาน เว็บเติมชื่อโรงพยาบาลและจังหวัดให้</p></div>
+  <div class="f"><label for="dir">ชื่อผู้อำนวยการ</label><input id="dir"></div>
+  <div class="f"><label for="dir1">ตำแหน่งผู้อำนวยการ บรรทัดที่ 1</label><textarea id="dir1" rows="1"></textarea></div>
+  <div class="f"><label for="dir2">ตำแหน่งผู้อำนวยการ บรรทัดที่ 2</label><input id="dir2"></div>
+ </div>
+</details>
+<input type="hidden" id="selfKeep">
+<div class="keep"><label class="check"><input type="checkbox" id="keep" checked>จำชื่อและกลุ่มงานไว้ในเครื่องนี้</label>
+<p class="hint">เครื่องที่ใช้ร่วมกัน ให้เอาเครื่องหมายออก ชื่อที่จำไว้จะถูกลบทันที</p>
+</div>
+</form>
+<section class="paper" aria-label="ตัวอย่างใบจริง"><h2><span class="plate">ตัวอย่างใบจริง</span></h2><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างบันทึกขออนุมัติไปราชการตามที่กรอก"></canvas><div class="save"><div id="warn2" class="notice warn" hidden></div><button type="submit" form="form" id="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>บันทึก PDF</button><p id="msg" role="status"></p><p class="hint">พิมพ์แล้วเซ็น แนบหนังสือเชิญ ออกเลขหนังสือ และเสนอก่อนวันเดินทาง</p></div></section>
+</main>
+<script src="../form.js?v=7"></script>
+<script src="../memo.js?v=4"></script>
+<script>
+'use strict';
+const KEEP=['fullname','position','unit','office','noPrefix','selfKeep','head','headpos','headrole','dir','dir1','dir2'],MATES=[1,2,3,4,5];
+const moreText=()=>(el('self').checked?'ผู้ขอเป็นหัวหน้าเอง':val('head')||'ยังไม่ใส่ชื่อหัวหน้า')+' และ '+(val('dir')||'ยังไม่ใส่ชื่อผู้อำนวยการ');
+const unitName=()=>{const u=val('unit');return !u||/^(กลุ่ม|งาน|ศูนย์|ฝ่าย|หน่วย|องค์กร)/.test(u)?u:'กลุ่มงาน'+u};
+const now=new Date(),today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');el('date').value=today;
+const pay=()=>{const r=document.querySelector('[name=pay]:checked');return r?+r.value:-1},costs=()=>[...document.querySelectorAll('[name=cost]:checked')].map(x=>x.value);
+const shown=()=>MATES.filter(i=>!el('row'+i).hidden),mates=()=>shown().filter(i=>val('m'+i+'n'));
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(' ')+' และ'+a.at(-1);
+const nDays=(a,b)=>a&&b&&a<=b?Math.round((utc(b)-utc(a))/864e5)+1:0;
+/* ช่วงวันที่แบบสั้นที่สุดที่ยังอ่านถูก: วันเดียว เดือนเดียว ปีเดียว ข้ามปี */
+function range(a,b){if(!a)return'';if(!b||a===b)return'ในวันที่ '+thai(a);const x=utc(a),y=utc(b),sy=x.getUTCFullYear()===y.getUTCFullYear(),sm=sy&&x.getUTCMonth()===y.getUTCMonth();
+ return'ระหว่างวันที่ '+(sm?x.getUTCDate()+' - ':sy?x.getUTCDate()+' '+MONTHS[x.getUTCMonth()]+' ถึง ':thai(a)+' ถึง ')+thai(b)}
+/* ไปเพื่อ + ชื่องาน: ชื่อที่ขึ้นต้นด้วย ประชุม หรือ อบรม อยู่แล้ว ไม่เขียนคำซ้ำ */
+function purpose(){const a=el('act').value,t=val('topic');if(!a||a==='-')return t;
+ if(a==='เข้าร่วมประชุม'&&/^(การ)?ประชุม/.test(t))return'เข้าร่วม'+t;if(a==='เข้ารับการอบรม'&&/^(การ)?(ฝึก)?อบรม/.test(t))return'เข้ารับ'+(t.startsWith('การ')?'':'การ')+t;if(t.startsWith(a))return t;if(a==='เป็นวิทยากร'&&t&&!/^(เรื่อง|หัวข้อ|หลักสูตร|งาน|โครงการ|การอบรม|การประชุม)/.test(t))return a+' เรื่อง'+t;return(a+' '+t).trim()}
+const D='..............................',where=()=>{const p=val('prov').replace(/^(จังหวัด|จ\.)\s*/,'');return !p||/^(กรุงเทพ|กทม)/.test(p)?(p?'กรุงเทพมหานคร':'จังหวัด'+D):'จังหวัด'+p};
+let tall=false;
+function draw(full){
+ sheet(full);const unit=unitName(),off=val('office')||unit,self=el('self').checked,role=val('headrole')||'หัวหน้า'+(unit||'กลุ่มงาน'+D),P=purpose();
+ let y=memoHead({office:off?off+' โรงพยาบาลพนา อำเภอพนา จังหวัดอำนาจเจริญ':'',no:val('noPrefix')?val('noPrefix')+'/'+val('no'):val('no'),date:thai(el('date').value),subject:'ขออนุมัติเดินทางไปราชการ'+(P?'เพื่อ'+P:''),subjectId:'topic'});
+ const why=val('why'),letter=val('let'),M=mates(),n=M.length+1,go=el('go').value,back=el('back').value,by=el('by').value,k=pay(),C=costs();
+ y=para(['ด้วยข้าพเจ้า ',{t:(val('fullname')||D)+' '},'ตำแหน่ง',{t:(val('position')||D)+' '},'ปฏิบัติงานที่'+(unit||'กลุ่มงาน'+D)+' โรงพยาบาลพนา มีความประสงค์ขออนุมัติเดินทางไปราชการเพื่อ'+(P||D+D)+' ',range(el('from').value,el('to').value)||'ระหว่างวันที่ '+D,' ณ '+(val('place')||D)+' '+where(),val('org')?' จัดโดย'+val('org'):'',letter?' ตามหนังสือที่ ':'',letter?[letter]:'',letter?(el('letD').value?' ลงวันที่ '+thai(el('letD').value):''):'',why?' '+(why.startsWith('ทั้งนี้')?'':'ทั้งนี้ ')+why:''].filter(Boolean),y)+1.8;
+ const car=by==='พาหนะส่วนตัว',veh=val('veh');
+ y=para(['ในการนี้ จึงขออนุมัติเดินทางไปราชการ',range(go,back)||'ระหว่างวันที่ '+D,nDays(go,back)?' รวม '+nDays(go,back)+' วัน':'',...(M.length?[' พร้อมด้วย',...M.flatMap((i,j)=>[(j?j===M.length-1?' และ':' ':''),{t:val('m'+i+'n')+' '},{t:'ตำแหน่ง'+(val('m'+i+'p')||D)}]),' รวม '+n+' คน']:[]),
+  [' เดินทางโดย'+(by==='-'?veh||D:by||D)],(car?' หมายเลขทะเบียน '+(veh||D)+' ตลอดเส้นทาง':''),
+  k===0?' และขออนุมัติเบิก'+(list(C)||D)+' จากโรงพยาบาลพนา':k===1?' โดยผู้จัดงานเป็นผู้รับผิดชอบค่าใช้จ่าย':k===2?' โดยไม่ขอเบิกค่าใช้จ่ายในการเดินทาง':'',el('att').checked?' รายละเอียดปรากฏตามเอกสารที่แนบมาพร้อมนี้':''].filter(Boolean),y)+1.8;
+ y=para(['จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติ'],y)+LH;
+ const name=id=>'('+(val(id)||D)+')',ok='(   ) อนุมัติ      (   ) ไม่อนุมัติ',dirs=[['dir',name('dir')],['dir1',val('dir1')],['dir2',val('dir2')]],heads=[['head',name('head')],['headpos',val('headpos')||D],['headrole',role]];
+ y=signer([['fullname',name('fullname')],['position',val('position')||D],...(self?[['headrole',role]]:[])],425.2,y,226);
+ /* ปกติหัวหน้าอยู่เหนือผู้อำนวยการแบบบันทึกจริง ข้อความยาวจนเลยหน้า วางสองคนข้างกัน */
+ if(self){y+=LH;ink(ok,368.5,y,{a:'center'});y=signer(dirs,368.5,y+LH*3,330)}
+ else if(y+LH*12<=800){ink('จึงเรียนมาเพื่อโปรดพิจารณา',MT,y);y=signer(heads,208.7,y+LH*3,246)+LH;ink(ok,368.5,y,{a:'center'});y=signer(dirs,368.5,y+LH*3,330)}
+ else{y+=LH*.5;ink('จึงเรียนมาเพื่อโปรดพิจารณา',198,y,{a:'center'});ink(ok,430,y,{a:'center'});signer(heads,198,y+LH*3,222);y=signer(dirs,430,y+LH*3,216)}
+ tall=y-LH>806;return y-LH}
+const NEED={fullname:'กรอกชื่อผู้ขอ',position:'กรอกตำแหน่ง',unit:'กรอกกลุ่มงานหรือหน่วยงาน',act:'เลือกว่าไปเพื่ออะไร',topic:'กรอกชื่องานหรือเรื่อง',place:'กรอกสถานที่',prov:'กรอกจังหวัด',from:'เลือกวันงานวันแรก',to:'เลือกวันงานวันสุดท้าย',go:'เลือกวันออกเดินทาง',back:'เลือกวันกลับถึง',by:'เลือกพาหนะ'};
+const ALL=['fullname','position','unit',...MATES.flatMap(i=>['m'+i+'n','m'+i+'p']),'act','topic','place','prov','from','to','go','back','by','veh','pay','cost','org','let','letD','why','noPrefix','no','date','office','head','headpos','headrole','dir','dir1','dir2'];
+function check(){
+ clearTimeout(timer);draw();const e={},v=k=>el(k).value;for(const i in NEED)if(!val(i))e[i]=NEED[i];
+ for(const i of shown()){if(!val('m'+i+'n')&&val('m'+i+'p'))e['m'+i+'n']='กรอกชื่อ หรือลบแถวนี้';if(val('m'+i+'n')&&!val('m'+i+'p'))e['m'+i+'p']='กรอกตำแหน่ง'}
+ for(const k of['from','to','go','back','letD','date'])if(v(k)&&(v(k)<'2020'||v(k)>'2100'))e[k]='ปีไม่ถูกต้อง โปรดเลือกวันใหม่';
+ if(!e.from&&!e.to&&v('to')<v('from'))e.to='วันสุดท้ายอยู่ก่อนวันแรก';if(!e.go&&!e.from&&v('go')>v('from'))e.go='ออกเดินทางหลังวันงานวันแรก';if(!e.back&&!e.to&&v('back')<v('to'))e.back='กลับก่อนวันงานวันสุดท้าย';
+ if(v('by')==='-'&&!val('veh'))e.veh='ระบุพาหนะ';if(v('by')==='พาหนะส่วนตัว'&&!val('veh'))e.veh='กรอกทะเบียนรถ';
+ if(pay()<0)e.pay='เลือกเรื่องค่าใช้จ่าย';else if(!pay()&&!costs().length)e.cost='เลือกอย่างน้อย 1 รายการ';
+ overflow.forEach(i=>{if(!e[i])e[i]='ข้อความยาวเกินช่องในใบ โปรดย่อให้สั้นลง'});
+ if(tall){const k=val('why')?'why':'topic';if(!e[k])e[k]='ข้อความรวมกันยาวเกิน 1 หน้า โปรดย่อให้สั้นลง'}
+ return report(e,ALL)}
+function warn(){const w=[],v=k=>el(k).value;
+ if(v('go')&&v('date')&&v('go')>='2020'&&v('date')>v('go'))w.push('วันที่ในบันทึกอยู่หลังวันออกเดินทาง ปกติต้องได้รับอนุมัติก่อนไป โปรดตรวจวันที่');
+ else if(v('go')>='2020'&&v('go')<today)w.push('วันออกเดินทางผ่านมาแล้ว โปรดตรวจวันที่');
+ if(v('by')==='พาหนะส่วนตัว')w.push('พาหนะส่วนตัวต้องได้รับอนุญาตก่อน และใช้ตลอดเส้นทาง จึงเบิกเงินชดเชยได้');
+ for(const id of['warn','warn2']){const x=el(id);x.hidden=!w.length;x.replaceChildren(...w.map(t=>{const p=document.createElement('p');p.textContent=t;return p}))}}
+function sync(){const v=k=>el(k).value;for(const k of['from','to','go','back','letD','date'])el(k+'T').textContent=v(k)?thai(v(k)):'';
+ const n=nDays(v('go'),v('back'));el('days').textContent=n?'รวมเวลาเดินทาง '+n+' วัน ถ้าออกก่อนหรือกลับหลังวันงาน แก้ที่ออกเดินทางและกลับถึง':'';
+ el('vehF').hidden=!['พาหนะส่วนตัว','-'].includes(v('by'));el('vehK').textContent=v('by')==='-'?'ระบุพาหนะ':'ทะเบียนรถ';el('costF').hidden=pay()!==0;el('headF').hidden=el('self').checked;el('add').hidden=shown().length>=5}
+/* วันเดินทางตามวันงานให้ จนกว่าจะแก้เอง */
+const follow={go:'',back:''};function carry(){if(el('from').value&&!el('to').value&&el('from').value>='2020')el('to').value=el('from').value;for(const[a,b]of[['from','go'],['to','back']])if(!el(b).value||el(b).value===follow[b]){el(b).value=follow[b]=el(a).value;if(el(b+'-err'))setErr(b)}}
+form.addEventListener('input',e=>{const id=['pay','cost'].includes(e.target.name)?e.target.name:e.target.id;
+ if((id==='no'||id==='noPrefix')&&el(id).value.includes('/')){const [a,...b]=el(id).value.split('/');if(a.trim())el('noPrefix').value=a.trim();const r=b.join('').trim();if(r||id==='no')el('no').value=r}
+ if(id==='self'){el('selfKeep').value=el('self').checked?'1':'';moreNow()}
+ if(id!=='keep')dirty=true;el('msg').textContent='';if(el(id+'-err'))setErr(id);if(id==='pay'&&el('cost-err'))setErr('cost');if(id==='by'&&el('veh-err'))setErr('veh');
+ if((id==='from'||id==='to')&&(!el(id).value||el(id).value>='2020'))carry();
+ sync();warn();if(id==='keep')remember();redraw()});
+el('add').addEventListener('click',()=>{const i=shown().length+1;el('row'+i).hidden=false;sync();el('m'+i+'n').focus()});
+form.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const n=shown().length;for(let i=+b.dataset.del;i<n;i++)for(const k of'np')el('m'+i+k).value=el('m'+(i+1)+k).value;
+ for(const k of'np')el('m'+n+k).value='';MATES.forEach(i=>[...'np'].forEach(k=>el('m'+i+k+'-err')&&setErr('m'+i+k)));el('row'+n).hidden=true;dirty=true;sync();redraw();el('add').focus()});
+const pdfName=()=>'ขอไปราชการ_'+val('fullname')+'_'+thai(el('go').value);
+boot();el('self').checked=el('selfKeep').value==='1';moreNow();sync();draw();
+el('reset').addEventListener('click',()=>{sync();redraw()});
+</script>
+<script src="../word.js?v=1"></script>
+</body></html>
