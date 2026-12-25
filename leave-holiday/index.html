@@ -75,6 +75,10 @@ const kind=()=>{const r=document.querySelector('[name=kind]:checked');return r?+
 
 function countDays(a,b){let n=0;const skipped=[];for(let d=utc(a);d<=utc(b);d.setUTCDate(d.getUTCDate()+1)){const k=d.toISOString().slice(0,10),w=d.getUTCDay();if(w===0||w===6)continue;if(HOLIDAYS[k]){skipped.push(d.getUTCDate()+' '+MONTHS[d.getUTCMonth()]+' '+HOLIDAYS[k]);continue}n++}return{n,skipped}}
 let daysEdited=false,toAuto=true;
+const todayStr=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
+/* วันที่เซ็นตั้งต้นเป็นวันนี้ ลบออกได้ถ้าจะเขียนเอง */
+const signedHint=()=>{const t=thai(el('signed').value,1);el('signedTh').textContent=t?t+' (ลบออกได้ถ้าจะเขียนเอง)':'เว้นไว้เขียนเองได้'};
+el('signed').value=todayStr();signedHint();
 /* ช่องจำนวนวันซ่อนไว้ เปิดเมื่อกดปุ่ม เมื่อค่าผิด หรือเมื่อช่วงยาวจนไม่มีแถบวัน */
 function openDays(on){el('daysF').hidden=!on;el('daysBtn').setAttribute('aria-expanded',on)}
 function updateDays(){
@@ -94,7 +98,7 @@ const off=s=>[0,6].includes(utc(s).getUTCDay())||!!HOLIDAYS[s];
 function dateWarnings(){
  const a=el('from').value,b=el('to').value,w=[];
  if(!a||a<'2020')return w;
- const n=new Date(),today=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+ const today=todayStr();
  if(a<today)w.push('วันแรกที่ลาผ่านมาแล้ว ('+thai(a)+') ถ้าไม่ได้ลาย้อนหลัง โปรดแก้วันที่');
  if(!b||b<a||(utc(b)-utc(a))/864e5>366)return w;
  let work=0,hol=off(step(a,-1))||off(step(b,1));
@@ -146,7 +150,7 @@ function draw(full){
  const H=397;ink('ลงชื่อ ................................................',H,y,{a:'center'});nl();
  if(!person(val('head'),H,y,W))overflow.add('head');nl();ink('หัวหน้ากลุ่มงาน / หัวหน้าหน่วยงาน',H,y,{a:'center'});nl(1.2);
  ink('ความเห็นของผู้บังคับบัญชา',C,y,{a:'center',b:1});nl(.95);ink('....................................................................................',C,y,{a:'center'});nl(1.95);
- for(const [i,id] of ['dir','dir1','dir2'].entries()){let t=val(id);if(!i)t=t?'('+t+')':'( ........................................ )';const f=fit(t,275);if(!f.ok)overflow.add(id);ink(t,H,y,{a:'center',z:f.z});nl(.95)}
+ for(const [i,id] of ['dir','dir1','dir2'].entries()){let t=val(id);if(!i)t=t?'( '+t+' )':'( ........................................ )';const f=fit(t,275);if(!f.ok)overflow.add(id);ink(t,H,y,{a:'center',z:f.z});nl(.95)}
  return y-p*.95;
 }
 
@@ -167,7 +171,7 @@ function check(){
 form.addEventListener('input',e=>{const id=e.target.name==='kind'?'kind':e.target.id;
  if(id==='from'||id==='to'){if(id==='to')toAuto=false;else if(toAuto||!el('to').value||el('to').value<el('from').value){el('to').value=el('from').value;toAuto=true}updateDays();drawStrip();daysEdited=false;['from','to','days'].forEach(k=>el(k+'-err')&&setErr(k))}
  if(id==='days'){daysEdited=true;drawStrip()}if(id!=='keep')dirty=true;el('msg').textContent='';
- if(id==='signed')el('signedTh').textContent=thai(el('signed').value,1)||'เว้นไว้เขียนเองได้';
+ if(id==='signed')signedHint();
  el('fromTh').textContent=thai(el('from').value,1);el('toTh').textContent=thai(el('to').value,1);
  if(el(id+'-err'))setErr(id);if(id==='from'||id==='to')warnDates();if(id==='keep')remember();redraw()});
 el('daysBtn').addEventListener('click',()=>{const on=el('daysF').hidden;openDays(on);if(on){el('days').focus();el('days').select()}});
