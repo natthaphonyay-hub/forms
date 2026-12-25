@@ -185,3 +185,7 @@ form .now{margin:0;min-height:46px;display:flex;align-items:center;font-weight:6
 .save{container-type:inline-size}.saves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}.saves button{padding-inline:.4rem;gap:.45rem;white-space:nowrap}
 .save #view{background:#3f4854}.save #view:hover{background:#2a313a}.save #pdf{background:#c62828}.save #pdf:hover{background:#9c1c1c}.save #word{background:#0a6ebd}.save #word:hover{background:#07548f}
 @container(max-width:479px){.saves .long{display:none}}
+
+/* รายการค่าใช้จ่าย (แบบ 8708) เรียง วันที่ เวลา ชนิด รายละเอียด จำนวนเงิน จ่ายแบบไหน */
+.xg{display:grid;gap:.5rem .7rem;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}.xg .f{grid-column:1/-1}.xg .f:nth-child(1){grid-column:span 7}.xg .f:nth-child(2){grid-column:span 5}
+@media(min-width:620px) and (max-width:959px),(min-width:1100px){.xg .f:nth-child(1){grid-column:span 4}.xg .f:nth-child(2){grid-column:span 3}.xg .f:nth-child(3){grid-column:span 5}.xg .f:nth-child(4){grid-column:span 8}.xg .f:nth-child(5){grid-column:span 4}}

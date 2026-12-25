@@ -11,7 +11,7 @@
 <title>ใบขอรับเงินค่าตอบแทนเบี้ยเลี้ยงเหมาจ่าย (ฉ.11)</title>
 <link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
 <link rel="preload" as="image" href="../chicken-kit-clear.svg">
-<link rel="stylesheet" href="../theme.css?v=22">
+<link rel="stylesheet" href="../theme.css?v=23">
 </head>
 <body>
 <script src="../loader.js?v=1"></script>
@@ -129,7 +129,7 @@
 </form>
 <section class="paper" aria-label="ตัวอย่างใบจริง"><h2><span class="plate">ตัวอย่างใบจริง</span></h2><div class="flip" id="flip" hidden><button type="button" class="small" id="prev">ก่อนหน้า</button><span id="flipT" role="status"></span><button type="button" class="small" id="next">ถัดไป</button></div><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างใบขอรับเงินค่าตอบแทนตามที่กรอก"></canvas><div class="save"><div id="warn2" class="notice warn" hidden></div><button type="submit" form="form" id="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>บันทึก PDF</button><p id="msg" role="status"></p><p class="hint">พิมพ์แล้วเซ็น ข้อ 1 (ฝึกเพิ่มพูนทักษะ) เฉพาะแพทย์ เว้นไว้ให้เขียนเอง</p></div></section>
 </main>
-<script src="../form.js?v=7"></script>
+<script src="../form.js?v=8"></script>
 <script src="../money.js?v=1"></script>
 <script src="rates.js?v=1"></script>
 <script>
@@ -246,5 +246,5 @@ const pdfName=()=>'ฉ11_'+val('fullname')+'_'+(PAGES()===12?'ปีงบ '+el(
 boot();{const d=stored();if(d.unit&&d.unit!==GROUP.unit&&!d.grp)el('grp').value=''}guessed=guessJob(val('position'));reveal();draw();
 el('reset').addEventListener('click',()=>{guessed='';reveal();redraw()});
 </script>
-<script src="../word.js?v=2"></script>
+<script src="../word.js?v=3"></script>
 </body></html>

@@ -11,7 +11,7 @@
 <title>สัญญาการยืมเงิน แบบ 216</title>
 <link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
 <link rel="preload" as="image" href="../chicken-kit-clear.svg">
-<link rel="stylesheet" href="../theme.css?v=22">
+<link rel="stylesheet" href="../theme.css?v=23">
 </head>
 <body>
 <script src="../loader.js?v=1"></script>
@@ -73,7 +73,7 @@
 </form>
 <section class="paper" aria-label="ตัวอย่างใบจริง"><h2><span class="plate">ตัวอย่างใบจริง</span></h2><div class="types pages" role="radiogroup" aria-label="เลือกหน้าที่ดู"><label><input type="radio" name="view" value="1" checked>หน้าแรก</label><label><input type="radio" name="view" value="2">หน้าหลัง</label></div><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างสัญญาการยืมเงินตามที่กรอก"></canvas><div class="save"><button type="submit" form="form" id="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>บันทึก PDF</button><p id="msg" role="status"></p><p class="hint">PDF มีทั้งหน้าแรกและหน้าหลัง (ตารางส่งใช้เงินคืน) เลือกพิมพ์สองด้านจะได้แผ่นเดียว พิมพ์ 2 ชุดแล้วเซ็นผู้ยืม ช่องเลขที่ วันครบกำหนด และจำนวนวัน เว้นไว้ให้การเงิน</p></div></section>
 </main>
-<script src="../form.js?v=7"></script>
+<script src="../form.js?v=8"></script>
 <script src="../money.js?v=1"></script>
 <script>
 'use strict';
@@ -160,5 +160,5 @@ form.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)r
 const pdfName=()=>'สัญญายืมเงิน_'+val('fullname')+'_'+money(total()).replace(/,|\.00$/g,'')+' บาท';
 boot();sync();
 </script>
-<script src="../word.js?v=2"></script>
+<script src="../word.js?v=3"></script>
 </body></html>

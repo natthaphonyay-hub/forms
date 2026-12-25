@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="th" class="c-brown">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#6b4423">
+<meta name="description" content="กรอกแล้วบันทึกเป็น PDF หรือ Word ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง">
+<meta property="og:title" content="ใบเบิกค่าเดินทางไปราชการ แบบ 8708">
+<meta property="og:description" content="กรอกแล้วบันทึกเป็น PDF หรือ Word">
+<title>ใบเบิกค่าเดินทางไปราชการ แบบ 8708</title>
+<link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
+<link rel="preload" as="image" href="../chicken-kit-clear.svg">
+<link rel="stylesheet" href="../theme.css?v=23">
+</head>
+<body>
+<script src="../loader.js?v=1"></script>
+<header><a class="back" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>สารบัญเอกสาร</a><h1>ใบเบิกค่าเดินทาง<span class="nb">ไปราชการ</span> <span class="nb">แบบ 8708</span></h1><p>กรอก บันทึก PDF หรือ Word แล้วพิมพ์ไปเซ็น เว็บนี้ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง</p><img class="logo" src="../chicken-kit-clear.svg" width="96" height="96" alt="โลโก้ไก่ขาวถือเข็มฉีดยาและแคปซูล"></header>
+<main class="wrap">
+<form id="form" novalidate autocomplete="on">
+<p class="notice" id="line" hidden>เปิดจากแอป LINE อาจบันทึกไฟล์ไม่ได้ <a id="lineLink" href="#">เปิดในเบราว์เซอร์</a></p>
+<fieldset><legend><span class="plate">ผู้ขอเบิก</span></legend>
+ <div class="g2">
+ <div class="f"><label for="fullname">คำนำหน้า ชื่อ สกุล</label><input id="fullname" autocomplete="name"></div>
+ <div class="f"><label for="position">ตำแหน่ง</label><input id="position"></div>
+ </div>
+ <div id="mates"></div>
+ <button type="button" class="small" id="addM">+ เพิ่มผู้ร่วมเดินทาง</button>
+</fieldset>
+<fieldset><legend><span class="plate">ไปราชการเรื่องอะไร เมื่อไร</span></legend>
+ <div class="g2">
+ <div class="f"><label for="ref">เลขที่บันทึกที่อนุมัติให้ไป</label><input id="ref"></div>
+ <div class="f"><label for="refD">ลงวันที่</label><input type="date" id="refD"><p class="hint" id="refDT"></p></div>
+ </div>
+ <div class="f"><label for="job">เดินทางไปปฏิบัติราชการ</label><textarea id="job" rows="2" data-one></textarea><p class="hint">เรื่องและสถานที่ เช่น เข้าร่วมประชุมวิชาการ ณ อิมแพ็ค เมืองทองธานี จังหวัดนนทบุรี</p></div>
+ <div class="g3">
+ <div class="f"><label for="go">วันที่ออกเดินทาง</label><input type="date" id="go"><p class="hint" id="goT"></p></div>
+ <div class="f"><label for="goH">เวลาออก</label><input id="goH" inputmode="numeric" autocomplete="off" placeholder="เช่น 0600"></div>
+ <div class="f"><label for="out">ออกจาก</label><select id="out"><option>บ้านพัก</option><option>สำนักงาน</option></select></div>
+ </div>
+ <div class="g3">
+ <div class="f"><label for="back">วันที่กลับถึง</label><input type="date" id="back"><p class="hint" id="backT"></p></div>
+ <div class="f"><label for="backH">เวลากลับถึง</label><input id="backH" inputmode="numeric" autocomplete="off" placeholder="เช่น 1700"></div>
+ <div class="f"><label for="home">กลับถึงที่</label><select id="home"><option>บ้านพัก</option><option>สำนักงาน</option></select></div>
+ </div>
+</fieldset>
+<fieldset><legend><span class="plate">เบี้ยเลี้ยงและที่พัก</span></legend>
+ <div class="g3">
+ <div class="f"><label for="rate">เบี้ยเลี้ยงวันละ (บาท)</label><input id="rate" class="money" inputmode="decimal" autocomplete="off" value="240"></div>
+ <div class="f"><label for="days">จำนวนวันที่เบิก</label><input id="days" class="money" inputmode="decimal" autocomplete="off"></div>
+ <div class="f"><label for="meals">หักอาหารที่ผู้จัดเลี้ยง (มื้อ)</label><input id="meals" class="money" inputmode="numeric" autocomplete="off"></div>
+ </div>
+ <p class="hint" id="count" role="status"></p>
+ <div class="g3">
+ <div class="f"><label for="stay">ค่าที่พัก</label><select id="stay"><option value="">ไม่เบิกค่าที่พัก</option><option value="จ่ายจริง">จ่ายจริง มีใบเสร็จ</option><option value="เหมาจ่าย">เหมาจ่าย</option></select></div>
+ <div class="f" id="nightsF"><label for="nights">จำนวนคืน</label><input id="nights" class="money" inputmode="numeric" autocomplete="off"></div>
+ <div class="f" id="h0F"><label for="h0">คืนละ (บาท) <span id="h0K"></span></label><input id="h0" class="money" inputmode="decimal" autocomplete="off"></div>
+ </div>
+ <div class="g2" id="lodM"></div>
+ <p class="hint" id="stayT">ไม่นับคืนที่นอนบนรถโดยสารหรือรถไฟ</p>
+</fieldset>
+<fieldset><legend><span class="plate">ค่าพาหนะและค่าใช้จ่ายอื่น</span></legend>
+ <div id="items"></div>
+ <button type="button" class="small" id="add">+ เพิ่มรายการ</button>
+ <p class="hint">รายการที่ไม่มีใบเสร็จ เว็บทำใบรับรองแทนใบเสร็จให้</p>
+ <p class="sum" id="sum" role="status"></p>
+ <div id="warn" class="notice warn" role="status" hidden></div>
+</fieldset>
+<fieldset><legend><span class="plate">เงินยืมและวันที่ <span class="opt">ไม่ได้ยืมเว้นว่างได้</span></span></legend>
+ <div class="g2">
+ <div class="f"><label for="loanNo">สัญญาเงินยืมเลขที่</label><input id="loanNo"></div>
+ <div class="f"><label for="loanD">วันที่ในสัญญา</label><input type="date" id="loanD"><p class="hint" id="loanDT"></p></div>
+ <div class="f"><label for="loanBy">ชื่อผู้ยืม</label><input id="loanBy" autocomplete="off"></div>
+ <div class="f"><label for="loanAmt">จำนวนเงินที่ยืม (บาท)</label><input id="loanAmt" class="money" inputmode="decimal" autocomplete="off"></div>
+ <div class="f"><label for="date">วันที่ในใบเบิก</label><input type="date" id="date"><p class="hint" id="dateT"></p></div>
+ <div class="f"><label for="docs">หลักฐานที่แนบ (ฉบับ)</label><input id="docs" class="money" inputmode="numeric" autocomplete="off"></div>
+ </div>
+ <div class="f"><label for="memo">หมายเหตุเพิ่มเติม</label><textarea id="memo" rows="2" data-one></textarea><p class="hint">เว็บเขียนวันเวลาออกและกลับลงหมายเหตุให้แล้ว ใส่เพิ่มเฉพาะเรื่องอื่น</p></div>
+</fieldset>
+<details id="more"><summary>เรียนใคร สังกัด และที่ทำการ<span id="moreNow"></span></summary>
+ <div class="in">
+  <div class="f"><label for="boss">เรียน</label><input id="boss" value="ผู้อำนวยการโรงพยาบาลพนา"></div>
+  <div class="g2">
+  <div class="f"><label for="org">สังกัด และที่ทำการ</label><input id="org" value="โรงพยาบาลพนา"></div>
+  <div class="f"><label for="amp">อำเภอ</label><input id="amp" value="พนา"></div>
+  <div class="f"><label for="prov">จังหวัด</label><input id="prov" value="อำนาจเจริญ"></div>
+  </div>
+ </div>
+</details>
+<div class="keep"><label class="check"><input type="checkbox" id="keep" checked>จำชื่อและตำแหน่งไว้ในเครื่องนี้</label>
+<p class="hint">เครื่องที่ใช้ร่วมกัน ให้เอาเครื่องหมายออก ชื่อที่จำไว้จะถูกลบทันที</p>
+</div>
+</form>
+<section class="paper" aria-label="ตัวอย่างใบจริง"><h2><span class="plate">ตัวอย่างใบจริง</span></h2><div class="flip" id="flip"><button type="button" class="small" id="prev">ก่อนหน้า</button><span id="flipT" role="status"></span><button type="button" class="small" id="next">ถัดไป</button></div><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างใบเบิกค่าใช้จ่ายในการเดินทางไปราชการตามที่กรอก"></canvas><div class="save"><button type="submit" form="form" id="pdf">บันทึก PDF</button><p id="msg" role="status"></p><p class="hint">ไฟล์มีครบทุกหน้า ทั้งใบเบิก หลักฐานการจ่ายเงิน และใบรับรองแทนใบเสร็จ พิมพ์แล้วเซ็นผู้ขอรับเงิน ช่องผู้ตรวจ ผู้อนุมัติ และผู้จ่ายเงิน เว้นไว้ให้เซ็น</p></div></section>
+</main>
+<script>
+/* ช่องที่ซ้ำกันหลายแถว สร้างก่อนโหลด form.js */
+{const bin='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>',$=i=>document.getElementById(i),N=[1,2,3,4,5];
+$('mates').innerHTML=N.map(i=>`<div class="mate g2" id="mate${i}" hidden><div class="f"><label for="m${i}n">ผู้ร่วมเดินทางคนที่ ${i}</label><input id="m${i}n" autocomplete="off"></div><div class="f"><label for="m${i}p">ตำแหน่ง</label><span class="with"><input id="m${i}p" autocomplete="off"><button type="button" data-delm="${i}" aria-label="ลบผู้ร่วมเดินทางคนที่ ${i}">${bin}</button></span></div></div>`).join('');
+$('lodM').innerHTML=N.map(i=>`<div class="f" id="h${i}F" hidden><label for="h${i}">คืนละ (บาท) <span id="h${i}K"></span></label><input id="h${i}" class="money" inputmode="decimal" autocomplete="off"></div>`).join('');
+$('items').innerHTML=[1,2,3,4,5,6,7,8,9,10].map(i=>`<div class="spell" id="row${i}"${i>1?' hidden':''}><h3><span>รายการที่ ${i}</span><button type="button" class="small" data-del="${i}" aria-label="ลบรายการที่ ${i}">ลบ</button></h3><div class="xg"><div class="f"><label for="d${i}">วันที่</label><input type="date" id="d${i}"></div><div class="f"><label for="t${i}">เวลา</label><input id="t${i}" inputmode="numeric" autocomplete="off" placeholder="เช่น 0600"></div><div class="f"><label for="k${i}">ชนิด</label><select id="k${i}"><option value="tn">ค่าพาหนะ ไม่มีใบเสร็จ</option><option value="tr">ค่าพาหนะ มีใบเสร็จ</option><option value="on">ค่าใช้จ่ายอื่น ไม่มีใบเสร็จ</option><option value="or">ค่าใช้จ่ายอื่น มีใบเสร็จ</option></select></div><div class="f"><label for="x${i}">รายละเอียด</label><textarea id="x${i}" rows="1" data-one></textarea>${i<2?'<p class="hint">เช่น ค่ารถโดยสารประจำทาง จากสถานีขนส่งอุบลราชธานี ถึงสถานีขนส่งหมอชิต</p>':''}</div><div class="f"><label for="a${i}">จำนวนเงิน (บาท)</label><input id="a${i}" class="money" inputmode="decimal" autocomplete="off"></div><div class="f" id="w${i}F" hidden><label for="w${i}">จำนวนเงินนี้คือ</label><select id="w${i}"><option value="each">จ่ายคนละเท่านี้</option><option value="one">จ่ายรวมทั้งคณะ เช่น เหมาแท็กซี่ ลงที่ผู้ขอเบิก</option></select></div></div></div>`).join('')}
+</script>
+<script src="../form.js?v=8"></script>
+<script src="../money.js?v=1"></script>
+<script src="travel.js?v=1"></script>
+<script src="../word.js?v=3"></script>
+</body></html>

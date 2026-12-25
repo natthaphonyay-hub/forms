@@ -11,7 +11,7 @@
 <title>บันทึกข้อความ ชี้แจงไม่ได้ลงเวลา</title>
 <link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
 <link rel="preload" as="image" href="../chicken-kit-clear.svg">
-<link rel="stylesheet" href="../theme.css?v=22">
+<link rel="stylesheet" href="../theme.css?v=23">
 </head>
 <body>
 <script src="../loader.js?v=1"></script>
@@ -67,7 +67,7 @@
 </form>
 <section class="paper" aria-label="ตัวอย่างใบจริง"><h2><span class="plate">ตัวอย่างใบจริง</span></h2><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างบันทึกข้อความตามที่กรอก"></canvas><div class="save"><div id="warn2" class="notice warn" hidden></div><button type="submit" form="form" id="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>บันทึก PDF</button><p id="msg" role="status"></p><p class="hint">พิมพ์แล้วเซ็น ออกเลขหนังสือ และเสนอตามขั้นตอนปกติ</p></div></section>
 </main>
-<script src="../form.js?v=7"></script>
+<script src="../form.js?v=8"></script>
 <script src="../memo.js?v=4"></script>
 <script>
 'use strict';
@@ -128,5 +128,5 @@ form.addEventListener('input',e=>{const id=e.target.name==='kind'?'kind':e.targe
 const pdfName=()=>'ชี้แจงลงเวลา_'+val('fullname')+'_'+MONTHS[el('month').value-1]+' '+el('year').value;
 boot();el('self').checked=el('selfKeep').value==='1';sync();draw();
 </script>
-<script src="../word.js?v=2"></script>
+<script src="../word.js?v=3"></script>
 </body></html>

@@ -35,10 +35,11 @@ function wrap(id,t,w1,w2){ // ไม่เกิน 2 บรรทัด
 function box(x,y,on){note({k:'box',l:x,r:x+10,y,on});g.lineWidth=.8;g.strokeRect(x,y-8,8,8);if(on){g.save();g.lineWidth=1.6;g.beginPath();g.moveTo(x+1.2,y-4.5);g.lineTo(x+3.6,y-1.4);g.lineTo(x+8.8,y-10);g.stroke();g.restore()}}
 function person(t,x,y,max){if(t){const f=fit('( '+t+' )',max);ink('( '+t+' )',x,y,{a:'center',z:f.z});return f.ok}ink('( ........................................ )',x,y,{a:'center'});return true}
 const FULL=2480;
-/* เตรียมกระดาษเปล่าก่อนวาดทุกครั้ง */
-function sheet(full){
- const w=full===true?FULL:Math.min(FULL,Math.max(600,Math.round(cv.clientWidth*(devicePixelRatio||1))));if(cv.width!==w){cv.width=w;cv.height=Math.round(w*3508/2480)}
- overflow=new Set();const s=cv.width/595.28;g.setTransform(s,0,0,s,0,0);g.fillStyle='#fff';g.fillRect(0,0,596,843);g.fillStyle=g.strokeStyle='#000';}
+/* เตรียมกระดาษเปล่าก่อนวาดทุกครั้ง · land = หน้านี้เป็น A4 แนวนอน (841.89 x 595.28 pt) */
+function sheet(full,land){
+ const W=land?3508:FULL,w=full===true?W:Math.min(W,Math.max(600,Math.round(cv.clientWidth*(devicePixelRatio||1)))),h=Math.round(land?w*2480/3508:w*3508/2480);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ cv.style.aspectRatio=land?'297/210':'';if(land)note({k:'land'});
+ overflow=new Set();const s=cv.width/(land?841.89:595.28);g.setTransform(s,0,0,s,0,0);g.fillStyle='#fff';g.fillRect(0,0,land?843:596,land?596:843);g.fillStyle=g.strokeStyle='#000';}
 let timer;function redraw(){clearTimeout(timer);timer=setTimeout(()=>draw(),80)}
 
 /* ---------- ตรวจช่อง ---------- */
@@ -56,10 +57,10 @@ function makePdf(){
  const pages=pageCount(),enc=new TextEncoder(),out=[],off=[];let n=0;
  const put=d=>{const b=typeof d==='string'?enc.encode(d):d;out.push(b);n+=b.length},obj=(i,d)=>{off[i]=n;put(i+' 0 obj\n'+d+'\nendobj\n')};
  put('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids['+Array.from({length:pages},(_,i)=>3+i*3+' 0 R').join(' ')+']/Count '+pages+'>>');
- for(let p=0;p<pages;p++){const k=3+p*3;draw(true,p+1);
+ for(let p=0;p<pages;p++){const k=3+p*3;draw(true,p+1);const A=cv.width>cv.height?'841.89 595.28':'595.28 841.89';
   const jpg=Uint8Array.from(atob(cv.toDataURL('image/jpeg',.92).split(',')[1]),c=>c.charCodeAt(0));
-  obj(k,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I '+(k+2)+' 0 R>>>>/Contents '+(k+1)+' 0 R>>');
-  const c='q 595.28 0 0 841.89 0 0 cm /I Do Q';obj(k+1,'<</Length '+c.length+'>>\nstream\n'+c+'\nendstream');
+  obj(k,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+A+']/Resources<</XObject<</I '+(k+2)+' 0 R>>>>/Contents '+(k+1)+' 0 R>>');
+  const c='q '+A.replace(' ',' 0 0 ')+' 0 0 cm /I Do Q';obj(k+1,'<</Length '+c.length+'>>\nstream\n'+c+'\nendstream');
   off[k+2]=n;put((k+2)+' 0 obj\n<</Type/XObject/Subtype/Image/Width '+cv.width+'/Height '+cv.height+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jpg.length+'>>\nstream\n');put(jpg);put('\nendstream\nendobj\n')}
  const x=n,size=3+pages*3;put('xref\n0 '+size+'\n0000000000 65535 f \n'+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+size+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF');draw();
  return new Blob(out,{type:'application/pdf'})}
