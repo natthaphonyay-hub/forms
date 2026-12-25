@@ -12,6 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
 <link rel="preload" as="image" href="../chicken-kit-clear.svg">
 <link rel="stylesheet" href="../theme.css?v=24">
+<link rel="stylesheet" href="../trip-next.css?v=1">
 </head>
 <body>
 <script src="../loader.js?v=1"></script>
@@ -72,7 +73,7 @@
 <label><input type="radio" name="pay" value="0" id="pay" checked>เบิกจาก รพ.พนา</label><label><input type="radio" name="pay" value="1">ผู้จัดออกให้</label><label><input type="radio" name="pay" value="2">ไม่ขอเบิก</label>
  </div></div>
  <div class="f" id="costF" role="group" aria-labelledby="cl"><span class="lab" id="cl">รายการที่ขอเบิก</span><div class="types pair">
-<label><input type="checkbox" name="cost" value="ค่าเบี้ยเลี้ยง" id="cost">ค่าเบี้ยเลี้ยง</label><label><input type="checkbox" name="cost" value="ค่าที่พัก">ค่าที่พัก</label><label><input type="checkbox" name="cost" value="ค่าพาหนะ">ค่าพาหนะ</label><label><input type="checkbox" name="cost" value="ค่าลงทะเบียน">ค่าลงทะเบียน</label>
+<label><input type="checkbox" name="cost" value="ค่าเบี้ยเลี้ยง" id="cost">ค่าเบี้ยเลี้ยง</label><label><input type="checkbox" name="cost" value="ค่าที่พัก">ค่าที่พัก</label><label><input type="checkbox" name="cost" value="ค่าพาหนะ">ค่าพาหนะ</label><label><input type="checkbox" name="cost" value="ค่าลงทะเบียน">ค่าลงทะเบียน</label><label><input type="checkbox" name="cost" value="ค่าใช้จ่ายอื่นที่จำเป็น">ค่าใช้จ่ายอื่น</label>
  </div></div>
 </fieldset>
 <fieldset><legend><span class="plate">หนังสือเชิญและรายละเอียด <span class="opt">ไม่มีเว้นว่างได้</span></span></legend>
@@ -110,7 +111,7 @@
 <p class="hint">เครื่องที่ใช้ร่วมกัน ให้เอาเครื่องหมายออก ชื่อที่จำไว้จะถูกลบทันที</p>
 </div>
 </form>
-<section class="paper" aria-label="ตัวอย่างใบจริง"><h2><span class="plate">ตัวอย่างใบจริง</span></h2><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างบันทึกขออนุมัติไปราชการตามที่กรอก"></canvas><div class="save"><div id="warn2" class="notice warn" hidden></div><button type="submit" form="form" id="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>บันทึก PDF</button><p id="msg" role="status"></p><p class="hint">พิมพ์แล้วเซ็น แนบหนังสือเชิญ ออกเลขหนังสือ และเสนอก่อนวันเดินทาง</p></div></section>
+<section class="paper" aria-label="ตัวอย่างใบจริง"><h2><span class="plate">ตัวอย่างใบจริง</span></h2><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างบันทึกขออนุมัติไปราชการตามที่กรอก"></canvas><div class="save"><div id="warn2" class="notice warn" hidden></div><button type="submit" form="form" id="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>บันทึก PDF</button><p id="msg" role="status"></p><p class="hint">พิมพ์แล้วเซ็น แนบหนังสือเชิญ ออกเลขหนังสือ และเสนอก่อนวันเดินทาง</p></div><nav class="next" aria-labelledby="nextH"><h3 id="nextH">บันทึกไฟล์แล้ว ทำต่อ</h3><a class="go-btn" href="../loan-216/index.html?plan=1">ไปต่อ กรอกสัญญายืมเงิน</a><a class="go-btn alt" href="../travel-8708/index.html?plan=1">ไม่ยืมเงิน กรอกใบเบิกหลังกลับ</a></nav></section>
 </main>
 <script src="../form.js?v=8"></script>
 <script src="../memo.js?v=4"></script>
@@ -181,8 +182,19 @@ el('add').addEventListener('click',()=>{const i=shown().length+1;el('row'+i).hid
 form.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const n=shown().length;for(let i=+b.dataset.del;i<n;i++)for(const k of'np')el('m'+i+k).value=el('m'+(i+1)+k).value;
  for(const k of'np')el('m'+n+k).value='';MATES.forEach(i=>[...'np'].forEach(k=>el('m'+i+k+'-err')&&setErr('m'+i+k)));el('row'+n).hidden=true;dirty=true;sync();redraw();el('add').focus()});
 const pdfName=()=>'ขอไปราชการ_'+val('fullname')+'_'+thai(el('go').value);
+/* เติมจากแผนไปราชการ (../plan-fill.js) */
+function fromPlan(p,r,put){
+ put('topic',p.topic);put('place',p.place);put('prov',p.prov);if(p.kind==='train'&&!el('act').value)put('act','เข้ารับการอบรม');for(const k of['from','to','go','back'])put(k,p[k]);
+ put('by',{bus:'รถโดยสารประจำทาง',air:'เครื่องบิน',car:'พาหนะส่วนตัว',bike:'พาหนะส่วนตัว',gov:'รถยนต์ราชการ',train:'-'}[p.by]);if(p.by==='train')put('veh','รถไฟ');else if(val('veh')==='รถไฟ')el('veh').value='';
+ const has=k=>r.rows.some(x=>k.includes(x.k)&&x.sum>0),want={'ค่าเบี้ยเลี้ยง':has(['al']),'ค่าที่พัก':has(['lod']),'ค่าพาหนะ':has(['tr','taxi']),'ค่าลงทะเบียน':has(['fee']),'ค่าใช้จ่ายอื่นที่จำเป็น':has(['ot'])};
+ document.querySelector('[name=pay][value="0"]').checked=true;for(const x of document.querySelectorAll('[name=cost]'))x.checked=want[x.value];
+ const a=r.span.before,b=r.span.after,day=(x,y)=>x>=y?'วันที่ '+thai(x):'วันที่ '+thai(x)+' ถึง '+thai(y),add=TravelDays;
+ if(!a&&!b)return'';put('why','ทั้งนี้ ข้าพเจ้าได้รับอนุมัติให้'+p.leaveK+(a?'ก่อนเริ่มปฏิบัติราชการ '+day(p.go,add(p.from,-1)):'')+(a&&b?' และ':'')+(b?'หลังเสร็จสิ้นการปฏิบัติราชการ '+day(add(p.to,1),p.back):'')+' จึงขออนุมัติช่วงเวลาดังกล่าวรวมในการเดินทางครั้งนี้ด้วย');
+ return'ใบลาต้องได้รับอนุมัติก่อนเสนอบันทึกนี้ และแก้วันที่ลาให้ตรงกับใบลา'}
+const TravelDays=(s,n)=>new Date(Date.parse(s+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
 boot();el('self').checked=el('selfKeep').value==='1';moreNow();sync();draw();
 el('reset').addEventListener('click',()=>{sync();redraw()});
 </script>
+<script src="../plan-fill.js?v=2"></script>
 <script src="../word.js?v=3"></script>
 </body></html>

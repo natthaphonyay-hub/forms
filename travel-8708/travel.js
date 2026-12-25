@@ -2,8 +2,8 @@
 /* ใบเบิกค่าใช้จ่ายในการเดินทางไปราชการ แบบ 8708
    หน้า 1-2 = ส่วนที่ 1 · หน้า 3 = ส่วนที่ 2 (แนวนอน) · หน้า 4 เป็นต้นไป = ใบรับรองแทนใบเสร็จ คนละใบ
    การนับวัน: พระราชกฤษฎีกาค่าใช้จ่ายในการเดินทางไปราชการ พ.ศ. 2526 มาตรา 16
-   อัตรา: ระเบียบกระทรวงการคลังฯ (ฉบับที่ 2) พ.ศ. 2554 ระดับชำนาญการพิเศษลงมา เบี้ยเลี้ยง 240 ที่พักเหมาจ่าย 800 จ่ายจริงห้องคนเดียว 1,500 */
-const LUMP=800,REAL=1500;
+   อัตรา เพดานที่พัก และการนับวันของงานอบรม อยู่ ../travel-rules.js */
+const TR=TravelRules,capNow=how=>TR.cap(el('kind').value,el('level').value,how,el('course').value);
 const KEEP=['fullname','position'],Z=15,MR5=[1,2,3,4,5],IT=[1,2,3,4,5,6,7,8,9,10],IK=['d','t','k','x','a','w'];
 const moreText=()=>'เรียน '+(val('boss')||'ยังไม่ใส่')+' สังกัด '+(val('org')||'ยังไม่ใส่');
 const now=new Date();el('date').value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
@@ -16,8 +16,8 @@ const num=id=>{const v=arNum(val(id));return v===''?0:/^\d+(\.\d+)?$/.test(v)?+v
 const gap=(a,b)=>Math.round((utc(b)-utc(a))/864e5);
 /* เวลาเดินทางทั้งหมด และจำนวนวันที่นับได้ตามมาตรา 16 */
 function trip(){const a=el('go').value,b=el('back').value,x=mins('goH'),y=mins('backH');if(!a||!b||x===null||y===null)return null;
- const t=gap(a,b)*1440+y-x;if(t<=0)return{bad:true};const d=Math.floor(t/1440),r=t%1440,over=a!==b;
- return{d,h:Math.floor(r/60),m:r%60,over,days:over?d+(r>720?1:0):r>720||d?1:r>360?.5:0}}
+ const t=gap(a,b)*1440+y-x;if(t<=0)return{bad:true};const d=Math.floor(t/1440),r=t%1440,over=a!==b,s=TR.span({go:a,goH:x,back:b,backH:y,from:a,to:b,stay:over&&el('dayTrip').checked?'home':''});
+ return{d,h:Math.floor(r/60),m:r%60,over,days:TR.days(el('kind').value,s.one,s.over)*s.trips}}
 let ownDays=false; /* ผู้ใช้แก้จำนวนวันเอง */
 function calc(){
  const M=mates(),rate=satang('rate')||0,days=num('days')||0,meals=num('meals')||0,al=Math.max(0,Math.round(rate*days-rate/3*meals)),stay=el('stay').value,nights=stay?num('nights')||0:0;
@@ -147,15 +147,18 @@ function check(){
  over.forEach(i=>{if(i&&!e[i]&&ALL.includes(i))e[i]='ข้อความยาวเกินช่องในใบ โปรดย่อให้สั้นลง'});
  return report(e,ALL)}
 function flip(){const n=PAGES();if(cur>n)cur=n;const p=cur>3?certs()[cur-4]:null;el('flipT').textContent='หน้า '+cur+' จาก '+n+' '+(cur<3?'ใบเบิก':cur===3?'หลักฐานการจ่ายเงิน':'ใบรับรองแทนใบเสร็จ'+(n>4&&p.n?' '+p.n:''));el('prev').disabled=cur<2;el('next').disabled=cur>=n}
-function warnings(c,t){const W=[],go=el('go').value,bk=el('back').value,cap=c.stay==='เหมาจ่าย'?LUMP:REAL;
- if(c.stay&&c.P.some(p=>p.night>cap*100))W.push('ค่าที่พักเกินคืนละ '+money(cap*100).slice(0,-3)+' บาท ซึ่งเป็นเพดานแบบ'+c.stay+'ของระดับชำนาญการพิเศษลงมา ส่วนเกินอาจต้องจ่ายเอง โปรดถามการเงิน');
+function warnings(c,t){const W=[],go=el('go').value,bk=el('back').value,train=TR.isTrain(el('kind').value),lump=c.stay==='เหมาจ่าย',cap=capNow(lump?'lump':'one'),b=s=>money(s).slice(0,-3);
+ if(lump&&train)W.push('งานอบรมหรืองานจัดงาน เบิกที่พักแบบเหมาจ่ายไม่ได้ ต้องจ่ายจริงและมีใบเสร็จ');
+ else if(c.stay&&c.P.some(p=>p.night>cap))W.push('ค่าที่พักเกินคืนละ '+b(cap)+' บาท ซึ่งเป็นเพดาน'+(lump?'เหมาจ่าย':'ห้องพักคนเดียว (พักคู่คนละ '+b(capNow('two'))+' บาท)')+(train?'ของงานอบรม':'ของระดับนี้')+' ส่วนเกินต้องจ่ายเอง เว้นแต่ได้รับอนุมัติเพิ่ม');
  if(c.stay&&go&&bk&&c.nights>Math.max(0,gap(go,bk)))W.push('จำนวนคืนที่พักมากกว่าจำนวนคืนที่เดินทาง');
  if(t&&!t.bad&&c.days>t.days)W.push('เบี้ยเลี้ยง '+c.days+' วัน มากกว่าที่นับได้ '+t.days+' วัน');
+ const no=shownM().length-mates().length;if(no)W.push('ยังไม่ใส่ชื่อผู้ร่วมเดินทาง '+no+' คน ยอดรวมจึงยังไม่นับส่วนของคนนั้น');
  const o=filled().filter(i=>{const d=el('d'+i).value;return d&&go&&bk&&(d<go||d>bk)});if(o.length)W.push('วันที่ของรายการที่ '+o.join(' ')+' อยู่นอกช่วงเดินทาง');
  return W}
 function sync(){
  const t=trip(),group=shownM().length>0;if(!ownDays)el('days').value=t&&!t.bad?String(t.days):'';
  el('count').textContent=t?t.bad?'เวลากลับต้องหลังเวลาออก':'เดินทางรวม '+t.d+' วัน '+t.h+' ชั่วโมง'+(t.m?' '+t.m+' นาที':'')+' นับเบี้ยเลี้ยงได้ '+t.days+' วัน'+(ownDays?' (แก้เองอยู่ ลบตัวเลขเพื่อกลับไปใช้ค่าที่นับให้)':''):'กรอกวันและเวลาเดินทาง เว็บนับจำนวนวันให้';
+ el('courseF').hidden=!TR.isTrain(el('kind').value);el('homeF').hidden=!t||t.bad||!t.over;
  for(const k of['go','back','refD','loanD','date'])el(k+'T').textContent=thai(el(k).value,true);
  const stay=!!el('stay').value;el('mates').hidden=!group;el('nightsF').hidden=el('h0F').hidden=el('stayT').hidden=!stay;el('lodM').hidden=!stay||!group;
  el('h0K').textContent=group?'ผู้ขอเบิก':'';for(const i of MR5){const on=!el('mate'+i).hidden;el('h'+i+'F').hidden=!on;el('h'+i+'K').textContent=val('m'+i+'n')||'ผู้ร่วมเดินทางคนที่ '+i}
@@ -165,11 +168,12 @@ function sync(){
  el('add').hidden=shown().length>=IT.length;el('addM').hidden=shownM().length>=5;for(const b of form.querySelectorAll('[data-del]'))b.hidden=shown().length<2;flip()}
 form.addEventListener('input',e=>{const id=e.target.id;if(id!=='keep')dirty=true;if(id==='days')ownDays=val('days')!=='';
  if(id==='go'&&!el('d1').value)el('d1').value=el('go').value;
- if(id==='stay'&&el('stay').value==='เหมาจ่าย')for(const i of[0,...shownM()])if(!val('h'+i))el('h'+i).value=money(LUMP*100);
+ if(id==='stay'&&el('stay').value==='เหมาจ่าย'&&capNow('lump'))for(const i of[0,...shownM()])if(!val('h'+i))el('h'+i).value=money(capNow('lump'));
+ if(id==='level'&&['','240','240.00','270','270.00'].includes(val('rate')))el('rate').value=String(TR.LEVEL[el('level').value].rate/100);
  el('msg').textContent='';if(el(id+'-err'))setErr(id);sync();if(id==='keep')remember();redraw()});
 form.addEventListener('focusout',e=>{const id=e.target.id;if(/^(a\d+|h\d|loanAmt)$/.test(id)){const s=satang(id);if(s!==null)e.target.value=money(s)}if(/^(goH|backH|t\d+)$/.test(id)&&clock(id))e.target.value=clock(id)});
 el('add').addEventListener('click',()=>{const n=shown().length,i=n+1;el('row'+i).hidden=false;el('d'+i).value=el('d'+n).value;sync();el('d'+i).focus()});
-el('addM').addEventListener('click',()=>{const i=shownM().length+1;el('mate'+i).hidden=false;if(el('stay').value==='เหมาจ่าย')el('h'+i).value=money(LUMP*100);sync();el('m'+i+'n').focus()});
+el('addM').addEventListener('click',()=>{const i=shownM().length+1;el('mate'+i).hidden=false;if(el('stay').value==='เหมาจ่าย'&&capNow('lump'))el('h'+i).value=money(capNow('lump'));sync();el('m'+i+'n').focus()});
 /* ลบแถว: เลื่อนแถวล่างขึ้นมาแทน */
 function drop(i,n,keys){for(;i<n;i++)for(const k of keys)el(k(i)).value=el(k(i+1)).value;for(const k of keys){const x=el(k(n));if(x.tagName==='SELECT')x.selectedIndex=0;else x.value=''}ALL.forEach(k=>el(k+'-err')&&setErr(k));dirty=true}
 form.addEventListener('click',e=>{const b=e.target.closest('[data-del],[data-delm]');if(!b)return;
@@ -177,4 +181,17 @@ form.addEventListener('click',e=>{const b=e.target.closest('[data-del],[data-del
  else{const n=shownM().length,i=+b.dataset.delm;drop(i,n,[j=>'m'+j+'n',j=>'m'+j+'p',j=>'h'+j]);el('mate'+n).hidden=true;sync();el('addM').focus()}redraw()});
 const turn=d=>{cur+=d;flip();draw()};el('prev').addEventListener('click',()=>turn(-1));el('next').addEventListener('click',()=>turn(1));
 const pdfName=()=>'ใบเบิกไปราชการ_'+val('fullname')+'_'+el('go').value;
+/* เติมจากแผนไปราชการ (../plan-fill.js) ค่าโดยสารใส่เป็นยอดไปกลับ 1 รายการ ให้แยกเป็นเที่ยวเองตามจริง */
+function fromPlan(p,r,put){
+ put('kind',p.kind);put('level',p.level==='junior'?'mid':p.level);put('course',p.course);el('dayTrip').checked=p.stay==='home';for(const k of['go','back'])put(k,p[k]);const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+'.'+String(m%60).padStart(2,'0');put('goH',hm(p.goH));put('backH',hm(p.backH));
+ const at=(p.place?' ณ '+p.place:'')+(p.prov?' จังหวัด'+p.prov:'');if(p.topic||at)put('job',(p.topic+at).trim());put('rate',String(r.rate/100));el('meals').value=r.meals||'';
+ {const t=trip();ownDays=!t||t.days!==r.days;if(ownDays)el('days').value=String(r.days)}
+ const pays=p.stay==='lump'||p.stay==='one'||p.stay==='two';el('stay').value=!pays||!r.nights?'':p.stay==='lump'?'เหมาจ่าย':'จ่ายจริง';el('nights').value=pays&&r.nights?r.nights:'';
+ for(let i=1;i<p.n&&i<=5;i++)el('mate'+i).hidden=false;
+ for(let i=0;i<=5;i++)el('h'+i).value=pays&&r.nights&&i<p.n&&!r.guess?money(p.stay==='two'&&i>=r.pair?r.perSolo:r.per):'';
+ const one=k=>r.rows.find(x=>x.k===k&&x.sum>0),tr=one('tr'),X=[];
+ if(tr)X.push(p.by==='car'||p.by==='bike'?['tn','เงินชดเชยพาหนะส่วนตัว ไปกลับ '+p.km+' กิโลเมตร'+(r.span.trips>1?' จำนวน '+r.span.trips+' วัน':'')+(p.cars>1?' '+p.cars+' คัน':''),tr.sum,'one']:[p.by==='air'?'tr':'tn',tr.name+'ไปกลับ'+(r.span.trips>1?' '+r.span.trips+' วัน':''),Math.round(tr.sum/p.n),'each']);
+ if(one('taxi'))X.push(['tn','ค่ารถรับจ้าง',one('taxi').sum,'one']);if(one('fee'))X.push(['or','ค่าลงทะเบียน',p.fee,'each']);if(one('ot'))X.push(['or','ค่าใช้จ่ายอื่น',one('ot').sum,'one']);
+ for(const i of IT){const x=X[i-1];el('row'+i).hidden=!x&&i>1;el('d'+i).value=x?p.go:'';el('t'+i).value='';el('k'+i).value=x?x[0]:'tn';el('x'+i).value=x?x[1]:'';el('a'+i).value=x?money(x[2]):'';el('w'+i).value=x?x[3]:'each';for(const k of IK)if(el(k+i+'-err'))setErr(k+i)}
+ return'ค่าพาหนะใส่เป็นยอดไปกลับรวม 1 รายการ ให้แยกเป็นรายเที่ยวและแก้วันที่ตามจริง'+(r.guess&&r.nights?' แผนยังไม่มีราคาห้อง จึงเว้นค่าที่พักไว้ ให้ใส่ตามใบเสร็จ':'')+(r.span.trips>1?' ไปเช้าเย็นกลับหลายวัน ให้แนบเวลาออกและเวลากลับของแต่ละวัน':'')+(p.n>6?' ใบนี้ใส่ได้ 6 คน ที่เหลือทำอีกใบ':'')}
 boot();sync();

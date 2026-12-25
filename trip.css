@@ -1,0 +1,81 @@
+/* หน้าวางแผนไปราชการ และหน้าถามตอบ ใช้ต่อจาก theme.css */
+.paper .total{background:var(--p);color:#fff;border-radius:8px;padding:.9rem 1.1rem;margin:0}
+.total b{display:block;font-size:2.25rem;line-height:1.25}
+.total span{display:block}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.6rem 0 0}
+.facts div{background:var(--soft-p);border-radius:8px;padding:.6rem .9rem}
+.facts dt{font-weight:600}.facts dd{margin:0;font-size:.94rem}.facts dd b{display:block;font-size:1.5rem;line-height:1.3}
+.lines{list-style:none;margin:1rem 0 0;padding:0}
+.lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 1rem;padding:.6rem 0;border-top:1px solid var(--bar)}
+.lines b{font-weight:600}.lines span{grid-column:1/-1}
+.ref{color:var(--mut);font-size:.875rem;overflow-wrap:anywhere}
+.empty{background:var(--soft-p);border-radius:8px;padding:1rem 1.1rem;margin:0}
+.paper .warn{margin:1rem 0 0}
+.paper .small{margin-top:1rem}
+.wide{max-width:1180px;margin:0 auto;padding:0 1.25rem 2.5rem}
+.wide h2{font-size:1.35rem;font-weight:700;margin:0 0 .75rem}
+.steps{display:grid;gap:1.25rem 2rem;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.steps h3{margin:0;background:var(--bar);border-radius:8px;padding:.3rem .8rem;font-size:1.1rem;font-weight:700}
+.steps ul{margin:.6rem 0 1rem;padding-left:1.25rem}.steps li{margin-bottom:.45rem}
+.steps ul:has(+.go-btn){margin-bottom:.75rem}
+nav+.go-btn{margin-top:.75rem}
+.endrow .hint{text-wrap:balance}
+.endrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1rem}.endrow .hint{flex:1 1 16rem;margin:0}
+/* มือถือ: ยอดติดล่างจอระหว่างกรอก */
+.peek{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:52px;padding:.4rem 1.25rem;background:var(--p);color:#fff;font-weight:600}
+.peek{text-decoration:none}.peek span:last-child{text-decoration:underline;text-underline-offset:.25em}
+.peek b{font-size:1.25rem}
+.peek:focus-visible{--focus:#fff;outline-offset:-5px}
+@media(min-width:960px){.peek{display:none}}
+/* จอคอม: ยอดต้องเห็นก่อน จึงติดด้านบน ไม่ใช่เลื่อนไปหาปุ่มล่าง */
+@media(min-width:960px){.plan .paper{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;padding-right:.25rem}}
+/* พื้นเขียวมะกอก: ปุ่มกลับสารบัญต้องจางกว่าสีอื่น ตัวหนังสือจึงอ่านชัด (4.5 ขึ้นไป) */
+.c-olive header .back:not(:hover){background:rgb(255 255 255/.06)}
+/* ถามตอบ */
+.faq{max-width:860px;margin:0 auto;padding:1.25rem 1.25rem 3rem}
+.faq h2{font-size:1.35rem;font-weight:700;margin:2rem 0 .5rem;scroll-margin-top:1rem}
+.faq details{border:1px solid var(--line);border-radius:8px;background:var(--field);margin:0 0 .6rem;padding:0 1rem}
+.faq summary{padding:.75rem 0;font-size:1.05rem}
+.faq summary>span{color:var(--ink);font-size:1rem;margin-top:.25rem}
+.faq details[open] summary{border-bottom:1px solid var(--bar)}
+.faq details>:last-child{margin-bottom:1rem}
+.faq details p,.faq details ul,.faq details ol{margin:.7rem 0 0}.faq details li{margin-bottom:.35rem}
+.faq .tag{display:inline-block;background:var(--soft-p);border-radius:6px;padding:.05rem .5rem;font-weight:600;font-size:.94rem}
+.jump{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:1rem 0 0;list-style:none}
+.jump a{display:flex;align-items:center;min-height:44px;padding:.2rem .9rem;border:1px solid var(--p);border-radius:8px;color:var(--p);background:var(--field);text-decoration:none;font-weight:600}
+.jump a:hover{background:var(--soft-p)}
+.tbl{overflow-x:auto}
+.faq table{border-collapse:collapse;width:100%;margin-top:.7rem}
+.faq th,.faq td{border:1px solid var(--line);padding:.4rem .6rem;text-align:left;vertical-align:top}.faq th{background:var(--bar)}.faq td.n{text-align:right;white-space:nowrap}
+.src li{margin-bottom:.6rem;overflow-wrap:anywhere}
+/* แผนภาพ: แถบเวลา ช่องทึบ = นับ ช่องจาง = ไม่นับ ช่องลาย = ลา */
+.tl{margin:1rem 0 0}
+.bar{display:flex;gap:3px;min-height:44px}
+.bar i,.key i{font-style:normal;border-radius:5px}
+.bar i{flex:1 1 0;min-width:0;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:.94rem;line-height:1.25;white-space:nowrap}
+.on{background:var(--p);color:#fff}
+.rest{background:var(--field);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.off{background:repeating-linear-gradient(135deg,var(--bar) 0 6px,var(--field) 6px 12px);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.ends{display:flex;justify-content:space-between;gap:1rem;font-size:.94rem;margin-top:.3rem}.ends span:last-child{text-align:right}
+.key{list-style:none;margin:.5rem 0 0;padding:0}.key li{display:flex;gap:.6rem;align-items:baseline;margin:.2rem 0}
+.key i{flex:none;width:1.1rem;height:1.1rem;transform:translateY(.15rem)}
+/* เส้นทางทีละขั้น */
+.path{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:1.6rem;grid-template-columns:minmax(0,1fr)}
+.path li{position:relative;background:var(--field);border:2px solid var(--p);border-radius:8px;padding:.7rem .8rem;display:flex;flex-direction:column}
+.path b{font-size:1.1rem;line-height:1.35}.path span{flex:1;margin:.15rem 0 .6rem}
+.path .go-btn{margin:0;align-self:flex-start}
+.path li+li::before{content:"";position:absolute;left:50%;top:-1.3rem;border:.55rem solid transparent;border-top-color:var(--p);border-bottom:0;transform:translateX(-50%)}
+@media(min-width:860px){.path{grid-template-columns:repeat(5,minmax(0,1fr))}.path li+li::before{left:-1.25rem;top:50%;border:.55rem solid transparent;border-left-color:var(--p);border-right:0;transform:translateY(-50%)}}
+/* ทางแยก: คำถามบน คำตอบล่าง */
+.fork{margin:.9rem 0 0}.fork .q{background:var(--p);color:#fff;border-radius:8px;padding:.55rem .9rem;text-align:center;font-weight:600}
+.fork .ways{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:.6rem;margin-top:1rem}
+.fork .ways>div{position:relative;border:2px solid var(--p);border-radius:8px;background:var(--soft-p);padding:.5rem .7rem;text-align:center}
+.fork .ways>div::before{content:"";position:absolute;left:50%;top:-1rem;height:calc(1rem - 2px);border-left:2px solid var(--p)}
+.fork .ways span{display:block}.fork .ways b{display:block;font-size:1.1rem;line-height:1.35}
+/* การ์ดคำถาม: คำตอบ แผนภาพ และปุ่มเห็นเลย รายละเอียดกดดู */
+.qa{border:1px solid var(--line);border-radius:8px;background:var(--field);padding:.9rem 1rem .3rem;margin:0 0 .75rem}
+.qa h3{font-size:1.1rem;font-weight:700;margin:0;text-wrap:balance}.qa>p{margin:.25rem 0 0}
+.qa .go-btn{margin:.9rem .5rem .2rem 0}
+.faq .qa details{border:0;border-radius:0;background:none;padding:0;margin:.35rem 0 0}.faq .qa summary{padding:.5rem 0;font-size:1rem;color:var(--p)}
+@media(max-width:600px){.fork .ways{grid-template-columns:minmax(0,1fr);gap:.5rem}.fork .ways>div+div::before{display:none}}

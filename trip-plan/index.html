@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th" class="c-olive">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#676815">
+<meta name="description" content="กรอกวันเวลาเดินทาง แล้วดูว่าเบิกได้เท่าไร นับกี่วัน พักได้กี่คืน ต้องเก็บเอกสารอะไร">
+<meta property="og:title" content="วางแผนไปราชการ เบิกได้เท่าไร">
+<meta property="og:description" content="ดูยอดที่เบิกได้ จำนวนวัน จำนวนคืน และเอกสารที่ต้องเก็บ พร้อมข้อระเบียบ">
+<title>วางแผนไปราชการ เบิกได้เท่าไร</title>
+<link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
+<link rel="preload" as="image" href="../chicken-kit-clear.svg">
+<link rel="stylesheet" href="../theme.css?v=24">
+<link rel="stylesheet" href="../trip-next.css?v=1">
+<link rel="stylesheet" href="../trip.css?v=3">
+</head>
+<body class="plan">
+<script src="../loader.js?v=1"></script>
+<header><a class="back" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>สารบัญเอกสาร</a><h1>วางแผน<span class="nb">ไปราชการ</span> <span class="nb">เบิกได้เท่าไร</span></h1><p>กรอกวันเวลาเดินทาง แล้วดูยอด จำนวนวัน จำนวนคืน และเอกสารที่ต้องเก็บ เฉพาะการเดินทางในประเทศ</p><img class="logo" src="../chicken-kit-clear.svg" width="96" height="96" alt="โลโก้ไก่ขาวถือเข็มฉีดยาและแคปซูล"></header>
+<main>
+<div class="wrap">
+<form id="form" novalidate autocomplete="off">
+<fieldset><legend>งานแบบไหน ใครไป</legend>
+ <div class="f"><label for="kind">งานที่ไป</label><select id="kind"><option value="">เลือกงานที่ไป</option><option value="work">ราชการทั่วไป ประชุมราชการ</option><option value="train">อบรม สัมมนา ประชุมเชิงปฏิบัติการ ดูงาน</option><option value="event">ร่วมงานมหกรรม นิทรรศการ งานประกวด</option></select><p class="hint" id="kindT">เลือกให้ตรง เพราะเพดานที่พักและวิธีนับวันไม่เหมือนกัน</p></div>
+ <div class="g2">
+ <div class="f"><label for="level">ระดับตำแหน่ง</label><select id="level"><option value="junior">ปฏิบัติการ ปฏิบัติงาน ลูกจ้าง</option><option value="mid" selected>ชำนาญการ ชำนาญการพิเศษ</option><option value="high">เชี่ยวชาญ อำนวยการสูง</option><option value="top">ทรงคุณวุฒิ บริหารสูง</option></select><p class="hint" id="levelT"></p></div>
+ <div class="f"><label for="n">ไปกี่คน</label><input id="n" class="money" inputmode="numeric" value="1"><p class="hint">คนละระดับ ให้คิดแยกทีละระดับ</p></div>
+ </div>
+</fieldset>
+<fieldset><legend>วันงานและวันเดินทาง</legend>
+ <div class="g4">
+ <div class="f"><label for="from">งานเริ่ม</label><input type="date" id="from"><p class="hint" id="fromT"></p></div>
+ <div class="f"><label for="fromH">เวลาเริ่ม</label><input id="fromH" inputmode="numeric" value="08.30"></div>
+ <div class="f"><label for="to">งานเสร็จ</label><input type="date" id="to"><p class="hint" id="toT"></p></div>
+ <div class="f"><label for="toH">เวลาเสร็จ</label><input id="toH" inputmode="numeric" value="16.30"></div>
+ <div class="f"><label for="go">ออกจากบ้าน</label><input type="date" id="go"><p class="hint" id="goT"></p></div>
+ <div class="f"><label for="goH">เวลาออก</label><input id="goH" inputmode="numeric" placeholder="เช่น 0600"></div>
+ <div class="f"><label for="back">กลับถึงบ้าน</label><input type="date" id="back"><p class="hint" id="backT"></p></div>
+ <div class="f"><label for="backH">เวลากลับถึง</label><input id="backH" inputmode="numeric" placeholder="เช่น 1700"></div>
+ </div>
+ <p class="hint">ออกจากที่ทำงานหรือกลับเข้าที่ทำงาน ให้ใช้เวลานั้นแทนบ้าน</p>
+ <div class="g2">
+ <div class="f"><label for="leave">ลาพ่วงกับการเดินทาง</label><select id="leave"><option value="">ไม่ลา</option><option value="before">ลาก่อนงานเริ่ม</option><option value="after">ลาต่อหลังงานเสร็จ</option><option value="both">ลาทั้งก่อนและหลังงาน</option></select></div>
+ <div class="f" id="leaveKF" hidden><label for="leaveK">ลาแบบไหน</label><select id="leaveK"><option>ลาพักผ่อน</option><option>ลากิจส่วนตัว</option></select></div>
+ </div>
+</fieldset>
+<fieldset><legend>ที่พัก<span id="mealL"></span></legend>
+ <div class="g2">
+ <div class="f"><label for="stay">พักแบบไหน</label><select id="stay"><option value="two">จ่ายจริง พัก 2 คนต่อห้อง</option><option value="one" selected>จ่ายจริง พักคนเดียว</option><option value="lump">เหมาจ่าย ไม่ต้องมีใบเสร็จ</option><option value="given">ผู้จัดหรือราชการจัดที่พักให้</option><option value="home">ไปเช้าเย็นกลับ ไม่ค้างคืน</option><option value="">ค้างคืน แต่ไม่เบิกค่าที่พัก</option></select></div>
+ <div class="f" id="priceF"><label for="price" id="priceL">ค่าห้อง คืนละ (บาทต่อห้อง)</label><input id="price" class="money" inputmode="decimal"><p class="hint">ยังไม่รู้เว้นว่างได้ เว็บใช้เพดานให้</p></div>
+ <div class="f" id="rideF"><label for="ride">คืนที่นอนบนรถทัวร์หรือรถไฟ</label><input id="ride" class="money" inputmode="numeric" placeholder="0"><p class="hint" id="rideT"></p></div>
+ <div class="f" id="courseF" hidden><label for="course">ประเภทของงานอบรม</label><select id="course"><option value="b">ประเภท ข (งานส่วนใหญ่)</option><option value="a">ประเภท ก (ผู้เข้าอบรมเกินครึ่งเป็นระดับสูง)</option></select></div>
+ <div class="f" id="mealsF" hidden><label for="meals">ผู้จัดเลี้ยงอาหารกี่มื้อ รวมทุกวัน</label><input id="meals" class="money" inputmode="numeric" placeholder="0"><p class="hint">นับเฉพาะมื้อเช้า กลางวัน เย็น</p></div>
+ </div>
+ <label class="check" id="upF"><input type="checkbox" id="up">ได้รับอนุมัติเพิ่มเพดานที่พัก 25% (พื้นที่ค่าครองชีพสูงหรือแหล่งท่องเที่ยว)</label>
+</fieldset>
+<fieldset><legend>พาหนะและค่าใช้จ่ายอื่น</legend>
+ <div class="g2">
+ <div class="f"><label for="by">พาหนะหลัก</label><select id="by"><option value="bus">รถโดยสารประจำทาง รถทัวร์</option><option value="train">รถไฟ</option><option value="air">เครื่องบิน</option><option value="car">รถยนต์ส่วนตัว</option><option value="bike">รถจักรยานยนต์ส่วนตัว</option><option value="gov">รถราชการ หรือผู้จัดจัดรถให้</option></select></div>
+ <div class="f" id="fareF"><label for="fare">ค่าโดยสารไปกลับ คนละ (บาท)</label><input id="fare" class="money" inputmode="decimal"></div>
+ <div class="f" id="kmF" hidden><label for="km">ระยะทางไปกลับ (กิโลเมตร)</label><input id="km" class="money" inputmode="decimal"></div>
+ <div class="f" id="carsF" hidden><label for="cars">จำนวนคัน</label><input id="cars" class="money" inputmode="numeric" value="1"></div>
+ <div class="f" id="groundF" hidden><label for="ground">ค่ารถโดยสารเส้นทางเดียวกัน ไปกลับ คนละ (บาท)</label><input id="ground" class="money" inputmode="decimal"></div>
+ </div>
+ <label class="check" id="urgentF" hidden><input type="checkbox" id="urgent">จำเป็นรีบด่วนเพื่อประโยชน์ราชการ และจะเขียนเหตุผลในบันทึก</label>
+ <p class="hint" id="byT"></p>
+ <div class="g3">
+ <div class="f"><label for="taxi">แท็กซี่ รถรับจ้าง</label><input id="taxi" class="money" inputmode="decimal"><p class="hint">ยอดรวมทั้งคณะ</p></div>
+ <div class="f"><label for="fee">ค่าลงทะเบียน</label><input id="fee" class="money" inputmode="decimal"><p class="hint">คนละเท่าไร</p></div>
+ <div class="f"><label for="other">ค่าอื่นที่จำเป็น</label><input id="other" class="money" inputmode="decimal"><p class="hint">ยอดรวมทั้งคณะ ไม่แน่ใจให้ถามการเงินก่อน</p></div>
+ </div>
+</fieldset>
+<fieldset><legend>ชื่องานและสถานที่ <span class="opt">ใส่แล้วแบบเอกสารเติมให้</span></legend>
+ <div class="f"><label for="topic">ชื่องานหรือเรื่อง</label><input id="topic"></div>
+ <div class="g2">
+ <div class="f"><label for="place">สถานที่</label><input id="place"></div>
+ <div class="f"><label for="prov">จังหวัด</label><input id="prov"></div>
+ </div>
+</fieldset>
+<div class="endrow"><p class="hint">เว็บจำแผนนี้ไว้ในเครื่องนี้ กลับมาทำใบเบิกหลังเดินทางได้ ไม่ส่งออกไปไหน</p><button type="button" class="small" id="clear">ล้างแผนนี้ เริ่มใหม่</button></div>
+</form>
+<section class="paper" id="result" aria-label="สรุปที่เบิกได้" tabindex="-1"><h2>สรุปที่เบิกได้</h2>
+ <p class="empty" id="empty"></p>
+ <div id="out" hidden>
+ <p class="total" role="status"><span>เบิกได้ประมาณ</span><b id="sum"></b><span id="each"></span></p>
+ <dl class="facts"><div><dt>เบี้ยเลี้ยง</dt><dd><b id="fDays"></b><span id="fDaysT"></span></dd></div><div><dt>ที่พัก</dt><dd><b id="fNights"></b><span id="fNightsT"></span></dd></div></dl>
+ <figure class="tl" id="tl"></figure>
+ <div id="warn" class="notice warn" hidden></div>
+ <ul class="lines" id="lines"></ul>
+ <button type="button" class="small" id="copy">คัดลอกสรุป</button><p id="msg" role="status"></p>
+ <p class="hint">ยอดนี้เป็นประมาณการ การเงินเป็นผู้ตรวจและผู้อำนวยการเป็นผู้อนุมัติ สงสัยข้อไหนดูที่ <a href="../trip-faq/index.html">ถามตอบเรื่องไปราชการ</a></p>
+ </div>
+</section>
+</div>
+<section class="wide" aria-labelledby="docsH"><h2 id="docsH">เอกสารที่ต้องเตรียม</h2><div class="steps">
+ <div><h3>ก่อนไป</h3><ul id="before"></ul><a class="go-btn" href="../trip-request/index.html?plan=1">ไปต่อ กรอกบันทึกขออนุมัติ</a><a class="go-btn" href="../loan-216/index.html?plan=1">ไปต่อ กรอกสัญญายืมเงิน</a></div>
+ <div><h3>ระหว่างเดินทาง</h3><ul id="during"></ul></div>
+ <div><h3>หลังกลับ</h3><ul id="after"></ul><a class="go-btn" href="../travel-8708/index.html?plan=1">ไปต่อ กรอกใบเบิก 8708</a></div>
+</div></section>
+<a class="peek" id="peek" href="#result" hidden><span>ประมาณ <b id="peekS"></b> บาท</span><span>ดูสรุป</span></a>
+</main>
+<script src="../travel-rules.js?v=2"></script>
+<script src="plan.js?v=2"></script>
+</body></html>

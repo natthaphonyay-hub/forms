@@ -12,6 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
 <link rel="preload" as="image" href="../chicken-kit-clear.svg">
 <link rel="stylesheet" href="../theme.css?v=24">
+<link rel="stylesheet" href="../trip-next.css?v=1">
 </head>
 <body>
 <script src="../loader.js?v=1"></script>
@@ -45,11 +46,17 @@
  </div>
 </fieldset>
 <fieldset><legend><span class="plate">เบี้ยเลี้ยงและที่พัก</span></legend>
+ <div class="g2">
+ <div class="f"><label for="kind">งานที่ไป</label><select id="kind"><option value="work">ราชการทั่วไป ประชุมราชการ</option><option value="train">อบรม สัมมนา ประชุมเชิงปฏิบัติการ ดูงาน</option><option value="event">ร่วมงานมหกรรม นิทรรศการ งานประกวด</option></select></div>
+ <div class="f"><label for="level">ระดับตำแหน่ง</label><select id="level"><option value="mid">ชำนาญการพิเศษ ลงมา</option><option value="high">เชี่ยวชาญ อำนวยการสูง</option><option value="top">ทรงคุณวุฒิ บริหารสูง</option></select></div>
+ </div>
  <div class="g3">
  <div class="f"><label for="rate">เบี้ยเลี้ยงวันละ (บาท)</label><input id="rate" class="money" inputmode="decimal" autocomplete="off" value="240"></div>
  <div class="f"><label for="days">จำนวนวันที่เบิก</label><input id="days" class="money" inputmode="decimal" autocomplete="off"></div>
  <div class="f"><label for="meals">หักอาหารที่ผู้จัดเลี้ยง (มื้อ)</label><input id="meals" class="money" inputmode="numeric" autocomplete="off"></div>
  </div>
+ <div class="f" id="courseF" hidden><label for="course">ประเภทของงานอบรม</label><select id="course"><option value="b">ประเภท ข (งานส่วนใหญ่)</option><option value="a">ประเภท ก (ผู้เข้าอบรมเกินครึ่งเป็นระดับสูง)</option></select></div>
+ <label class="check" id="homeF" hidden><input type="checkbox" id="dayTrip">ไปเช้าเย็นกลับ ไม่ได้ค้างคืน</label>
  <p class="hint" id="count" role="status"></p>
  <div class="g3">
  <div class="f"><label for="stay">ค่าที่พัก</label><select id="stay"><option value="">ไม่เบิกค่าที่พัก</option><option value="จ่ายจริง">จ่ายจริง มีใบเสร็จ</option><option value="เหมาจ่าย">เหมาจ่าย</option></select></div>
@@ -91,7 +98,7 @@
 <p class="hint">เครื่องที่ใช้ร่วมกัน ให้เอาเครื่องหมายออก ชื่อที่จำไว้จะถูกลบทันที</p>
 </div>
 </form>
-<section class="paper" aria-label="ตัวอย่างใบจริง"><h2><span class="plate">ตัวอย่างใบจริง</span></h2><div class="flip" id="flip"><button type="button" class="small" id="prev">ก่อนหน้า</button><span id="flipT" role="status"></span><button type="button" class="small" id="next">ถัดไป</button></div><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างใบเบิกค่าใช้จ่ายในการเดินทางไปราชการตามที่กรอก"></canvas><div class="save"><button type="submit" form="form" id="pdf">บันทึก PDF</button><p id="msg" role="status"></p><p class="hint">ไฟล์มีครบทุกหน้า ทั้งใบเบิก หลักฐานการจ่ายเงิน และใบรับรองแทนใบเสร็จ พิมพ์แล้วเซ็นผู้ขอรับเงิน ช่องผู้ตรวจ ผู้อนุมัติ และผู้จ่ายเงิน เว้นไว้ให้เซ็น</p></div></section>
+<section class="paper" aria-label="ตัวอย่างใบจริง"><h2><span class="plate">ตัวอย่างใบจริง</span></h2><div class="flip" id="flip"><button type="button" class="small" id="prev">ก่อนหน้า</button><span id="flipT" role="status"></span><button type="button" class="small" id="next">ถัดไป</button></div><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างใบเบิกค่าใช้จ่ายในการเดินทางไปราชการตามที่กรอก"></canvas><div class="save"><button type="submit" form="form" id="pdf">บันทึก PDF</button><p id="msg" role="status"></p><p class="hint">ไฟล์มีครบทุกหน้า ทั้งใบเบิก หลักฐานการจ่ายเงิน และใบรับรองแทนใบเสร็จ พิมพ์แล้วเซ็นผู้ขอรับเงิน ช่องผู้ตรวจ ผู้อนุมัติ และผู้จ่ายเงิน เว้นไว้ให้เซ็น</p></div><nav class="next" aria-labelledby="nextH"><h3 id="nextH">บันทึกไฟล์แล้ว ทำต่อ</h3><a class="go-btn" href="../trip-faq/index.html#docs">ไปต่อ ดูเอกสารที่ต้องแนบ</a></nav></section>
 </main>
 <script>
 /* ช่องที่ซ้ำกันหลายแถว สร้างก่อนโหลด form.js */
@@ -102,6 +109,8 @@ $('items').innerHTML=[1,2,3,4,5,6,7,8,9,10].map(i=>`<div class="spell" id="row${
 </script>
 <script src="../form.js?v=8"></script>
 <script src="../money.js?v=1"></script>
-<script src="travel.js?v=1"></script>
+<script src="../travel-rules.js?v=2"></script>
+<script src="travel.js?v=3"></script>
+<script src="../plan-fill.js?v=2"></script>
 <script src="../word.js?v=3"></script>
 </body></html>

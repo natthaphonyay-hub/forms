@@ -12,6 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
 <link rel="preload" as="image" href="../chicken-kit-clear.svg">
 <link rel="stylesheet" href="../theme.css?v=24">
+<link rel="stylesheet" href="../trip-next.css?v=1">
 </head>
 <body>
 <script src="../loader.js?v=1"></script>
@@ -71,7 +72,7 @@
 <p class="hint">เครื่องที่ใช้ร่วมกัน ให้เอาเครื่องหมายออก ชื่อที่จำไว้จะถูกลบทันที</p>
 </div>
 </form>
-<section class="paper" aria-label="ตัวอย่างใบจริง"><h2><span class="plate">ตัวอย่างใบจริง</span></h2><div class="types pages" role="radiogroup" aria-label="เลือกหน้าที่ดู"><label><input type="radio" name="view" value="1" checked>หน้าแรก</label><label><input type="radio" name="view" value="2">หน้าหลัง</label></div><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างสัญญาการยืมเงินตามที่กรอก"></canvas><div class="save"><button type="submit" form="form" id="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>บันทึก PDF</button><p id="msg" role="status"></p><p class="hint">PDF มีทั้งหน้าแรกและหน้าหลัง (ตารางส่งใช้เงินคืน) เลือกพิมพ์สองด้านจะได้แผ่นเดียว พิมพ์ 2 ชุดแล้วเซ็นผู้ยืม ช่องเลขที่ วันครบกำหนด และจำนวนวัน เว้นไว้ให้การเงิน</p></div></section>
+<section class="paper" aria-label="ตัวอย่างใบจริง"><h2><span class="plate">ตัวอย่างใบจริง</span></h2><div class="types pages" role="radiogroup" aria-label="เลือกหน้าที่ดู"><label><input type="radio" name="view" value="1" checked>หน้าแรก</label><label><input type="radio" name="view" value="2">หน้าหลัง</label></div><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างสัญญาการยืมเงินตามที่กรอก"></canvas><div class="save"><button type="submit" form="form" id="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>บันทึก PDF</button><p id="msg" role="status"></p><p class="hint">PDF มีทั้งหน้าแรกและหน้าหลัง (ตารางส่งใช้เงินคืน) เลือกพิมพ์สองด้านจะได้แผ่นเดียว พิมพ์ 2 ชุดแล้วเซ็นผู้ยืม ช่องเลขที่ วันครบกำหนด และจำนวนวัน เว้นไว้ให้การเงิน</p></div><nav class="next" aria-labelledby="nextH"><h3 id="nextH">ยืมไปราชการ กลับมาแล้วทำต่อ</h3><a class="go-btn" href="../travel-8708/index.html?plan=1">ไปต่อ กรอกใบเบิก 8708</a></nav></section>
 </main>
 <script src="../form.js?v=8"></script>
 <script src="../money.js?v=1"></script>
@@ -158,7 +159,13 @@ el('add').addEventListener('click',()=>{const i=shown().length+1;el('row'+i).hid
 form.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const n=shown().length;for(let i=+b.dataset.del;i<n;i++)for(const k of['item','amt'])el(k+i).value=el(k+(i+1)).value;
  for(const k of['item','amt'])el(k+n).value='';el('row'+n).hidden=true;ROWS.forEach(i=>['item','amt'].forEach(k=>el(k+i+'-err')&&setErr(k+i)));dirty=true;sync();redraw();el('item'+Math.min(+b.dataset.del,n-1)).focus()});
 const pdfName=()=>'สัญญายืมเงิน_'+val('fullname')+'_'+money(total()).replace(/,|\.00$/g,'')+' บาท';
+/* เติมจากแผนไปราชการ (../plan-fill.js) รายการละหมวด ไม่เกิน 5 แถว */
+function fromPlan(p,r,put){
+ put('job',p.topic?'เดินทางไปราชการ '+p.topic:'เดินทางไปราชการ');const men=' จำนวน '+p.n+' คน)',sum=(...k)=>r.rows.filter(x=>k.includes(x.k)).reduce((s,x)=>s+x.sum,0);
+ const O=[['ค่าเบี้ยเลี้ยง ('+money(r.rate).replace(/\.00$/,'')+' บาท '+(r.days===.5?'ครึ่งวัน':r.days+' วัน')+(r.meals?' หัก '+r.meals+' มื้อ':'')+men,sum('al')],['ค่าเช่าที่พัก ('+r.nights+' คืน'+men,sum('lod')],['ค่าพาหนะ',sum('tr','taxi')],['ค่าลงทะเบียน',sum('fee')],['ค่าใช้จ่ายอื่น',sum('ot')]].filter(x=>x[1]>0);
+ for(let i=1;i<=5;i++){const x=O[i-1];el('row'+i).hidden=!x&&i>1;el('item'+i).value=x?x[0]:'';el('amt'+i).value=x?money(x[1]):'';for(const k of['item','amt'])if(el(k+i+'-err'))setErr(k+i)}}
 boot();sync();
 </script>
+<script src="../plan-fill.js?v=2"></script>
 <script src="../word.js?v=3"></script>
 </body></html>
