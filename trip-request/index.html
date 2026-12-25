@@ -2,6 +2,8 @@
 <html lang="th" class="c-blue">
 <head>
 <meta charset="utf-8">
+<!-- ห้ามหน้านี้ส่งข้อมูลออกหรือโหลดของจากที่อื่น -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src blob:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fbfdfd">
@@ -197,4 +199,6 @@ el('reset').addEventListener('click',()=>{sync();redraw()});
 </script>
 <script src="../plan-fill.js?v=2"></script>
 <script src="../word.js?v=3"></script>
+<script>const BOOK={button:'add',groups:[{kind:'people',once:true,ask:true,pairs:[1,2,3,4,5].map(i=>['m'+i+'n','m'+i+'p'])},{kind:'places',ask:true,pairs:[['place','prov']]},{kind:'people',pairs:[['head','headpos']]}]};</script>
+<script src="../book.js?v=1"></script>
 </body></html>

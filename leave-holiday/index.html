@@ -2,6 +2,8 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<!-- ห้ามหน้านี้ส่งข้อมูลออกหรือโหลดของจากที่อื่น -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src blob:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fbfdfd">
@@ -50,7 +52,7 @@
 <details id="more"><summary>หัวหน้า ผู้อำนวยการ และวันที่เซ็น<span id="moreNow"></span></summary>
  <div class="in">
   <div class="g2">
-  <div class="f"><label for="head">ชื่อหัวหน้ากลุ่มงาน</label><input id="head"><p class="hint">เว้นว่าง = เส้นให้เขียน</p></div>
+  <div class="f"><label for="head">ชื่อหัวหน้ากลุ่มงาน</label><input id="head"><input type="hidden" id="headpos"><p class="hint">เว้นว่าง = เส้นให้เขียน</p></div>
   <div class="f"><label for="signed">วันที่เซ็นของผู้ขอลาและผู้แทน</label><input type="date" id="signed"><p class="hint" id="signedTh">เว้นไว้เขียนเองได้</p></div>
   </div>
   <div class="f"><label for="dir">ชื่อผู้อำนวยการ</label><input id="dir"></div>
@@ -70,7 +72,7 @@
 /* ---------- วันหยุดราชการ: คัดจาก HR02 00-สถานะ.md เมื่อ 2026-12-25 แก้ปีใหม่ที่นี่ ---------- */
 const HOLIDAYS={'2026-12-07':'ชดเชยวันพ่อแห่งชาติ','2026-12-10':'วันรัฐธรรมนูญ','2026-12-16':'วันหยุดกรณีพิเศษ','2026-12-31':'วันสิ้นปี','2027-01-01':'วันขึ้นปีใหม่','2027-02-22':'ชดเชยวันมาฆบูชา','2027-04-06':'วันจักรี','2027-04-13':'วันสงกรานต์','2027-04-14':'วันสงกรานต์','2027-04-15':'วันสงกรานต์','2027-05-03':'ชดเชยวันแรงงาน','2027-05-04':'วันฉัตรมงคล','2027-05-20':'วันวิสาขบูชา','2027-06-03':'วันเฉลิมฯ พระราชินี','2027-07-19':'ชดเชยวันอาสาฬหบูชา/เข้าพรรษา','2027-07-28':'วันเฉลิมฯ พระเจ้าอยู่หัว','2027-08-12':'วันแม่แห่งชาติ','2027-10-13':'วันนวมินทรมหาราช','2027-10-25':'ชดเชยวันปิยมหาราช','2027-12-06':'ชดเชยวันพ่อแห่งชาติ','2027-12-10':'วันรัฐธรรมนูญ','2027-12-31':'วันสิ้นปี'};
 const HOL_FROM='2026-12-01',HOL_TO='2027-12-31',UNCONFIRMED_YEAR='2027';
-const KEEP=['fullname','position','unit','head','dir','dir1','dir2'];
+const KEEP=['fullname','position','unit','head','headpos','dir','dir1','dir2'];
 const kind=()=>{const r=document.querySelector('[name=kind]:checked');return r?+r.value:-1};
 
 function countDays(a,b){let n=0;const skipped=[];for(let d=utc(a);d<=utc(b);d.setUTCDate(d.getUTCDate()+1)){const k=d.toISOString().slice(0,10),w=d.getUTCDay();if(w===0||w===6)continue;if(HOLIDAYS[k]){skipped.push(d.getUTCDate()+' '+MONTHS[d.getUTCMonth()]+' '+HOLIDAYS[k]);continue}n++}return{n,skipped}}
@@ -179,4 +181,6 @@ const pdfName=()=>'แบบลาคร่อม_'+val('fullname')+'_'+thai(el(
 boot();
 </script>
 <script src="../word.js?v=3"></script>
+<script>const BOOK={groups:[{kind:'people',once:true,ask:true,pairs:[['sub','subpos']]},{kind:'people',pairs:[['head','headpos']]}]};</script>
+<script src="../book.js?v=1"></script>
 </body></html>
