@@ -74,9 +74,21 @@ nav+.go-btn{margin-top:.75rem}
 .fork .ways>div{position:relative;border:2px solid var(--p);border-radius:8px;background:var(--soft-p);padding:.5rem .7rem;text-align:center}
 .fork .ways>div::before{content:"";position:absolute;left:50%;top:-1rem;height:calc(1rem - 2px);border-left:2px solid var(--p)}
 .fork .ways span{display:block}.fork .ways b{display:block;font-size:1.1rem;line-height:1.35}
-/* การ์ดคำถาม: คำตอบ แผนภาพ และปุ่มเห็นเลย รายละเอียดกดดู */
-.qa{border:1px solid var(--line);border-radius:8px;background:var(--field);padding:.9rem 1rem .3rem;margin:0 0 .75rem}
-.qa h3{font-size:1.1rem;font-weight:700;margin:0;text-wrap:balance}.qa>p{margin:.25rem 0 0}
-.qa .go-btn{margin:.9rem .5rem .2rem 0}
-.faq .qa details{border:0;border-radius:0;background:none;padding:0;margin:.35rem 0 0}.faq .qa summary{padding:.5rem 0;font-size:1rem;color:var(--p)}
+/* การ์ดคำถาม: ปิดอยู่เห็นแค่คำถาม เปิดแล้วกว้างเต็มแถว เห็นคำตอบ แผนภาพ ตัวอย่าง และข้อระเบียบ */
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem;align-items:stretch}
+@media(min-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.qa[open]{grid-column:1/-1}}
+.faq .qa{margin:0;padding:0}
+.faq .qa summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px;height:100%;padding:.7rem 1rem;list-style:none;border:0;border-radius:7px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"";flex:none;width:.6rem;height:.6rem;margin-right:.2rem;border:solid var(--p);border-width:0 3px 3px 0;transform:translateY(-.15rem) rotate(45deg)}
+.qa[open] summary::after{transform:translateY(.15rem) rotate(225deg)}
+.qa summary:hover{background:var(--soft-p)}
+.qa h3{font-size:1.1rem;font-weight:700;margin:0;line-height:1.4;text-wrap:balance}
+.faq .qa[open]{border:2px solid var(--p);padding:0 1rem 1rem}
+.faq .qa[open] summary{height:auto;margin:0 -1rem;border-bottom:1px solid var(--bar);border-radius:6px 6px 0 0}
+.faq .qa .ans{font-size:1.1rem;font-weight:600;margin:.9rem 0 0}
+.qa h4{font-size:1rem;font-weight:700;margin:1rem 0 0}
+.qa .ex{background:var(--soft-p);border-radius:8px;padding:.7rem 1rem;margin:1rem 0 0}.qa .ex h4{margin:0}.faq .qa .ex p{margin:.25rem 0 0}
+.faq .qa .cite{margin:.3rem 0 0;padding-left:1.25rem;color:var(--mut)}.cite a{display:inline-block;padding:.15rem 0;color:var(--p)}
+.faq .qa .go-btn{margin:1rem .5rem 0 0}
 @media(max-width:600px){.fork .ways{grid-template-columns:minmax(0,1fr);gap:.5rem}.fork .ways>div+div::before{display:none}}
