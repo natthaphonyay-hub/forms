@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#00636b">
+<meta name="description" content="กรอกแล้วบันทึกเป็น PDF ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง">
+<meta property="og:title" content="บันทึกข้อความ ชี้แจงไม่ได้ลงเวลา">
+<meta property="og:description" content="กรอกแล้วบันทึกเป็น PDF">
+<title>บันทึกข้อความ ชี้แจงไม่ได้ลงเวลา</title>
+<link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
+<link rel="preload" as="image" href="../chicken-kit-clear.svg">
+<link rel="stylesheet" href="../theme.css?v=9">
+</head>
+<body>
+<script src="../loader.js?v=1"></script>
+<header><a class="back" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>สารบัญเอกสาร</a><h1>บันทึกข้อความ <span class="nb">ชี้แจงไม่ได้ลงเวลา</span></h1><p>กรอก บันทึก PDF แล้วพิมพ์ไปเซ็น เว็บนี้ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง</p><img class="logo" src="../chicken-kit-clear.svg" width="96" height="96" alt="โลโก้ไก่ขาวถือเข็มฉีดยาและแคปซูล"></header>
+<main class="wrap">
+<form id="form" novalidate autocomplete="on">
+<p class="notice" id="line" hidden>เปิดจากแอป LINE อาจบันทึก PDF ไม่ได้ <a id="lineLink" href="#">เปิดในเบราว์เซอร์</a></p>
+<fieldset><legend><span class="plate">ผู้ชี้แจง</span></legend>
+ <div class="f"><label for="fullname">คำนำหน้า ชื่อ สกุล</label><input id="fullname" autocomplete="name"><p class="hint">เช่น นางสาวใจดี มีสุข</p></div>
+ <div class="f"><label for="position">ตำแหน่ง</label><input id="position"></div>
+ <div class="f"><label for="unit">กลุ่มงาน/หน่วยงาน</label><textarea id="unit" rows="1" data-one></textarea><p class="hint">กลุ่มงานอื่นพิมพ์ทับได้ ช่องหัวหน้าและหัวกระดาษจะว่างให้กรอกใหม่</p></div>
+</fieldset>
+<fieldset><legend><span class="plate">การลงเวลา</span></legend>
+ <div class="two">
+ <div class="f"><label for="month">เดือนที่ชี้แจง</label><select id="month"><option value="">เลือกเดือน</option></select></div>
+ <div class="f"><label for="year">ปี พ.ศ.</label><select id="year"></select></div>
+ </div>
+ <div class="f" role="radiogroup" aria-labelledby="tl"><span class="lab" id="tl">ที่ขาด</span><div class="types pair" id="types">
+<label><input type="radio" name="kind" value="0" id="kind">ไม่ได้ลงเวลาเข้า</label><label><input type="radio" name="kind" value="1">ไม่ได้ลงเวลาออก</label><label><input type="radio" name="kind" value="2">ไม่ได้ลงทั้งเข้าและออก</label><label><input type="radio" name="kind" value="3">ลงไม่ครบบางวัน</label>
+ </div></div>
+ <div class="two">
+ <div class="f" id="startF"><label for="start">เวลามาทำงานจริง</label><input id="start" inputmode="decimal" value="08.00"></div>
+ <div class="f" id="endF"><label for="end">เวลากลับจริง</label><input id="end" inputmode="decimal" value="16.00"></div>
+ </div>
+ <p class="hint">ใบนี้รับรองว่าข้อความเป็นจริง โปรดแก้เวลาให้ตรงกับที่ปฏิบัติงาน</p>
+ <div id="warn" class="notice warn" role="status" hidden></div>
+</fieldset>
+<fieldset><legend><span class="plate">หัวกระดาษ</span></legend>
+ <div class="f"><label for="office">ส่วนราชการ</label><textarea id="office" rows="1" data-one></textarea><p class="hint">เว้นว่าง = ใช้ชื่อกลุ่มงานข้างบน เว็บเติม โรงพยาบาลพนา อำเภอพนา จังหวัดอำนาจเจริญ ให้</p></div>
+ <div class="two">
+ <div class="f"><label for="noPrefix">เลขกลุ่มงาน (หน้า /)</label><input id="noPrefix"></div>
+ <div class="f"><label for="no">เลขรัน (หลัง /)</label><input id="no" inputmode="numeric"><p class="hint">ยังไม่มีเลข เว้นไว้เขียนเองได้</p></div>
+ </div>
+ <div class="f"><label for="date">วันที่ในบันทึก</label><input type="date" id="date"><p class="hint" id="dateTh">เว้นไว้เขียนเองได้</p></div>
+</fieldset>
+<fieldset><legend><span class="plate">หัวหน้ากลุ่มงาน</span></legend>
+ <label class="check"><input type="checkbox" id="self">ผู้ชี้แจงเป็นหัวหน้ากลุ่มงานเอง</label>
+ <div id="headF">
+ <div class="f"><label for="head">คำนำหน้า ชื่อ สกุล หัวหน้า</label><input id="head"><p class="hint">เว้นว่างได้ จะเป็นเส้นให้เขียน</p></div>
+ <div class="f"><label for="headpos">ตำแหน่งหัวหน้า</label><input id="headpos"></div>
+ </div>
+ <div class="f"><label for="headrole">หน้าที่ใต้ชื่อหัวหน้า</label><textarea id="headrole" rows="1" data-one></textarea><p class="hint">เว้นว่าง = หัวหน้า ตามด้วยชื่อกลุ่มงาน</p></div>
+</fieldset>
+<details id="more"><summary>ชื่อผู้อำนวยการ</summary>
+ <div class="f"><label for="dir">ชื่อผู้อำนวยการ</label><input id="dir"></div>
+ <div class="f"><label for="dir1">ตำแหน่ง บรรทัดที่ 1</label><textarea id="dir1" rows="2"></textarea></div>
+ <div class="f"><label for="dir2">ตำแหน่ง บรรทัดที่ 2</label><input id="dir2"></div>
+</details>
+<input type="hidden" id="selfKeep">
+<div class="keep"><label class="check"><input type="checkbox" id="keep" checked>จำชื่อ ตำแหน่ง กลุ่มงาน และหัวหน้าไว้ในเครื่องนี้</label>
+<p class="hint">เครื่องที่ใช้ร่วมกันหลายคน ให้เอาเครื่องหมายออก ชื่อที่จำไว้จะถูกลบทันที</p>
+</div>
+</form>
+<section class="paper" aria-label="ตัวอย่างใบจริง"><h2><span class="plate">ตัวอย่างใบจริง</span></h2><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างบันทึกข้อความตามที่กรอก"></canvas><div class="save"><div id="warn2" class="notice warn" hidden></div><button type="submit" form="form" id="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>บันทึก PDF</button><p id="msg" role="status"></p><p class="hint">พิมพ์แล้วเซ็น ออกเลขหนังสือ และเสนอตามขั้นตอนปกติ</p></div></section>
+</main>
+<script src="../form.js?v=1"></script>
+<script src="../memo.js?v=1"></script>
+<script>
+'use strict';
+const KEEP=['fullname','position','unit','office','noPrefix','selfKeep','head','headpos','headrole','dir','dir1','dir2'];
+const kind=()=>{const r=document.querySelector('[name=kind]:checked');return r?+r.value:-1};
+const now=new Date(),thisYear=now.getFullYear()+543,unitName=()=>{const u=val('unit');return !u||/^(กลุ่ม|งาน|ศูนย์|ฝ่าย|หน่วย|องค์กร)/.test(u)?u:'กลุ่มงาน'+u};
+MONTHS.forEach((m,i)=>el('month').add(new Option(m,i+1)));for(const y of [thisYear,thisYear-1])el('year').add(new Option(y,y));
+/* เวลา: รับ 8.00 08:00 ๐๘.๐๐ คืนเป็น 08.00 ผิดรูปแบบคืนว่าง */
+const clock=id=>{const m=arNum(val(id)).replace(/\s*น\.?$/,'').match(/^(\d{1,2})[.:](\d{2})$/);return m&&+m[1]<25&&+m[2]<60&&!(+m[1]===24&&+m[2])?m[1].padStart(2,'0')+'.'+m[2]:''};
+/* ข้อความตามแบบที่ รพ.พนา ใช้: เรื่อง · เหตุ · คำชี้แจง */
+const CASE=[
+ ['(เวลาเข้า)','โดยมีการลงเวลาออกปฏิบัติงานแต่ไม่ได้มีการลงเวลาเข้า นั้น',()=>['ตั้งแต่เวลา ',[clock('start')+' น.']]],
+ ['(เวลาออก)','โดยมีการลงเวลาเข้าปฏิบัติงานแต่ไม่ได้มีการลงเวลาออก นั้น',()=>['จนถึงเวลา ',[clock('end')+' น.']]],
+ ['(เวลาเข้า-ออก)','และไม่ได้มีการลงเวลาปฏิบัติงาน (เข้า-ออก) นั้น',()=>['ตั้งแต่เวลา ',[clock('start')+' - '+clock('end')+' น.']]],
+ ['(เวลาเข้า-ออก)','โดยมีการลงเวลาปฏิบัติงานไม่ครบ นั้น',()=>['ตั้งแต่เวลา ',[clock('start')+' - '+clock('end')+' น.']]]];
+const DOTS='..............................';
+function draw(full){
+ sheet(full);
+ const k=CASE[kind()],unit=unitName(),off=val('office')||unit,self=el('self').checked,role=val('headrole')||'หัวหน้า'+(unit||'กลุ่มงาน'+DOTS);
+ let y=memoHead({office:off?off+' โรงพยาบาลพนา อำเภอพนา จังหวัดอำนาจเจริญ':'',no:val('noPrefix')?val('noPrefix')+'/'+val('no'):val('no'),date:thai(el('date').value),subject:'ขอชี้แจงกรณีไม่ได้ลงเวลาปฏิบัติงาน'+(k?' '+k[0]:'')});
+ const month=el('month').value?MONTHS[el('month').value-1]+' '+el('year').value:DOTS;
+ y=para(['เนื่องด้วยข้าพเจ้า ',{t:(val('fullname')||DOTS)+' '},'ตำแหน่ง ',{t:(val('position')||DOTS)+' '},'ปฏิบัติงานที่'+(unit||'กลุ่มงาน'+DOTS)+' ',['โรงพยาบาลพนา '],'ได้มาปฏิบัติงานประจำเดือน ',[month+' '],k?k[1]:DOTS+DOTS+' นั้น'],y)+1.8;
+ y=para(['ข้าพเจ้า ขอชี้แจงว่าข้าพเจ้าได้มาปฏิบัติงานและปฏิบัติหน้าที่ ',...(k?k[2]():[DOTS]),' โดยขอรับรองว่าข้อความข้างต้นเป็นความจริงทุกประการ และจะใช้ความระมัดระวังรอบคอบในการลงเวลาปฏิบัติงานทั้งเข้าและออกให้ครบถ้วนต่อไป'],y)+1.8;
+ y=para(['จึงเรียนมาเพื่อโปรดทราบและพิจารณา'],y)+LH;
+ const A=425.2,H=208.7,D=368.5,name=id=>'('+(val(id)||DOTS)+')';
+ y=signer([['fullname',name('fullname')],['position',val('position')||DOTS],...(self?[['headrole',role]]:[])],A,y,226);
+ if(self)y+=LH;else{ink('จึงเรียนมาเพื่อโปรดทราบ',MT,y);y=signer([['head',name('head')],['headpos',val('headpos')||DOTS],['headrole',role]],H,y+LH*3,246)+LH*2}
+ ink('ทราบ',D,y,{a:'center'});y=signer([['dir',name('dir')],['dir1',val('dir1')],['dir2',val('dir2')]],D,y+LH*3,330);
+ return y-LH}
+
+const NEED={fullname:'กรอกชื่อผู้ชี้แจง',position:'กรอกตำแหน่ง',unit:'กรอกกลุ่มงานหรือหน่วยงาน',month:'เลือกเดือนที่ชี้แจง'};
+const ALL=['fullname','position','unit','month','year','kind','start','end','office','noPrefix','no','date','head','headpos','headrole','dir','dir1','dir2'];
+function check(){
+ clearTimeout(timer);draw();const e={},k=kind();for(const i in NEED)if(!val(i))e[i]=NEED[i];
+ if(k<0)e.kind='เลือกว่าขาดการลงเวลาแบบไหน';
+ for(const [id,skip] of [['start',1],['end',0]])if(k!==skip&&!clock(id))e[id]='กรอกเวลาแบบ 08.00';
+ const y=+el('date').value.slice(0,4);if(y&&(y<2020||y>2100))e.date='ปีไม่ถูกต้อง โปรดเลือกวันใหม่';
+ overflow.forEach(i=>{if(!e[i])e[i]='ข้อความยาวเกินช่องในใบ โปรดย่อให้สั้นลง'});
+ return report(e,ALL)}
+function warn(){
+ const w=[],m=+el('month').value,y=el('year').value-543,d=el('date').value,first=y+'-'+String(m).padStart(2,'0')+'-01';
+ if(m&&(y>now.getFullYear()||y===now.getFullYear()&&m>now.getMonth()+1))w.push('เดือนที่เลือกยังมาไม่ถึง โปรดตรวจเดือนและปี');
+ if(m&&d>='2020'&&d<first)w.push('วันที่ในบันทึกอยู่ก่อนเดือนที่ชี้แจง โปรดตรวจวันที่');
+ for(const id of['warn','warn2']){const x=el(id);x.hidden=!w.length;x.replaceChildren(...w.map(t=>{const p=document.createElement('p');p.textContent=t;return p}))}}
+function sync(){const k=kind();el('startF').hidden=k===1;el('endF').hidden=k===0;el('headF').hidden=el('self').checked;el('dateTh').textContent=thai(el('date').value,1)||'เว้นไว้เขียนเองได้'}
+form.addEventListener('input',e=>{const id=e.target.name==='kind'?'kind':e.target.id;
+ if(id==='month'&&el('month').value)el('year').value=+el('month').value>now.getMonth()+1?thisYear-1:thisYear;
+ if((id==='no'||id==='noPrefix')&&el(id).value.includes('/')){const [a,...b]=el(id).value.split('/');if(a.trim())el('noPrefix').value=a.trim();const r=b.join('').trim();if(r||id==='no')el('no').value=r} /* วางเลขเต็มมา แยกช่องให้ */
+ if(id==='self')el('selfKeep').value=el('self').checked?'1':'';
+ if(id!=='keep')dirty=true;el('msg').textContent='';if(el(id+'-err'))setErr(id);
+ if(id==='kind')['start','end'].forEach(i=>el(i+'-err')&&setErr(i));
+ sync();warn();if(id==='keep')remember();redraw()});
+const pdfName=()=>'ชี้แจงลงเวลา_'+val('fullname')+'_'+MONTHS[el('month').value-1]+' '+el('year').value;
+boot();el('self').checked=el('selfKeep').value==='1';sync();draw();
+</script>
+</body></html>

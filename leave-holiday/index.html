@@ -11,7 +11,7 @@
 <title>แบบรับรองการมอบหมายงาน (ลาคร่อมวันหยุด)</title>
 <link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
 <link rel="preload" as="image" href="../chicken-kit-clear.svg">
-<link rel="stylesheet" href="../theme.css?v=8">
+<link rel="stylesheet" href="../theme.css?v=9">
 </head>
 <body>
 <script src="../loader.js?v=1"></script>
@@ -23,7 +23,7 @@
  <div class="f"><label for="fullname">คำนำหน้า ชื่อ สกุล</label><input id="fullname" autocomplete="name"><p class="hint">เช่น นางสาวใจดี มีสุข</p></div>
  <div>
  <div class="f"><label for="position">ตำแหน่ง</label><input id="position"></div>
- <div class="f"><label for="unit">กลุ่มงาน/หน่วยงาน</label><textarea id="unit" rows="1"></textarea><p class="hint">เช่น การแพทย์แผนไทยและการแพทย์ทางเลือก</p></div>
+ <div class="f"><label for="unit">กลุ่มงาน/หน่วยงาน</label><textarea id="unit" rows="1" data-one></textarea><p class="hint">กลุ่มงานอื่นพิมพ์ทับได้ ช่องชื่อหัวหน้าจะว่างให้กรอกใหม่</p></div>
  </div>
 </fieldset>
 <fieldset><legend><span class="plate">การลา</span></legend>
@@ -58,22 +58,17 @@
 </form>
 <section class="paper" aria-label="ตัวอย่างใบจริง"><h2><span class="plate">ตัวอย่างใบจริง</span></h2><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างแบบรับรองการมอบหมายงานตามที่กรอก"></canvas><div class="save"><div id="dateWarn2" class="notice warn" hidden></div><button type="submit" form="form" id="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>บันทึก PDF</button><p id="msg" role="status"></p><p class="hint">หน้านี้ช่วยกรอกแบบแนบใบลาเท่านั้น ยังต้องยื่นใบลาตามขั้นตอนปกติ</p></div></section>
 </main>
+<script src="../form.js?v=1"></script>
 <script>
 'use strict';
 /* ---------- วันหยุดราชการ: คัดจาก HR02 00-สถานะ.md เมื่อ 2026-12-25 แก้ปีใหม่ที่นี่ ---------- */
 const HOLIDAYS={'2026-12-07':'ชดเชยวันพ่อแห่งชาติ','2026-12-10':'วันรัฐธรรมนูญ','2026-12-16':'วันหยุดกรณีพิเศษ','2026-12-31':'วันสิ้นปี','2027-01-01':'วันขึ้นปีใหม่','2027-02-22':'ชดเชยวันมาฆบูชา','2027-04-06':'วันจักรี','2027-04-13':'วันสงกรานต์','2027-04-14':'วันสงกรานต์','2027-04-15':'วันสงกรานต์','2027-05-03':'ชดเชยวันแรงงาน','2027-05-04':'วันฉัตรมงคล','2027-05-20':'วันวิสาขบูชา','2027-06-03':'วันเฉลิมฯ พระราชินี','2027-07-19':'ชดเชยวันอาสาฬหบูชา/เข้าพรรษา','2027-07-28':'วันเฉลิมฯ พระเจ้าอยู่หัว','2027-08-12':'วันแม่แห่งชาติ','2027-10-13':'วันนวมินทรมหาราช','2027-10-25':'ชดเชยวันปิยมหาราช','2027-12-06':'ชดเชยวันพ่อแห่งชาติ','2027-12-10':'วันรัฐธรรมนูญ','2027-12-31':'วันสิ้นปี'};
 const HOL_FROM='2026-12-01',HOL_TO='2027-12-31',UNCONFIRMED_YEAR='2027';
-const DIR={dir:'นายอมรธีร์ ศรีสะอาด',dir1:'นายแพทย์ชำนาญการพิเศษ รักษาการในตำแหน่ง',dir2:'ผู้อำนวยการโรงพยาบาลพนา'};
-const MONTHS=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
-const DOW=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
-const el=id=>document.getElementById(id), val=id=>el(id).value.trim().replace(/\s+/g,' ');
-const KEEP=['fullname','position','unit','head','dir','dir1','dir2'], KEY='panaLeaveForm';
-const utc=s=>new Date(s+'T00:00:00Z');
-const thai=(s,dow)=>{if(!s)return'';const d=utc(s);return(dow?'วัน'+DOW[d.getUTCDay()]+'ที่ ':'')+d.getUTCDate()+' '+MONTHS[d.getUTCMonth()]+' '+(d.getUTCFullYear()+543)};
+const KEEP=['fullname','position','unit','head','dir','dir1','dir2'];
 const kind=()=>{const r=document.querySelector('[name=kind]:checked');return r?+r.value:-1};
 
 function countDays(a,b){let n=0;const skipped=[];for(let d=utc(a);d<=utc(b);d.setUTCDate(d.getUTCDate()+1)){const k=d.toISOString().slice(0,10),w=d.getUTCDay();if(w===0||w===6)continue;if(HOLIDAYS[k]){skipped.push(d.getUTCDate()+' '+MONTHS[d.getUTCMonth()]+' '+HOLIDAYS[k]);continue}n++}return{n,skipped}}
-let daysEdited=false,toAuto=true,dirty=false;
+let daysEdited=false,toAuto=true;
 /* ช่องจำนวนวันซ่อนไว้ เปิดเมื่อกดปุ่ม เมื่อค่าผิด หรือเมื่อช่วงยาวจนไม่มีแถบวัน */
 function openDays(on){el('daysF').hidden=!on;el('daysBtn').setAttribute('aria-expanded',on)}
 function updateDays(){
@@ -116,29 +111,8 @@ function drawStrip(){
   li.className=o?'off':'leave';num.textContent=x.getUTCDate();li.append(['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'][x.getUTCDay()],num,o?'หยุด':'ลา');if(HOLIDAYS[d])li.title=HOLIDAYS[d];ol.append(li)}
  const p=document.createElement('p');p.textContent='หยุดต่อเนื่อง '+n+' วัน ใช้วันลา '+(arNum(val('days'))||leave)+' วันทำการ';box.append(p,ol)}
 
-/* ---------- วาดใบ (หน่วย pt บน A4) ใช้ภาพเดียวกันทั้งตัวอย่าง พิมพ์ และ PDF ---------- */
-const cv=el('c'),g=cv.getContext('2d',{alpha:false}),L=56.7,R=538.6;
-const font=(z,b)=>{g.font=(b?'700 ':'400 ')+z+'px Form'};
-/* ตัวเลขทุกตัวในใบเป็นเลขไทย แปลงตอนวาด ช่องกรอกพิมพ์เลขแบบไหนก็ได้ */
-const thNum=t=>String(t).replace(/[0-9]/g,c=>'๐๑๒๓๔๕๖๗๘๙'[c]),arNum=t=>t.replace(/[๐-๙]/g,c=>'๐๑๒๓๔๕๖๗๘๙'.indexOf(c));
-const width=(t,z=16,b)=>{font(z,b);return g.measureText(thNum(t)).width};
-let overflow=new Set();
-function ink(t,x,y,o={}){font(o.z||16,o.b);g.textAlign=o.a||'left';g.fillText(thNum(t),x,y)}
-function dots(x1,x2,y){g.save();g.lineWidth=.9;g.setLineDash([.9,1.5]);g.beginPath();g.moveTo(x1,y+4.8);g.lineTo(x2,y+4.8);g.stroke();g.restore()}
-function fit(t,max,min=11){let z=16;while(z>min&&width(t,z)>max)z-=.5;return{z,ok:width(t,z)<=max}}
-function field(id,t,x1,x2,y){dots(x1,x2,y);if(!t)return;const f=fit(t,x2-x1-6);if(!f.ok)overflow.add(id);ink(t,x1+4,y,{z:f.z})}
-function pieces(t){return typeof Intl!=='undefined'&&Intl.Segmenter?[...new Intl.Segmenter('th',{granularity:'word'}).segment(t)].map(s=>s.segment):t.split(/(?<= )/)}
-function wrap(id,t,w1,w2){ // ไม่เกิน 2 บรรทัด
- if(!t)return{z:16,lines:['']};
- for(let z=16;z>=12;z-=.5){const lines=[''];for(const p of pieces(t)){const max=(lines.length===1?w1:w2)-6;if(width(lines.at(-1)+p,z)>max&&lines.at(-1)){lines.push(p.trimStart())}else lines[lines.length-1]+=p}
-  if(lines.length<=2&&lines.every((l,i)=>width(l,z)<=(i?w2:w1)-6))return{z,lines};
-  if(z===12){overflow.add(id);return{z,lines:lines.slice(0,2)}}}}
-function box(x,y,on){g.lineWidth=.8;g.strokeRect(x,y-8,8,8);if(on){g.save();g.lineWidth=1.6;g.beginPath();g.moveTo(x+1.2,y-4.5);g.lineTo(x+3.6,y-1.4);g.lineTo(x+8.8,y-10);g.stroke();g.restore()}}
-function person(t,x,y,max){if(t){const f=fit('( '+t+' )',max);ink('( '+t+' )',x,y,{a:'center',z:f.z});return f.ok}ink('( ........................................ )',x,y,{a:'center'});return true}
-const FULL=2480;
 function draw(full){
- const w=full===true?FULL:Math.min(FULL,Math.max(600,Math.round(cv.clientWidth*(devicePixelRatio||1))));if(cv.width!==w){cv.width=w;cv.height=Math.round(w*3508/2480)}
- overflow=new Set();const s=cv.width/595.28;g.setTransform(s,0,0,s,0,0);g.fillStyle='#fff';g.fillRect(0,0,596,843);g.fillStyle=g.strokeStyle='#000';
+ sheet(full);
  const reason=wrap('reason',val('reason'),R-112,R-L),work=wrap('work',val('work'),R-255,R-L);
  const extra=reason.lines.length+work.lines.length-2,p=24.1-extra*.95,C=(L+R)/2;let y=66;const nl=(k=1)=>y+=p*k;
  ink('แบบรับรองการมอบหมายงาน',C,y,{a:'center',b:1});nl(.9);
@@ -169,13 +143,10 @@ function draw(full){
  for(const [i,id] of ['dir','dir1','dir2'].entries()){let t=val(id);if(!i)t=t?'('+t+')':'( ........................................ )';const f=fit(t,275);if(!f.ok)overflow.add(id);ink(t,H,y,{a:'center',z:f.z});nl(.95)}
  return y-p*.95;
 }
-let timer;function redraw(){clearTimeout(timer);timer=setTimeout(()=>draw(),80)}
 
 /* ---------- ตรวจช่อง ---------- */
 const NEED={fullname:'กรอกชื่อผู้ขอลา',position:'กรอกตำแหน่ง',unit:'กรอกกลุ่มงานหรือหน่วยงาน',from:'เลือกวันแรกที่ลา',to:'เลือกวันสุดท้ายที่ลา',days:'กรอกจำนวนวันทำการ',reason:'กรอกเหตุผลการลา',work:'กรอกงานที่มอบหมาย',sub:'กรอกชื่อผู้ปฏิบัติงานแทน',subpos:'กรอกตำแหน่งผู้ปฏิบัติงานแทน'};
 const ALL=['fullname','position','unit','kind','from','to','days','reason','work','sub','subpos','head','dir','dir1','dir2'];
-function errBox(id){let e=el(id+'-err');if(!e){e=document.createElement('p');e.className='err';e.id=id+'-err';el(id).closest('.f').append(e)}return e}
-function setErr(id,m){errBox(id).textContent=m||'';const i=el(id);if(m){i.setAttribute('aria-invalid','true');i.setAttribute('aria-describedby',id+'-err')}else{i.removeAttribute('aria-invalid');i.removeAttribute('aria-describedby')}}
 function check(){
  clearTimeout(timer);draw();const e={};for(const k in NEED)if(!val(k))e[k]=NEED[k];
  if(kind()<0)e.kind='เลือกประเภทการลา';
@@ -185,54 +156,16 @@ function check(){
  else if(d&&a&&b&&b>=a&&+d>(utc(b)-utc(a))/864e5+1)e.days='จำนวนวันมากกว่าช่วงวันที่เลือก';
  overflow.forEach(k=>{if(!e[k])e[k]='ข้อความยาวเกินช่องในใบ โปรดย่อให้สั้นลง'});
  if(!a||!b||b<a)delete e.days;if(e.days)openDays(true);
- ALL.forEach(k=>setErr(k,e[k]));const bad=ALL.filter(k=>e[k]);
- if(bad.length){if(bad.some(k=>/^(head|dir)/.test(k)))el('more').open=true;el('msg').textContent='ยังไม่ครบหรือไม่ถูก '+bad.length+' ช่อง ดูข้อความสีแดงใต้ช่อง';el(bad[0]).focus();return false}
- el('msg').textContent='';return true}
+ return report(e,ALL)}
 
-/* ---------- PDF 1 หน้า A4 จากภาพใบ ---------- */
-function makePdf(){
- draw(true);
- const jpg=Uint8Array.from(atob(cv.toDataURL('image/jpeg',.92).split(',')[1]),c=>c.charCodeAt(0)),enc=new TextEncoder(),out=[],off=[];let n=0;
- const put=d=>{const b=typeof d==='string'?enc.encode(d):d;out.push(b);n+=b.length},obj=(i,d)=>{off[i]=n;put(i+' 0 obj\n'+d+'\nendobj\n')};
- put('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');
- obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I 5 0 R>>>>/Contents 4 0 R>>');
- const c='q 595.28 0 0 841.89 0 0 cm /I Do Q';obj(4,'<</Length '+c.length+'>>\nstream\n'+c+'\nendstream');
- off[5]=n;put('5 0 obj\n<</Type/XObject/Subtype/Image/Width '+cv.width+'/Height '+cv.height+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jpg.length+'>>\nstream\n');put(jpg);put('\nendstream\nendobj\n');
- const x=n;put('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(i=>String(off[i]).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF');draw();
- return new Blob(out,{type:'application/pdf'})}
-async function savePdf(){
- const name=('แบบลาคร่อม_'+val('fullname')+'_'+thai(el('from').value)).replace(/[\\/:*?"<>|\s]+/g,'-')+'.pdf',blob=makePdf(),file=new File([blob],name,{type:'application/pdf'});
- if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){
-  try{await navigator.share({files:[file]});el('msg').textContent='ส่งไฟล์ PDF ให้แล้ว';return}catch(e){if(e.name==='AbortError'){el('msg').textContent='ยังไม่ได้บันทึก กดบันทึก PDF อีกครั้งได้';return}}}
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
- el('msg').textContent='บันทึก PDF แล้ว เปิดไฟล์ในโฟลเดอร์ดาวน์โหลดเพื่อพิมพ์ ชื่อ '+name}
-
-/* ---------- จำข้อมูลในเครื่อง ---------- */
-function remember(){try{localStorage.setItem(KEY+'Keep',el('keep').checked?'1':'0');if(el('keep').checked)localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(KEEP.filter(k=>val(k)!==DIR[k]).map(k=>[k,val(k)]))));else localStorage.removeItem(KEY)}catch(e){}}
-function recall(){Object.entries(DIR).forEach(([k,v])=>el(k).value=v);try{el('keep').checked=localStorage.getItem(KEY+'Keep')!=='0';const d=JSON.parse(localStorage.getItem(KEY)||'{}');KEEP.forEach(k=>{if(typeof d[k]==='string')el(k).value=d[k]})}catch(e){}}
-
-const form=el('form');
 form.addEventListener('input',e=>{const id=e.target.name==='kind'?'kind':e.target.id;
- if(e.target.type==='date'&&+e.target.value.slice(0,4)>=2400)e.target.value=(+e.target.value.slice(0,4)-543)+e.target.value.slice(4);
  if(id==='from'||id==='to'){if(id==='to')toAuto=false;else if(toAuto||!el('to').value||el('to').value<el('from').value){el('to').value=el('from').value;toAuto=true}updateDays();drawStrip();daysEdited=false;['from','to','days'].forEach(k=>el(k+'-err')&&setErr(k))}
  if(id==='days'){daysEdited=true;drawStrip()}if(id!=='keep')dirty=true;el('msg').textContent='';
  if(id==='signed')el('signedTh').textContent=thai(el('signed').value,1);
  el('fromTh').textContent=thai(el('from').value,1);el('toTh').textContent=thai(el('to').value,1);
  if(el(id+'-err'))setErr(id);if(id==='from'||id==='to')warnDates();if(id==='keep')remember();redraw()});
 el('daysBtn').addEventListener('click',()=>{const on=el('daysF').hidden;openDays(on);if(on){el('days').focus();el('days').select()}});
-form.addEventListener('submit',e=>{e.preventDefault();if(check()){remember();dirty=false;savePdf()}});
-/* Safari พิมพ์หน้าเว็บนี้ออกมาเป็นหน้าว่าง (พบ 2026-12-25) จึงไม่มีปุ่มพิมพ์ ให้พิมพ์จาก PDF */
-const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),SAFARI=!IOS&&/Safari\//.test(UA)&&!/Chrome|Chromium|Edg|Firefox/.test(UA);
-/* กด Command + P ที่หน้านี้เองใน Safari: ใช้ภาพที่เตรียมไว้แทน canvas */
-if(IOS||SAFARI){document.documentElement.classList.add('safari');const im=new Image();im.id='pimg';im.alt='';im.hidden=true;cv.after(im);let pt;const prep=()=>{draw(true);im.src=cv.toDataURL('image/jpeg',.92);draw()};
- form.addEventListener('input',()=>{clearTimeout(pt);pt=setTimeout(prep,500)});document.fonts.ready.then(()=>setTimeout(prep,300))}
-if(!IOS&&!SAFARI){addEventListener('beforeprint',()=>{clearTimeout(timer);draw(true)});addEventListener('afterprint',()=>draw())}addEventListener('resize',redraw);
-form.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.preventDefault()});
-addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
-if(/\bLine\//.test(navigator.userAgent)&&location.protocol.startsWith('http')){const u=new URL(location.href);u.searchParams.set('openExternalBrowser','1');el('lineLink').href=u;el('line').hidden=false}
-/* ช่องกลุ่มงานตัดบรรทัดบนจอได้ แต่ค่าต้องเป็นบรรทัดเดียว */
-el('unit').addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});el('unit').addEventListener('input',e=>{if(/\n/.test(e.target.value))e.target.value=e.target.value.replace(/\s*\n\s*/g,' ')},true);
-{const pa=document.querySelector('.paper');new ResizeObserver(()=>pa.style.setProperty('--h',pa.offsetHeight+'px')).observe(pa)}
-recall();draw();Promise.all([document.fonts.load('400 16px Form','ก'),document.fonts.load('700 16px Form','ก')]).then(()=>draw());
+const pdfName=()=>'แบบลาคร่อม_'+val('fullname')+'_'+thai(el('from').value);
+boot();
 </script>
 </body></html>
