@@ -297,6 +297,8 @@ function renameShift(b,a,z){for(const v of b.setup)for(const s of v.shifts)if(s.
 addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const x=JSON.parse(e.newValue);if(valid(x)){const k=S.ym;S=x;S.ym=k;undo=[];render()}}catch(err){}});
 addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(['roster','people','rules','docs'].includes(v)&&v!==view)go(v)});
 
+/* สารบัญมีเฉพาะบนเว็บ เปิดจากไฟล์ในเครื่องไม่มีหน้านั้น จึงไม่ขึ้นปุ่ม */
+if(location.protocol.startsWith('http'))el('home').hidden=false;
 addEventListener('resize',fit);
 window.App={book:B,get ym(){return S.ym},save,render,go,state:()=>S};
 if(matchMedia('(min-width:1060px)').matches)el('calBox').open=true;

@@ -1,6 +1,6 @@
 /* หน้าตาของโปรแกรมจัดเวร ใช้ธีมแฟ้มเปิดเดียวกับเว็บกรอกเอกสาร (lib/theme.css) ไฟล์นี้มีเฉพาะส่วนที่เว็บนั้นไม่มี */
 :root{--s1:#00636b;--s2:#2759db;--s3:#0b2326;--pin:#f5a623;--soft:#b5cccf}
-header>*{max-width:1480px}
+header>*{max-width:1480px}header .back{margin-left:max(0px,calc((100% - 1480px)/2))}header .back[hidden]{display:none}
 @media(min-width:701px){main:is(*,.wrap){max-width:min(1480px,100% - 2.5rem)}}
 main>.wrap{max-width:none}
 h2,h3{line-height:1.35}
@@ -161,7 +161,8 @@ dialog h2{margin:0;font-size:1.25rem}dialog p{margin:.5rem 0 1.1rem}dialog .acts
  .board:has(.dense){grid-template-columns:minmax(0,1fr)}.board:has(.dense) .cal{order:1;width:fit-content;min-width:22rem}
 }
 @media screen and (max-width:700px){
- /* หน้านี้ไม่มีปุ่มกลับสารบัญ ไก่จึงยืนข้างลิ้นแฟ้ม ไม่ลอยทับ */
+ /* ไก่ยืนข้างลิ้นแฟ้ม ไม่ลอยทับ */
+ header .back{margin-left:1rem}
  header .logo{position:static;width:54px;height:54px;margin:0 .8rem -2px .5rem}
  .topbar{gap:.6rem}.views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;width:100%}
  .views button{padding:.3rem .1rem;font-size:.875rem;width:100%}
