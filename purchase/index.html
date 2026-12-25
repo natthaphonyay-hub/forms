@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f2f7ff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'nonce-46208301fd'; connect-src 'self' blob:; style-src 'self' 'unsafe-inline' blob:; font-src 'self' blob:; img-src 'self' data: blob:; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="ชุดจัดซื้อเงินสดย่อย รุ่นทดลอง ต้องใส่รหัส">
+<title>ชุดจัดซื้อ</title>
+<link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
+<link rel="stylesheet" href="gate.css?v=46208301fd">
+</head>
+<body class="gate">
+<main>
+<a class="back" href="../index.html">กลับสารบัญ</a>
+<h1>ชุดจัดซื้อเงินสดย่อย</h1>
+<p>รุ่นทดลอง กรอกแล้วได้เอกสาร Word ทั้งชุด</p>
+<form id="f" novalidate>
+<label for="pw">รหัสเข้าใช้</label>
+<input id="pw" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" aria-describedby="err">
+<p id="err" role="alert"></p>
+<button id="go">เปิดโปรแกรม</button>
+</form>
+<div id="wait" role="status" hidden><progress id="bar" max="100" value="0"></progress><p id="say"></p></div>
+<p class="small">ข้อมูลที่กรอกเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น ไม่ส่งออกไปที่อื่น เครื่องอื่นจึงไม่เห็นข้อมูลชุดเดียวกัน</p>
+<noscript>หน้านี้ต้องเปิด JavaScript ในเบราว์เซอร์ก่อนจึงจะใช้ได้</noscript>
+</main>
+<script src="gate.js?v=46208301fd"></script>
+</body>
+</html>
