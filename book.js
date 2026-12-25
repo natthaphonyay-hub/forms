@@ -1,7 +1,7 @@
 'use strict';
 /* สมุดข้อมูลในเครื่อง ใช้ร่วมกันทุกแบบ โหลดหลัง form.js และ word.js (ใช้ el val stored deliver zip)
    แบบที่จะใช้ ประกาศ BOOK ก่อนโหลดไฟล์นี้
-     BOOK={button:'id ปุ่มที่จะวางปุ่มสมุดข้างๆ ไม่ใส่ = ท้ายส่วนที่มีช่องชื่อผู้กรอก', groups:[{kind:'people'|'places', pairs:[[ช่องชื่อ,ช่องคู่ (ไม่มีก็ได้ หรือเป็นช่องซ่อน)]], ask:มีปุ่มจำไหม, once:เลือกซ้ำในใบเดียวไม่ได้}]}
+     BOOK={groups:[{kind:'people'|'places', pairs:[[ช่องชื่อ,ช่องคู่ (ไม่มีก็ได้ หรือเป็นช่องซ่อน)]], ask:มีปุ่มจำไหม, once:เลือกซ้ำในใบเดียวไม่ได้}]}
    เก็บใน localStorage ชื่อ panaBook ของเครื่องผู้ใช้ ไม่มีการส่งออก · "ข้อมูลของฉัน" ใช้ที่จำเดิมของ form.js (KEY) ไม่เก็บซ้ำ */
 {
 const BK='panaBook',LEN=200,ROWS=2000,
@@ -211,8 +211,9 @@ $b('bkOut').addEventListener('click',async()=>{const d=load(),any=d.people.lengt
 $b('bkClear').addEventListener('click',()=>{const d=load(),box=$b('bkPlan'),h=make('h3',{textContent:'ล้างสมุด '+count(d),tabIndex:-1}),ok=make('button',{type:'button',className:'small solid',textContent:'ล้างทั้งหมด'}),no=make('button',{type:'button',className:'small',textContent:'ไม่ล้าง'});say('');
  box.replaceChildren(h,make('p',{textContent:'ลบออกจากเครื่องนี้และเอากลับไม่ได้ '+(d.saved&&!d.changed?'ไฟล์ Excel ที่บันทึกไว้ยังอยู่':'ยังมีรายการที่ไม่ได้บันทึกเป็น Excel')}),make('div',{className:'bk-io'},no,ok));$b('bkMain').hidden=true;box.hidden=false;h.focus();
  no.addEventListener('click',()=>{render();$b('bkClear').focus()});ok.addEventListener('click',()=>{try{localStorage.removeItem(BK)}catch(e){}stop();render();say('ล้างสมุดแล้ว');$b('bkMsg').focus()})});
-const openBtn=make('button',{type:'button',className:'small',id:'bkOpen',textContent:'สมุดข้อมูล'});openBtn.addEventListener('click',open);
-{const a=BOOK.button&&el(BOOK.button),w=make('div',{className:'bk-row'});if(a){a.before(w);w.append(a)}else el('fullname').closest('fieldset').append(w);w.append(openBtn)}
+/* ปุ่มเปิดสมุด: ป้ายเล็กบนขอบแฟ้มข้างไก่ ที่เดียวกันทุกแบบ */
+const openBtn=make('button',{type:'button',id:'bkOpen'});openBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6zM3 8h4M3 12h4M3 16h4"/><circle cx="12.500" cy="9.500" r="2"/><path d="M9.300 16a3.200 3.200 0 0 1 6.400 0"/></svg><span>สมุดข้อมูล</span>';openBtn.addEventListener('click',open);
+document.querySelector('header .logo').before(openBtn);
 el('reset').addEventListener('click',()=>{told=true;counts()});
 counts();
 }

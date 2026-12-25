@@ -7,7 +7,17 @@
 .bk-list li:hover,.bk-list li[aria-selected=true]{background:var(--soft-p)}
 .bk-list li[aria-selected=true]{box-shadow:inset 0 0 0 2px var(--p)}
 .bk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-form .bk-row{display:flex!important;flex-wrap:wrap;gap:.6rem}
+/* ปุ่มเปิดสมุด เป็นป้ายโผล่จากขอบแฟ้ม ข้างไก่ */
+#bkOpen{flex:none;align-self:flex-end;display:flex;align-items:center;gap:.45rem;width:auto;min-height:46px;margin:0 0 0 auto;padding:.35rem 1.1rem .3rem .9rem;font:600 1rem/1.3 var(--ui);color:var(--p2);background:var(--bar);border:1.5px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;white-space:nowrap;cursor:pointer;transition:background-color .15s}
+#bkOpen:hover{background:var(--p);border-color:var(--p);color:#fff}
+#bkOpen svg{flex:none;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media screen and (min-width:701px){.tabrow:has(#bkOpen) .tab{margin-right:30px}}
+@media screen and (max-width:700px){
+ header:has(#bkOpen) .back{font-size:1rem;padding:.3rem .75rem .3rem .55rem}
+ /* ก้นป้ายแตะขอบแฟ้มพอดี = ระยะบน .5rem + ปุ่มกลับ 48px + ระยะล่าง .6rem */
+ #bkOpen{position:absolute;right:calc(1rem + 60px + .35rem);top:calc(1.1rem + 48px - 46px);gap:.35rem;padding:.35rem .7rem .3rem .6rem}
+}
+@media screen and (max-width:389px){#bkOpen{flex-direction:column;gap:0;padding:.2rem .4rem .1rem;font-size:.8125rem}#bkOpen svg{width:21px;height:21px}}
 .bk-ask p{margin:0;font-weight:600}
 .bk-ask .small{max-width:100%;overflow-wrap:anywhere;text-align:left}
 #book{width:min(620px,calc(100vw - 1.5rem));max-height:calc(100dvh - 1.5rem);overflow-y:auto;overscroll-behavior:contain;padding:0 1.25rem 1.25rem;border:0;border-radius:12px;background:var(--bg);color:var(--ink);box-shadow:0 16px 48px rgb(0 0 0/.35)}
