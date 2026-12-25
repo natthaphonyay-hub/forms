@@ -89,6 +89,8 @@ nav+.go-btn{margin-top:.75rem}
 .faq .qa .ans{font-size:1.1rem;font-weight:600;margin:.9rem 0 0}
 .qa h4{font-size:1rem;font-weight:700;margin:1rem 0 0}
 .qa .ex{background:var(--soft-p);border-radius:8px;padding:.7rem 1rem;margin:1rem 0 0}.qa .ex h4{margin:0}.faq .qa .ex p{margin:.25rem 0 0}
-.faq .qa .cite{margin:.3rem 0 0;padding-left:1.25rem;color:var(--mut)}.cite a{display:inline-block;padding:.15rem 0;color:var(--p)}
+.faq .qa .cite{margin:.3rem 0 0;padding-left:1.25rem;color:var(--mut)}.cite a{display:inline-flex;align-items:center;min-height:44px;color:var(--p)}
+.qa .shot{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:.6rem 0 1rem}
+.km-how{display:inline-flex;align-items:center;min-height:44px;color:var(--p)}
 .faq .qa .go-btn{margin:1rem .5rem 0 0}
 @media(max-width:600px){.fork .ways{grid-template-columns:minmax(0,1fr);gap:.5rem}.fork .ways>div+div::before{display:none}}
