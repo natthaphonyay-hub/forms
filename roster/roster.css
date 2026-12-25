@@ -1,0 +1,180 @@
+/* หน้าตาของโปรแกรมจัดเวร ใช้ธีมแฟ้มเปิดเดียวกับเว็บกรอกเอกสาร (lib/theme.css) ไฟล์นี้มีเฉพาะส่วนที่เว็บนั้นไม่มี */
+:root{--s1:#00636b;--s2:#2759db;--s3:#0b2326;--pin:#f5a623;--soft:#b5cccf}
+header>*{max-width:1480px}
+@media(min-width:701px){main:is(*,.wrap){max-width:min(1480px,100% - 2.5rem)}}
+main>.wrap{max-width:none}
+h2,h3{line-height:1.35}
+
+/* ---------- หัวตัวโต บอกว่ายังเป็นรุ่นทดลอง ทุกหน้า · ไม่ติดไปในใบ PDF หรือ Word ---------- */
+.trial{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.3rem 1.5rem;padding:.55rem 1.25rem;background:var(--pin);color:var(--s3);text-align:center}
+.trial strong{font-size:2.6rem;line-height:1.3;font-weight:700}
+.trial a{display:inline-flex;align-items:center;min-height:44px;padding:.2rem 1.3rem;border-radius:var(--r);background:var(--s3);color:#fff;font-size:1.1rem;font-weight:600;text-decoration:none}
+.trial a:hover{background:var(--p2)}.trial a:focus-visible{outline:3px solid var(--s3);outline-offset:3px}
+@media screen and (max-width:700px){.trial{padding:.45rem .75rem;gap:.2rem .8rem}.trial strong{font-size:1.65rem}.trial a{padding:.2rem .85rem;font-size:1rem}}
+
+/* เปิดด้วยลิงก์ #people หรือ #rules ให้เริ่มที่หัวหน้าเว็บ ไม่เลื่อนลงไปหากล่องที่ชื่อเดียวกัน */
+#people,#rules{scroll-margin-top:9999px}
+
+/* ---------- แถบบน: 4 ส่วน กับเดือน ---------- */
+.topbar{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:center;justify-content:space-between;margin-bottom:1.1rem}
+.views{display:flex;gap:.4rem}
+button{transition:none}
+.views button{width:auto;min-height:44px;padding:.35rem 1rem;font-size:1rem;background:var(--field);color:var(--p);border:1px solid var(--line)}
+.views button:hover{background:var(--soft-p)}
+.views button[aria-current=page]{background:var(--p);color:#fff;border-color:var(--p)}
+.mon{display:flex;align-items:center;gap:.4rem}
+.mon h2{margin:0;min-width:10.5rem;text-align:center;font-size:1.3rem;font-weight:700;white-space:nowrap}
+.mon button{width:44px;min-height:44px;padding:0;background:var(--field);color:var(--p);border:1px solid var(--line)}
+.mon button:hover{background:var(--soft-p)}
+
+/* ---------- ตารางเวร: ปฏิทินซ้าย ตารางขวา · เวรที่เปิดทุกวันตารางกว้าง ปฏิทินไปอยู่ล่าง ---------- */
+.board{display:grid;gap:1.25rem;grid-template-columns:minmax(0,1fr)}
+.cal{border:0;margin:0;background:var(--field);border:1px solid var(--soft);border-radius:var(--r);padding:0 .9rem}
+.cal[open]{padding-bottom:.9rem}
+.cal summary{padding:.7rem 0}
+#calMode{display:grid;gap:.35rem;margin-bottom:.8rem}
+#calMode label{display:flex;align-items:center;gap:.6rem;min-height:44px;margin:0;font-weight:400;line-height:1.35;cursor:pointer}
+#calMode small{display:block;color:var(--mut);font-size:.8125rem}
+#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+#cal .dw{font-size:.875rem;font-weight:600;color:var(--mut)}
+.day{display:block;min-height:46px;padding:.2rem 0;border:1px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink);font-size:1rem;line-height:1.2}
+.day b{display:block;font-weight:600}.day small{display:block;min-height:1.05em;font-size:.75rem;font-weight:600}
+.day.off{background:#ffe3d3}.day:hover{background:var(--soft-p)}
+.day.open{background:var(--p);border-color:var(--p);color:#fff}.day.open:hover{background:var(--p2)}
+#cal.hol .day{background:var(--field);border-color:var(--line);color:var(--ink)}#cal.hol .day[aria-pressed=true]{background:#ffe3d3;border:2px solid #a8431a}
+.desk{display:grid;gap:.9rem;grid-template-columns:minmax(0,1fr);align-content:start}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.acts button:not(.small){width:auto;min-width:10rem}
+button.small:disabled{opacity:.45;cursor:default}button:disabled{cursor:default}
+button.small.quiet{background:none;border-color:var(--line);color:var(--ink);font-weight:400}button.small.quiet:hover{background:var(--soft-p)}
+#status{padding:.7rem .95rem;border-radius:var(--r);background:var(--field);border:1px solid var(--soft)}
+#status b{display:block;font-size:1.1rem;line-height:1.4}#status span{display:block;margin-top:.15rem;font-size:.94rem}
+#status.good{border-color:var(--p);color:var(--p2)}#status.lack{background:#fff4d6;border-color:#8a6a12;color:#3d2f05}
+#issues{list-style:none;margin:0;padding:0;background:var(--field);border:1px solid var(--soft);border-radius:var(--r)}
+#issues:empty{display:none}
+#issues li{display:flex;gap:.9rem;align-items:center;justify-content:space-between;padding:.45rem .95rem}
+#issues li+li{border-top:1px solid var(--bar)}#issues li>div{min-width:0}#issues li button{flex:none}
+#issues .why{color:var(--mut);display:block;font-size:.94rem;line-height:1.5}
+#issues.many li:nth-child(n+5):not(.more){display:none}
+/* แถบเลือกก่อนกดช่อง ติดบนจอ จะได้ไม่ต้องเลื่อนกลับไปเปลี่ยน */
+.brushes{position:sticky;top:0;z-index:5;background:var(--sheet);padding:.35rem 0 .45rem;margin-bottom:-.35rem}
+#brush{display:flex;flex-wrap:wrap;gap:.4rem}
+#brush label{position:relative;display:flex;align-items:center;gap:.45rem;min-height:44px;margin:0;padding:.3rem .8rem .3rem .6rem;background:var(--field);border:1px solid var(--line);border-radius:var(--r);font-weight:400;cursor:pointer}
+#brush input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+#brush label::before{content:"";width:18px;height:18px;border-radius:4px;border:1px solid var(--line);flex:none}
+#brush label:hover{background:var(--soft-p)}
+#brush label:has(:checked){background:var(--p);border-color:var(--p);color:#fff;font-weight:600}#brush label:has(:checked)::before{border-color:#fff}
+#brush label:has(:focus-visible){outline:3px solid var(--p);outline-offset:2px}
+
+/* ตาราง */
+.scroll.fit{overflow:visible;max-height:none}.scroll.fit #grid thead th{top:var(--bh)}
+.scroll:not(.fit){overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin}.scroll:not(.fit) #grid thead th{transform:translateY(var(--dy,0))}
+#grid{border-collapse:separate;border-spacing:0;width:100%}
+#grid th,#grid td{padding:2px;text-align:center;font-weight:400}
+#grid thead th{position:sticky;top:0;z-index:3;background:var(--sheet);vertical-align:bottom;padding-bottom:.35rem;line-height:1.2}
+#grid thead .d span{display:block;font-size:.875rem}#grid thead .d b{font-size:1.15rem}#grid thead .d small{display:block;font-size:.75rem;font-weight:400}
+#grid thead .d.off{color:#8f3511}
+#grid .n{position:sticky;left:0;z-index:2;background:var(--sheet);text-align:left;padding-right:.6rem;font-weight:600;white-space:nowrap}
+#grid thead .n{z-index:4}#grid .n small{font-weight:400;font-size:.8125rem;color:var(--mut)}
+#grid .gh th{text-align:left;padding:.7rem 0 .2rem;background:var(--sheet)}#grid .gh span{position:sticky;left:0;font-weight:700;color:var(--p)}
+#grid .tot{white-space:nowrap;min-width:3.6rem;font-weight:600}#grid .tot small{display:none}#grid thead .tot{font-size:.875rem;font-weight:600}
+#grid .empty{text-align:left;padding:.6rem 0;color:var(--mut)}
+.cell{display:block;width:100%;min-height:44px;padding:.1rem;border:1px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink);font-size:1rem;line-height:1.15;box-shadow:none}
+.cell:hover{background:var(--soft-p)}.cell small{display:block;font-size:.75rem;font-weight:400}
+.cell.on{color:#fff;border-color:transparent;font-size:1.1rem}.cell.s1{background:var(--s1)}.cell.s2{background:var(--s2)}.cell.s3{background:var(--s3)}
+.cell.on:hover{filter:brightness(.88)}
+.cell.leave,.k-leave::before{background:repeating-linear-gradient(135deg,#dfe7e8 0 5px,#f3f6f6 5px 10px)}.cell.leave{color:#33494c;border-color:var(--line)}
+.cell.off,.k-off::before{background:#fff4d6;border-color:#8a6a12!important}.cell.off{color:#3d2f05}
+.cell.can,.k-can::before{background:var(--field);border:2px dashed var(--p)!important}.cell.can{color:var(--p)}
+.cell.out{color:var(--mut);font-size:.875rem}.cell.pin{box-shadow:inset 0 -5px 0 var(--pin)}
+.cell.err{outline:3px solid #b3261e;outline-offset:-1px}
+.cell:focus-visible{outline:3px solid var(--ink);outline-offset:1px;position:relative;z-index:1}
+.k-s1::before{background:var(--s1)}.k-s2::before{background:var(--s2)}.k-s3::before{background:var(--s3)}
+.k-pin::before{background:linear-gradient(var(--field) 0 12px,var(--pin) 12px)}.k-none::before{background:var(--field)}
+.need td,.need th{border-top:1px solid var(--bar)}#grid :is(.need td,.need .n){vertical-align:top}#grid .need .n{font-weight:400;font-size:.94rem;padding-top:.6rem}
+/* เว้นที่ให้คำว่า ขาด ไว้เสมอ แถวจะได้ไม่ขยับตอนคนขาด */
+.need em{display:block;min-height:1.4em;font-style:normal;font-weight:600;font-size:.8125rem;line-height:1.4;color:#a31d16}.dense .need em{font-size:.6875rem}
+.nd{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}.nd i{font-style:normal}
+.nd b{min-width:1.2em;text-align:right}.nd.lack b{color:#a31d16}
+.nd input:is(*,[type=number]):not([type=radio]):not([type=checkbox]){width:2.9rem;height:40px;min-height:0;padding:0 .2rem;text-align:center;appearance:textfield;-moz-appearance:textfield}
+.nd input::-webkit-inner-spin-button{display:none}
+.shut{color:var(--mut);font-size:.875rem}
+#grid.wide td:not(.tot):not(.empty){min-width:5.4rem}
+/* เดือนที่เปิดเวรเกิน 8 วัน: ช่องแคบ ตัวเลขซ้อนกัน */
+.dense .cell{min-width:32px;min-height:38px;font-size:.94rem;padding:0}.dense .cell.on{font-size:1rem}
+.dense thead .d small{display:none}.dense .nd{display:grid;justify-items:center;gap:0}.dense .nd i{display:none}
+.dense .nd b{min-width:0;text-align:center;font-size:.94rem}
+.dense .nd input:is(*,[type=number]):not([type=radio]):not([type=checkbox]){width:32px;height:32px;font-size:.94rem}
+#grid.dense .need .n{white-space:normal;line-height:1.3;max-width:6.5rem}#grid.dense .tot{white-space:normal;min-width:2.9rem}
+.dense .cell.against::after{content:"ขอ";position:absolute;right:1px;top:1px;padding:0 2px;border-radius:3px;background:#fff4d6;color:#3d2f05;font-size:.5625rem;line-height:1.3}.dense .cell.against{position:relative}
+.legend{max-width:75ch;white-space:pre-line}textarea[rows="1"]{resize:none}
+#keep0{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;border-top:1px solid var(--bar);padding-top:.8rem}#keepT{margin:0;flex:1 1 18rem}
+
+/* ---------- คนและเงิน ---------- */
+.lead{margin:0 0 .9rem}
+#people{margin-bottom:1rem}
+#people h3,.shift h3{margin:0;font-size:1.1rem;font-weight:700;color:var(--p)}#people h3{margin:1.4rem 0 .5rem}#people h3:first-child{margin-top:0}#people h3 small{font-weight:400;font-size:.94rem;color:var(--mut)}
+.person{display:grid;gap:.6rem .7rem;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;background:var(--field);border:1px solid var(--soft);border-radius:var(--r);padding:.8rem .9rem;margin-bottom:.6rem}
+.person .nm,.person .ps,.person .pb{grid-column:1/-1}.person label{font-size:.94rem;line-height:1.35}
+.person .pb{display:flex;gap:.4rem}.person.away{background:none;border-style:dashed}.person.away .f{opacity:.65}
+.person .away-t{grid-column:1/-1;margin:0}#gap{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between}#gap[hidden]{display:none}#gapT{margin:0}
+.person .todo.todo{border:2px solid #8a6a12;background-color:#fff4d6}
+@media(min-width:1100px){
+ .person{grid-template-columns:var(--cols);background:none;border:0;border-radius:0;padding:0;margin-bottom:.35rem;gap:.5rem}
+ .person .nm,.person .ps,.person .pb{grid-column:auto}
+ h3~.person+.person label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .person .pb button{padding:.3rem .65rem;font-size:.94rem;white-space:nowrap}
+}
+
+/* ---------- กะและกติกา ---------- */
+#rules{max-width:62rem}
+#rules>fieldset>*{margin:0}#rules fieldset>div.acts.acts{display:flex;gap:.5rem}#rules .check+.check{margin-top:-.6rem}.with:not(:has(button)){grid-template-columns:minmax(0,1fr)}
+.shift{display:grid;gap:.7rem;background:var(--field);border:1px solid var(--soft);border-radius:var(--r);padding:.9rem}
+.shift h3{display:flex;align-items:center;gap:.6rem}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;padding:0 .4rem;border-radius:6px;color:#fff;font-weight:700}.chip.s1{background:var(--s1)}.chip.s2{background:var(--s2)}.chip.s3{background:var(--s3)}
+.sf,.rf{display:grid;gap:.7rem .9rem;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+@media(min-width:760px){.sf{grid-template-columns:repeat(4,minmax(0,1fr))}.rf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sf .span{grid-column:1/-1;margin:-.3rem 0 0}
+.unit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;align-items:center}
+.wd{display:flex;flex-wrap:wrap;gap:.4rem}
+.wd label{display:flex;align-items:center;gap:.4rem;min-height:44px;margin:0;padding:.2rem .7rem;font-weight:400;border:1px solid var(--line);border-radius:var(--r);background:var(--field);cursor:pointer}
+.wd label:has(:checked){background:var(--p);border-color:var(--p);color:#fff;font-weight:600;accent-color:#fff}
+.books{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}.books li{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end}.books .f{flex:1 1 14rem;max-width:26rem}
+#bmsg{margin:0;font-weight:600}#bmsg:empty{display:none}
+
+/* ---------- เอกสารโอที ---------- */
+.notice{border-radius:var(--r)}#docWarn{margin-bottom:1.25rem}#docWarn button{margin-top:.4rem}
+.types.one{grid-template-columns:minmax(0,1fr)}.types label{line-height:1.35;padding:.3rem .5rem;text-align:center}.types.pair label{text-align:left}
+
+/* ---------- ผลของการกดในตาราง ลอยล่างจอ ---------- */
+#toast{position:fixed;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;gap:.9rem;align-items:center;width:max-content;max-width:calc(100vw - 1.5rem);padding:.45rem .5rem .45rem 1rem;border-radius:var(--r);background:var(--s3);color:#fff;box-shadow:0 8px 28px rgb(11 35 38/.35)}
+#toast[hidden]{display:none}#toast:has(button[hidden]){padding:.75rem 1rem}#toast button{flex:none}
+
+/* ---------- กล่องถาม ---------- */
+dialog{border:0;border-radius:14px;padding:1.4rem;max-width:min(30rem,100vw - 2rem);background:var(--field);color:var(--ink);box-shadow:0 18px 50px rgb(11 35 38/.35)}
+dialog::backdrop{background:rgb(11 35 38/.45)}
+dialog h2{margin:0;font-size:1.25rem}dialog p{margin:.5rem 0 1.1rem}dialog .acts{justify-content:flex-end}dialog .acts button{width:auto;min-width:7rem;min-height:46px;font-size:1rem}
+
+/* แคบกว่านี้ ปฏิทินข้างตารางทำให้ 5 เสาร์ไม่พอดีจอ */
+@media(min-width:1060px){
+ .board{grid-template-columns:18.5rem minmax(0,1fr);gap:1.5rem;align-items:start}
+ .board:has(.dense){grid-template-columns:minmax(0,1fr)}.board:has(.dense) .cal{order:1;width:fit-content;min-width:22rem}
+}
+@media screen and (max-width:700px){
+ /* หน้านี้ไม่มีปุ่มกลับสารบัญ ไก่จึงยืนข้างลิ้นแฟ้ม ไม่ลอยทับ */
+ header .logo{position:static;width:54px;height:54px;margin:0 .8rem -2px .5rem}
+ .topbar{gap:.6rem}.views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;width:100%}
+ .views button{padding:.3rem .1rem;font-size:.875rem;width:100%}
+ .mon{width:100%}.mon h2{flex:1}
+ #v-roster .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.acts button:not(.small){width:100%;grid-column:1/-1}#v-roster .acts .small{width:100%;padding:.3rem .2rem;font-size:.94rem}.acts .long,.cell .long{display:none}
+ .cal{padding:0 .7rem}#cal{gap:3px}#grid .fy{display:none}#grid .tot{min-width:2.6rem}#grid .tot small{display:block;font-weight:400;font-size:.8125rem;color:var(--mut)}
+ #issues li{align-items:flex-start;flex-direction:column;gap:.4rem;padding:.6rem .9rem}
+ /* 5 เสาร์พอดีจอ 390 ไม่ต้องเลื่อนข้าง */
+ #grid.wide td:not(.tot):not(.empty){min-width:0}.cell{min-width:46px}.cell.leave,.cell.off,.cell.can{font-size:.8125rem}.cell.on{font-size:1.1rem}
+ .nd{display:grid;justify-items:center;gap:0}.nd i{display:none}.nd b{min-width:0}
+ .dense .cell{min-width:44px;min-height:44px}#grid .nd input:is(*,[type=number]):not([type=radio]):not([type=checkbox]){width:44px;height:44px;font-size:1rem}
+ #grid th,#grid td{padding:1px}#grid .n{padding-right:.35rem;font-size:.94rem;font-weight:400}#grid .need .n{white-space:normal;line-height:1.3}
+ #brush{gap:.3rem}#brush label{padding:.25rem .55rem;font-size:.94rem}#brush label::before{display:none}
+}
+@media(max-width:360px){.sf,.rf,.person{grid-template-columns:minmax(0,1fr)}}
+@media print{.trial,.topbar,#sample,.notice,#toast{display:none!important}}

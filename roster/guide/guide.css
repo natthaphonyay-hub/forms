@@ -1,0 +1,38 @@
+/* หน้าคู่มือ ใช้ต่อจาก lib/theme.css และ roster.css */
+header>*{max-width:980px}header .back{margin-left:max(0px,calc((100% - 980px)/2))}
+main.guide{max-width:min(980px,100% - 2.5rem)}
+.guide h2{font-size:1.5rem;font-weight:700;margin:0 0 .4rem;scroll-margin-top:1rem}
+.guide p{margin:.5rem 0 0}.guide p.lead{margin:0}
+.go-btn{display:inline-flex;align-items:center;min-height:44px;padding:.3rem 1rem;border-radius:var(--r);background:var(--p);color:#fff;font-weight:600;line-height:1.3;text-decoration:none}
+.go-btn:hover{background:var(--p2)}
+/* แผนภาพ 6 ขั้น กดแล้วไปขั้นนั้น */
+.path{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:1.6rem;grid-template-columns:minmax(0,1fr)}
+.path li{position:relative}
+.path a{display:flex;flex-direction:column;height:100%;padding:.7rem .85rem;border:2px solid var(--p);border-radius:var(--r);background:var(--field);color:var(--ink);text-decoration:none}
+.path a:hover{background:var(--soft-p)}
+.path b{font-size:1.1rem;line-height:1.35;color:var(--p)}.path a span{font-size:1rem;line-height:1.45}
+.path li+li::before{content:"";position:absolute;left:50%;top:-1.2rem;border:.55rem solid transparent;border-top-color:var(--p);border-bottom:0;transform:translateX(-50%)}
+/* แต่ละขั้น ข้อความซ้าย ภาพจอจริงขวา */
+.step{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr);margin-top:1.5rem;padding:1.25rem;border-radius:var(--r);background:var(--field);border:1px solid var(--soft)}
+.step ol,.step ul{margin:.6rem 0 0;padding-left:1.4rem}.step li{margin-bottom:.45rem}
+.step .go-btn{margin-top:.9rem}
+.shots{display:grid;gap:1rem;align-content:start;justify-items:center}
+.shots figure{margin:0;width:100%;max-width:390px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r)}
+.shots figcaption{margin-top:.35rem;font-size:.94rem;color:var(--mut);line-height:1.5}
+.part{margin-top:2rem}
+.part details{border:1px solid var(--line);border-radius:var(--r);background:var(--field);margin:.6rem 0 0;padding:0 1rem}
+.part summary{padding:.75rem 0;font-size:1.05rem}
+.part details>:last-child{margin-bottom:1rem}
+.todo-list{margin:.8rem 0 0;padding:.9rem 1.1rem .5rem 2.2rem;border:1px solid #8a6a12;border-radius:var(--r);background:#fff4d6;color:#3d2f05}
+.todo-list li{margin-bottom:.5rem}
+.end{margin-top:1.5rem}
+@media(min-width:800px){
+ .path{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .path li+li::before{left:-1.1rem;top:50%;border:.55rem solid transparent;border-left-color:var(--p);border-right:0;transform:translateY(-50%)}
+ .path li:nth-child(4)::before{display:none}
+ .step{grid-template-columns:minmax(0,1fr) 390px;gap:2rem;padding:1.5rem}
+ /* ขั้นที่มี 2 ภาพยาว วางภาพคู่กันใต้ข้อความ */
+ .step.two{grid-template-columns:minmax(0,1fr)}.two .shots{grid-template-columns:repeat(2,minmax(0,390px));justify-content:start}
+}
+@media screen and (max-width:700px){header .back{margin-left:1rem}main.guide{max-width:none}.step{padding:1rem .8rem}}
