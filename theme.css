@@ -4,7 +4,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{accent-color:var(--p);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--ui);font-variant-numeric:tabular-nums}
+body{margin:0;background:#fbfdfd;color:var(--ink);font:400 1rem/1.6 var(--ui);font-variant-numeric:tabular-nums}
 ::selection{background:var(--soft-p);color:var(--ink)}
 a{color:inherit;text-underline-offset:.25em}
 h1,h2,legend,summary{text-wrap:balance;line-height:1.35}
@@ -85,22 +85,36 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:210/297;background:#fff
 @font-face{font-family:"NotoThai";font-weight:700;font-display:swap;src:url(fonts/NotoThai-700-thai.woff2) format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
 @font-face{font-family:"NotoThai";font-weight:700;font-display:swap;src:url(fonts/NotoThai-700-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
 
-/* ป้ายบอกทาง: หัวป้ายเขียวน้ำเงินตัวใหญ่ ชื่อช่องอยู่เหนือช่อง ส้มใช้กับปุ่มบันทึกอย่างเดียว */
-:root{--ui:"NotoThai","Leelawadee UI",Thonburi,sans-serif;--bg:#eef9fa;--ink:#0b2326;--mut:#445d60;--line:#5f7a7d;--p:#00636b;--p2:#004f56;--soft-p:#c6f1f6;--bar:#b9e6ec;--field:#fff;--r:8px}
-header{background:var(--p);color:#fff;padding:.25rem 1.25rem 1.25rem}
-header>*{max-width:1140px;margin-left:auto;margin-right:auto}
-/* ปุ่มกลับสารบัญ: ใหญ่ กดง่าย แต่สีจางกว่าหัวเรื่อง ชิดซ้ายแนวเดียวกับเนื้อหา · ลดระยะรอบหัวเรื่องชดเชย หัวหน้าจึงไม่สูงขึ้น */
-header .back{display:flex;width:fit-content;min-height:48px;margin:.5rem 0 .5rem max(0px,calc((100% - 1140px)/2));padding:.3rem 1.2rem .3rem .9rem;font-size:1.15rem;font-weight:600;color:#fff;text-decoration:none;background:rgb(255 255 255/.14);border:1.5px solid rgb(255 255 255/.75);border-radius:var(--r);transition:background-color .15s}
-header .back:hover{background:#fff;color:var(--p)}
-header:has(.back){padding-top:.05rem;padding-bottom:.55rem}header:has(.back) p{margin-top:.25rem}
-h1{font-size:2rem;font-weight:700}
-/* ไก่ลายเซ็น มุมบนขวาของหัวทุกหน้า ไม่อยู่ในใบ A4 */
-header{position:relative}
-header .logo{position:absolute;margin:0;top:50%;transform:translateY(-50%);right:max(1.25rem,calc((100% - 1140px)/2))}
-@media(max-width:700px){header .logo{width:60px;height:60px;top:.4rem;transform:none}}
-header :focus-visible{--focus:#fff}
+/* แฟ้มเปิด: พื้นขาว หน้ากรอกคือแฟ้มสีอ่อนของแบบนั้นที่เปิดออก ชื่อแบบอยู่บนลิ้นแฟ้ม (--sheet คือสีตัวแฟ้ม) */
+:root{--ui:"NotoThai","Leelawadee UI",Thonburi,sans-serif;--bg:#eef9fa;--ink:#0b2326;--mut:#445d60;--line:#5f7a7d;--p:#00636b;--p2:#004f56;--soft-p:#c6f1f6;--sheet:#dcf6f9;--bar:#b9e6ec;--field:#fff;--r:8px}
+header{position:relative;padding:.6rem 1.25rem 0}
+header>*{max-width:1180px;margin-left:auto;margin-right:auto}
+/* ปุ่มกลับสารบัญ ชิดซ้ายแนวเดียวกับแฟ้ม */
+header .back{display:flex;width:fit-content;min-height:48px;margin:0 0 .6rem max(0px,calc((100% - 1180px)/2));padding:.3rem 1.1rem .3rem .8rem;font-size:1.1rem;font-weight:600;color:var(--p);text-decoration:none;border:1.5px solid var(--line);border-radius:var(--r);transition:background-color .15s}
+header .back:hover{background:var(--p);border-color:var(--p);color:#fff}
+/* ลิ้นแฟ้ม: ไอคอนประจำแบบกับชื่อแบบ · ไก่ยืนบนขอบแฟ้ม */
+.tabrow{display:flex;align-items:flex-end;justify-content:space-between}
+.tab{position:relative;display:flex;align-items:center;gap:.9rem;background:var(--sheet);border-radius:16px 16px 0 0;padding:.9rem 1.6rem .5rem 1.5rem}
+.tab::after{content:"";position:absolute;left:100%;bottom:0;width:18px;height:18px;background:radial-gradient(circle at 100% 0,transparent 17.5px,var(--sheet) 18px)}
+.tab p{margin:.15rem 0 0;font-size:.8125rem;color:var(--mut)}
+h1{font-size:1.6rem;font-weight:700}
+header .logo{flex:none;width:92px;height:92px;margin:0 1.5rem -5px 1rem}
+/* :is(*,.wrap) ให้ชนะระยะเดิมของ .wrap และ .faq */
+main:is(*,.wrap){max-width:min(1180px,100% - 2.5rem);margin:0 auto 2.5rem;padding:1.5rem;background:var(--sheet);border-radius:0 16px 16px 16px}
+main>.wrap,main>.wide{padding:0}main>.wide{margin-top:2rem}
+/* ไอคอนประจำแบบ เส้นใช้สีประจำแบบ จุดเน้นเหลืองเดียวกับปากไก่ --tile คือสีพื้นใต้ไอคอน */
+.ico{--tile:var(--sheet);display:block;flex:none;width:48px;height:48px}
+.ico svg{display:block;width:100%;height:100%;fill:none;stroke:var(--p);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.ico .f{fill:var(--p)}.ico .y{fill:#f5a623;stroke:#f5a623}.ico .w{fill:var(--field)}.ico circle[fill="#fff"]{fill:var(--tile)}
+@media screen and (max-width:700px){
+ header{padding:.5rem 0 0}header .back{margin-left:1rem}
+ .tab{flex:1;gap:.75rem;padding:.8rem 1rem .1rem}.tab::after{display:none}.tab .ico{width:42px;height:42px}
+ .tab p{line-height:1.5}h1{font-size:1.3rem}
+ header .logo{position:absolute;top:.15rem;right:1rem;width:60px;height:60px;margin:0}
+ main:is(*,.wrap){max-width:none;margin:0;padding:1rem;border-radius:0}
+}
 fieldset{margin-bottom:1.75rem;display:grid;gap:.9rem}
-legend{width:100%;background:var(--bar);border-radius:8px;padding:.45rem 1rem;font-weight:700;margin-bottom:.9rem}
+legend{width:100%;color:var(--p);font-weight:700}
 label,.lab{margin-bottom:.25rem}
 .two{gap:.9rem}
 fieldset>div:not(.two):not(.f):not(#strip){display:grid;gap:.9rem}
@@ -108,10 +122,9 @@ fieldset>div:not(.two):not(.f):not(#strip){display:grid;gap:.9rem}
 .types label:has(:checked){background:var(--p);color:#fff;border-color:var(--p);accent-color:#fff}
 #strip ol{gap:4px}#strip li{border-radius:6px;background:#fff;border:1px solid #b5cccf}
 #strip .leave{background:var(--p);color:#fff;border-color:var(--p)}#strip .off{background:#ffe3d3}
-details{border-top:2px solid var(--p);border-bottom:2px solid var(--p);margin-bottom:.5rem}details .f{margin-bottom:.9rem}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:.5rem}details .f{margin-bottom:.9rem}
 .paper h2{font-size:1.2rem;font-weight:700;margin:0 0 .5rem}
-canvas{border:1px solid var(--line)}
-.save button{background:#b54100}.save button:hover{background:#8f3300}
+canvas{border-radius:3px;box-shadow:0 1px 2px rgb(11 35 38/.18),0 10px 24px rgb(11 35 38/.12)}
 /* แถวช่องกรอก: ชื่อช่องอยู่บนทุกช่อง · g2 คู่ (มือถือซ้อนกัน) · g3 g4 มือถือเป็น 2 ช่อง */
 .g2,.g3,.g4,.in{display:grid;gap:.75rem .9rem;grid-template-columns:minmax(0,1fr);align-items:start}
 .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -119,7 +132,7 @@ canvas{border:1px solid var(--line)}
 @media(min-width:560px){.g2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:620px) and (max-width:959px),(min-width:1100px){.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g3>:last-child{grid-column:auto}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
 form fieldset{gap:.75rem;margin-bottom:1.25rem}
-form legend{font-size:1.1rem;padding:.3rem .8rem;margin-bottom:.6rem}
+form legend{margin-bottom:.35rem}
 form .f>label,form .lab{margin-bottom:.15rem;line-height:1.4}
 fieldset>.hint{margin-top:-.25rem}
 #strip:empty{display:none}
@@ -154,20 +167,20 @@ form .now{margin:0;min-height:46px;display:flex;align-items:center;font-weight:6
 .flip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.6rem;align-items:center;margin-bottom:.6rem;text-align:center;font-weight:600}
 .flip button:disabled{opacity:.4;cursor:default}
 /* สีประจำแบบ: ใส่ class ที่ <html> ของหน้าแบบ และที่ <li> ในสารบัญ ไม่ใส่ = เขียวน้ำเงิน · ม่วงคำนวณจาก ชุดสี.mjs --สี ม่วง --โทน เข้ม */
-.c-violet{--bg:#f7f5fe;--ink:#201c2c;--mut:#595568;--line:#736d86;--p:#4c0d99;--p2:#390875;--soft-p:#e9e4ff;--bar:#dcd3fb}
+.c-violet{--bg:#f7f5fe;--ink:#201c2c;--mut:#595568;--line:#736d86;--p:#4c0d99;--p2:#390875;--soft-p:#e9e4ff;--sheet:#f1eeff;--bar:#dcd3fb}
 .c-violet select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234c0d99' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
 /* สีสำรองของแบบถัดไป ใช้ตามลำดับ: green pink blue brown olive navy · ห้ามส้ม (ปุ่มบันทึก) และแดง (ข้อความเตือน) */
-.c-green{--bg:#f2f9f2;--ink:#172316;--mut:#4f5d4d;--line:#6b7769;--p:#187815;--p2:#125a10;--soft-p:#d7f0d5;--bar:#c4e4c2}
+.c-green{--bg:#f2f9f2;--ink:#172316;--mut:#4f5d4d;--line:#6b7769;--p:#187815;--p2:#125a10;--soft-p:#d7f0d5;--sheet:#e6f6e5;--bar:#c4e4c2}
 .c-green select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23187815' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
-.c-pink{--bg:#fdf4f9;--ink:#291a23;--mut:#64525d;--line:#7d6e77;--p:#9b1179;--p2:#740d5b;--soft-p:#feddf1;--bar:#f4c9e5}
+.c-pink{--bg:#fdf4f9;--ink:#291a23;--mut:#64525d;--line:#7d6e77;--p:#9b1179;--p2:#740d5b;--soft-p:#feddf1;--sheet:#feeaf6;--bar:#f4c9e5}
 .c-pink select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239b1179' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
-.c-blue{--bg:#f3f7ff;--ink:#181f2e;--mut:#4f5869;--line:#6b7381;--p:#1546b8;--p2:#10348a;--soft-p:#dce8ff;--bar:#c8d8f8}
+.c-blue{--bg:#f3f7ff;--ink:#181f2e;--mut:#4f5869;--line:#6b7381;--p:#1546b8;--p2:#10348a;--soft-p:#dce8ff;--sheet:#e9f1ff;--bar:#c8d8f8}
 .c-blue select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231546b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
-.c-brown{--bg:#fdf5ef;--ink:#2a1c10;--mut:#655448;--line:#7e6f65;--p:#6b4423;--p2:#50331a;--soft-p:#ffe2cb;--bar:#f0d2ba}
+.c-brown{--bg:#fdf5ef;--ink:#2a1c10;--mut:#655448;--line:#7e6f65;--p:#6b4423;--p2:#50331a;--soft-p:#ffe2cb;--sheet:#ffeddf;--bar:#f0d2ba}
 .c-brown select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b4423' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
-.c-olive{--bg:#f7f8ef;--ink:#20210f;--mut:#595a47;--line:#747464;--p:#676815;--p2:#4d4e10;--soft-p:#e9ebc9;--bar:#dcdeb7}
+.c-olive{--bg:#f7f8ef;--ink:#20210f;--mut:#595a47;--line:#747464;--p:#676815;--p2:#4d4e10;--soft-p:#e9ebc9;--sheet:#f1f3de;--bar:#dcdeb7}
 .c-olive select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23676815' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
-.c-navy{--bg:#f2f7ff;--ink:#16202d;--mut:#4d5969;--line:#697481;--p:#1f3a5f;--p2:#172c47;--soft-p:#dae9ff;--bar:#c7d8ef}
+.c-navy{--bg:#f2f7ff;--ink:#16202d;--mut:#4d5969;--line:#697481;--p:#1f3a5f;--p2:#172c47;--soft-p:#dae9ff;--sheet:#e8f1ff;--bar:#c7d8ef}
 .c-navy select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f3a5f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
 
 @page{size:A4 portrait;margin:0}
@@ -181,13 +194,21 @@ form .now{margin:0;min-height:46px;display:flex;align-items:center;font-weight:6
  .wrap{display:block;padding:0;margin:0;max-width:none}
  .paper{position:static}
  html,body,.wrap,.paper{height:100%!important}
- .paper canvas{width:100%;max-width:210mm;height:99.5%;max-height:296.5mm;aspect-ratio:auto;object-fit:contain;margin:0 auto;border:0}
+ main:is(*,.wrap){max-width:none;margin:0;padding:0;border-radius:0;background:#fff}
+ .paper canvas{border-radius:0;box-shadow:none;width:100%;max-width:210mm;height:99.5%;max-height:296.5mm;aspect-ratio:auto;object-fit:contain;margin:0 auto;border:0}
 }
 
 /* 3 ปุ่มใต้ใบ: พรีวิว PDF Word สีเดียวกันทุกแบบ */
 .save{container-type:inline-size}.saves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}.saves button{padding-inline:.4rem;gap:.45rem;white-space:nowrap}
 .save #view{background:#3f4854}.save #view:hover{background:#2a313a}.save #pdf{background:#c62828}.save #pdf:hover{background:#9c1c1c}.save #word{background:#0a6ebd}.save #word:hover{background:#07548f}
 @container(max-width:479px){.saves .long{display:none}}
+/* มือถือ: 3 ปุ่มติดล่างจอ ไม่ต้องเลื่อนหา · จอเตี้ย (แป้นพิมพ์ขึ้น หรือถือแนวนอน) กลับไปอยู่ใต้ใบ · คำเตือนวันที่ดูใต้ช่องวันที่ เหมือนจอคอม */
+@media screen and (max-width:959px) and (min-height:480px){
+ html:has(.saves){scroll-padding-bottom:110px}
+ body:has(.saves){padding-bottom:84px}body:has(.save #msg:not(:empty)){padding-bottom:180px}
+ .save{position:fixed;left:0;right:0;bottom:0;z-index:6;margin:0;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom));background:var(--field);border-top:1px solid var(--bar);box-shadow:0 -6px 18px rgb(11 35 38/.08)}
+ .save>.hint,.save .warn{display:none}.save #msg{margin-top:.4rem;font-size:.94rem;line-height:1.45;overflow-wrap:anywhere}
+}
 
 /* รายการค่าใช้จ่าย (แบบ 8708) เรียง วันที่ เวลา ชนิด รายละเอียด จำนวนเงิน จ่ายแบบไหน */
 .xg{display:grid;gap:.5rem .7rem;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}.xg .f{grid-column:1/-1}.xg .f:nth-child(1){grid-column:span 7}.xg .f:nth-child(2){grid-column:span 5}
