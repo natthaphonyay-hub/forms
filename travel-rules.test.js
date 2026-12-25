@@ -5,8 +5,8 @@ const P=o=>T.plan({...base,...o}),amt=(r,k)=>(r.rows.find(x=>x.k===k)||{sum:null
 /* ค่าขอบของการนับวัน มาตรา 16 */
 for(const[kind,t,over,want]of[['work',h(6),0,0],['work',h(6)+1,0,.5],['work',h(12),0,.5],['work',h(12)+1,0,1],['work',h(12),1,0],['work',h(12)+1,1,1],['work',h(24),1,1],['work',h(36),1,1],['work',h(36)+1,1,2],['work',0,0,0],
  ['train',h(12),0,0],['train',h(12)+1,0,1],['train',h(8),0,0],['train',h(36),1,1],['train',h(36)+1,1,2]])A.equal(T.days(kind,t,!!over),want,kind+' '+t+' '+over);
-/* ทริปจริง ก.ค.: 2 คน 52 ชั่วโมง ได้ 2 วัน รวม 8,054 บาท */
-let r=P({n:2,stay:'two',price:125000,fare:204800,taxi:49800});A.equal(r.days,2);A.equal(r.nights,2);A.equal(amt(r,'al'),96000);A.equal(amt(r,'lod'),250000);A.equal(amt(r,'tr')+amt(r,'taxi'),459400);A.equal(r.sum,805400);
+/* ตัวเลขสมมติ: 2 คน 52 ชั่วโมง ได้ 2 วัน รวม 7,900 บาท */
+let r=P({n:2,stay:'two',price:120000,fare:200000,taxi:54000});A.equal(r.days,2);A.equal(r.nights,2);A.equal(amt(r,'al'),96000);A.equal(amt(r,'lod'),240000);A.equal(amt(r,'tr')+amt(r,'taxi'),454000);A.equal(r.sum,790000);
 /* 22 ส.ค. 06.00 ถึง 29 ส.ค. 18.00 = 7 วัน 1,680 (เศษ 12 ชั่วโมงพอดี ไม่นับ) */
 r=P({go:'2026-08-22',goH:h(6),back:'2026-08-29',backH:h(18),from:'2026-08-23',to:'2026-08-29'});A.equal(r.days,7);A.equal(amt(r,'al'),168000);
 /* อบรม หัก 2 มื้อ: 480 - 160 */
