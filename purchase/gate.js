@@ -3,7 +3,7 @@
   const $ = (i) => document.getElementById(i), KEY = 'rs19k', base = new URL('.', document.currentScript.src).href;
   const b64 = (b) => btoa(String.fromCharCode(...new Uint8Array(b))), unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   const say = (t, n) => { $('say').textContent = t; if (n != null) $('bar').value = n; };
-  const bin = fetch(base + 'app.bin?v=63438a256b').then((r) => { if (!r.ok) throw new Error(); return r.arrayBuffer(); }); bin.catch(() => {});
+  const bin = fetch(base + 'app.bin?v=9c21a2260e').then((r) => { if (!r.ok) throw new Error(); return r.arrayBuffer(); }); bin.catch(() => {});
   let worker, seq = 0, assets = {}; const waiting = new Map();
 
   async function open(raw, pass) {
@@ -42,7 +42,7 @@
   async function start(zip) {
     $('f').hidden = true; $('wait').hidden = false; say('กำลังเตรียมโปรแกรม ครั้งแรกโหลดราว 20 MB', 5);
     await onlyTab();
-    worker = new Worker(base + 'worker.js?v=63438a256b', { type: 'module' });
+    worker = new Worker(base + 'worker.js?v=9c21a2260e', { type: 'module' });
     worker.onmessage = ({ data: d }) => {
       if (d.say) return say(d.say, d.n);
       const w = waiting.get(d.id); waiting.delete(d.id);
@@ -59,7 +59,7 @@
     for (const p in ui) if (/\.(svg|ttf)$/.test(p)) url(p);
     const map = { imports: {} };
     for (const p in ui) if (p.startsWith('js/')) map.imports['rs/' + p.slice(3)] = url(p);
-    const im = document.createElement('script'); im.type = 'importmap'; im.nonce = '63438a256b'; im.textContent = JSON.stringify(map); document.head.append(im);
+    const im = document.createElement('script'); im.type = 'importmap'; im.nonce = '9c21a2260e'; im.textContent = JSON.stringify(map); document.head.append(im);
     document.querySelector('link[rel=stylesheet]').remove();
     for (const p of ['css/base.css', 'css/theme.css']) {
       const l = document.createElement('style'); l.textContent = text(p).replace(/url\(\.\.\/(fonts\/[^)]+)\)/g, (m, f) => `url(${assets[f]})`); document.head.append(l);

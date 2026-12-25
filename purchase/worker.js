@@ -7,7 +7,7 @@ const QUIET = new Set(['alive', 'boot', 'job', 'settings', 'old']);      // ค�
 const jobs = {
   async start({ zip }) {
     say('กำลังโหลดตัวโปรแกรม', 10);
-    const libs = fetch(here + 'rt/lib.zip?v=63438a256b').then((r) => { if (!r.ok) throw new Error('โหลดไฟล์โปรแกรมไม่ครบ ตรวจอินเทอร์เน็ตแล้วลองใหม่'); return r.arrayBuffer(); });
+    const libs = fetch(here + 'rt/lib.zip?v=9c21a2260e').then((r) => { if (!r.ok) throw new Error('โหลดไฟล์โปรแกรมไม่ครบ ตรวจอินเทอร์เน็ตแล้วลองใหม่'); return r.arrayBuffer(); });
     py = await loadPyodide({ indexURL: here + 'rt/', packageBaseUrl: here + 'rt/', env: { HOME: '/home/pyodide', RS19_DATA: '/data' } });
     say('กำลังโหลดตัวสร้าง Word', 45);
     await py.loadPackage(['lxml', 'markupsafe'], { messageCallback() {} });

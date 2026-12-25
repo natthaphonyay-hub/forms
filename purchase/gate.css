@@ -1,29 +1,35 @@
-@font-face{font-family:"Noto";font-weight:400;src:url(../fonts/NotoThai-400-thai.woff2);unicode-range:U+0E00-0E7F}
-@font-face{font-family:"Noto";font-weight:600;src:url(../fonts/NotoThai-600-thai.woff2);unicode-range:U+0E00-0E7F}
-.gate{margin:0;min-height:100vh;display:grid;place-items:center;background:#f2f7ff;color:#16202d;font:400 1.05rem/1.65 "Noto",system-ui,sans-serif}
+@font-face{font-family:"Bai Jamjuree";font-weight:400;src:url(BaiJamjuree-Regular.ttf);font-display:swap}
+@font-face{font-family:"Bai Jamjuree";font-weight:600;src:url(BaiJamjuree-SemiBold.ttf);font-display:swap}
+html{font-size:17px}
+.gate{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#f7f8fa;color:#1a2330;font:400 1rem/1.6 "Bai Jamjuree",system-ui,sans-serif}
 .gate *{box-sizing:border-box}
 .gate [hidden]{display:none!important}
-.gate main{width:min(27rem,100vw - 2rem);padding:2rem 1.6rem;background:#fff;border:1.5px solid #c5d0df;border-radius:14px}
-.gate h1{font-size:1.5rem;line-height:1.35;margin:.4rem 0 0}
-.gate p{margin:.4rem 0 0}
-.gate .back{display:inline-flex;align-items:center;min-height:44px;color:#1f3a5f;text-underline-offset:.25em}
-.gate form{margin-top:1.4rem}
+.gate main{width:min(23rem,100vw - 2.5rem);padding:1.5rem 0}
+.gate h1{font-size:1.5rem;font-weight:600;line-height:1.3;margin:.8rem 0 0}
+.gate p{margin:.3rem 0 0;color:#556070}
+.gate .back{position:fixed;top:12px;left:20px;display:inline-flex;align-items:center;min-height:44px;color:#556070;text-underline-offset:.25em}
+.gate .hen{display:block;margin-left:-6px}
+.gate form{margin-top:1.8rem}
 .gate label{display:block;font-weight:600}
-.gate input{width:100%;height:48px;margin-top:.2rem;padding:.5rem .7rem;font:inherit;color:inherit;background:#fff;border:1.5px solid #697481;border-radius:9px}
-.gate input[aria-invalid=true]{border:2px solid #b3261e}
-.gate button{width:100%;min-height:50px;margin-top:.9rem;border:0;border-radius:9px;background:#1f3a5f;color:#fff;font:600 1.1rem/1.3 "Noto",system-ui,sans-serif;cursor:pointer}
+.gate input{width:100%;height:48px;margin-top:.3rem;padding:.5rem .75rem;font:inherit;color:inherit;background:#fff;border:1px solid #838d9e;border-radius:8px}
+.gate input[aria-invalid=true]{border:2px solid #a03c00}
+.gate button{width:100%;min-height:48px;margin-top:.8rem;border:0;border-radius:8px;background:#2b4c7e;color:#fff;font:600 1rem/1.3 "Bai Jamjuree",system-ui,sans-serif;cursor:pointer;transition:background .15s}
+.gate button:hover{background:#213d67}
 .gate button:disabled{opacity:.55;cursor:default}
-.gate button:hover{background:#172c47}
-.gate :focus-visible{outline:3px solid #1f3a5f;outline-offset:2px}
-.gate #err{color:#a31d16;font-weight:600;min-height:1.65em}
-.gate #wait{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem;background:#f2f7ff;text-align:center}
+.gate :focus-visible{outline:3px solid #a75000;outline-offset:2px}
+.gate input:focus-visible{outline-width:2px;outline-offset:0}
+.gate #err{color:#a03c00;font-weight:600}
+.gate #err:empty{display:none}
+.gate .small{margin-top:1.2rem;font-size:.88rem}
+.gate #wait{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem;background:#f7f8fa;text-align:center}
 .gate #wait img{display:block}
 .gate .bob{animation:bob 1.1s ease-in-out infinite}
-.gate .shadow{width:84px;height:10px;margin:6px 0 14px;border-radius:50%;background:#16202d;opacity:.18;animation:shadow 1.1s ease-in-out infinite}
-.gate .who{margin:0 0 .8rem;font-size:1.25rem;font-weight:600}
-.gate #wait progress{width:min(18rem,80vw)}
-@keyframes bob{50%{transform:translateY(-10px)}}
+.gate .shadow{width:68px;height:8px;margin:6px 0 16px;border-radius:50%;background:#1a2330;opacity:.14;animation:shadow 1.1s ease-in-out infinite}
+.gate .who{margin:0 0 .8rem;font-size:1.1rem;font-weight:600;color:#1a2330}
+.gate progress{appearance:none;width:min(16rem,80vw);height:6px;border:0;border-radius:99px;overflow:hidden;background:#e3e7ed;accent-color:#2b4c7e}
+.gate progress::-webkit-progress-bar{background:#e3e7ed}
+.gate progress::-webkit-progress-value{background:#2b4c7e;transition:width .3s}
+.gate progress::-moz-progress-bar{background:#2b4c7e}
+@keyframes bob{50%{transform:translateY(-8px)}}
 @keyframes shadow{50%{transform:scaleX(.7)}}
-@media (prefers-reduced-motion:reduce){.gate .bob,.gate .shadow{animation:none}}
-.gate progress{width:100%;height:12px;accent-color:#1f3a5f}
-.gate .small{margin-top:1.2rem;font-size:.95rem;color:#4d5969}
+@media (prefers-reduced-motion:reduce){.gate .bob,.gate .shadow{animation:none}.gate button,.gate progress::-webkit-progress-value{transition:none}}
