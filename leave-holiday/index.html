@@ -52,12 +52,14 @@ button.main{background:var(--accent);color:#fff}
 canvas{display:block;width:100%;height:auto;aspect-ratio:210/297;background:#fff;border:1px solid var(--line)}
 @media(min-width:960px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}.paper{position:sticky;top:16px}.paper canvas{width:min(100%,calc((100vh - 90px)*210/297))}}
 @page{size:A4 portrait;margin:0}
+/* พิมพ์: ย่อทั้งใบให้พอดีหน้ากระดาษจริง ไม่ว่าเครื่องตั้ง A4 หรือ Letter มีขอบหรือไม่มี */
 @media print{
  html,body{background:#fff;margin:0}
  header,form,.paper h2{display:none!important}
  .wrap{display:block;padding:0;margin:0;max-width:none}
  .paper{position:static}
- .paper canvas{width:210mm;height:296.5mm;border:0}
+ html,body,.wrap,.paper{height:100%!important}
+ .paper canvas{width:100%;max-width:210mm;height:99.5%;max-height:296.5mm;aspect-ratio:auto;object-fit:contain;margin:0 auto;border:0}
 }
 </style>
 </head>
