@@ -135,6 +135,19 @@ form .row{display:grid;gap:.4rem .6rem;grid-template-columns:minmax(0,1fr) auto;
 .pages{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:.6rem}
 .sum{background:var(--soft-p);border-radius:8px;padding:.55rem .9rem;margin:0;font-weight:600}.sum b{font-size:1.25rem}
 @media(min-width:560px){form .row{grid-template-columns:minmax(0,1fr) 9rem auto}.row .f:first-child{grid-column:auto}.row+.row{border-top:0;padding-top:0}}
+/* ช่วงที่ทำงาน (ฉ.11) เป็นกล่องละช่วง */
+form .spell{display:grid;gap:.6rem .9rem;border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem .9rem}
+.spell h3{margin:0;font-size:1rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem;min-height:44px}
+.spell h3 button{font-size:.94rem}
+/* กล่องช่วงงานแบบกระชับ: จอกว้าง 2 แถว มือถือ 3 แถว (12 คอลัมน์ย่อย เรียง ประเภท ชื่อ จังหวัด ระดับ ตั้งแต่ ถึง รวม) */
+form .spell{gap:.3rem;padding:.55rem .8rem .7rem}.spell h3{min-height:0}.spell h3 button{border:0;background:none;text-decoration:underline;text-underline-offset:3px;padding:0 .3rem;margin:-.45rem -.3rem -.45rem 0}
+.spell h3{gap:.2rem .7rem}.spell h3>span:first-child{white-space:nowrap}.spell .line{flex:1;min-width:0;font-weight:400;line-height:1.35}.spell h3 button{flex:none}.spell.shut{padding:.45rem .8rem}.spell.shut .sg{display:none}.spell.shut h3{min-height:30px}
+.sg{display:grid;gap:.5rem .7rem;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}.sg .f{grid-column:span 6}.sg .f:nth-child(1),.sg .f:nth-child(4){grid-column:span 5}.sg .f:nth-child(2),.sg .f:nth-child(3){grid-column:span 7}
+.sg .f:nth-child(7){grid-column:1/-1;display:flex;gap:.5rem;align-items:center}.sg .f:nth-child(7) .now{min-height:0}.sg .f:nth-child(7) .lab{margin:0}
+@media(min-width:620px) and (max-width:959px),(min-width:1100px){.sg .f:nth-child(1),.sg .f:nth-child(3){grid-column:span 3}.sg .f:nth-child(2),.sg .f:nth-child(5),.sg .f:nth-child(6){grid-column:span 4}.sg .f:nth-child(4){grid-column:span 2}.sg .f:nth-child(7){grid-column:span 4;display:block}.sg .f:nth-child(7) .now{min-height:46px}.sg .f:nth-child(7) .lab{margin-bottom:.15rem}}
+form .now{margin:0;min-height:46px;display:flex;align-items:center;font-weight:600}
+.flip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.6rem;align-items:center;margin-bottom:.6rem;text-align:center;font-weight:600}
+.flip button:disabled{opacity:.4;cursor:default}
 /* สีประจำแบบ: ใส่ class ที่ <html> ของหน้าแบบ และที่ <li> ในสารบัญ ไม่ใส่ = เขียวน้ำเงิน · ม่วงคำนวณจาก ชุดสี.mjs --สี ม่วง --โทน เข้ม */
 .c-violet{--bg:#f7f5fe;--ink:#201c2c;--mut:#595568;--line:#736d86;--p:#4c0d99;--p2:#390875;--soft-p:#e9e4ff;--bar:#dcd3fb}
 .c-violet select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234c0d99' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}

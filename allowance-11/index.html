@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="th" class="c-pink">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#9b1179">
+<meta name="description" content="กรอกแล้วบันทึกเป็น PDF ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง">
+<meta property="og:title" content="ใบขอรับเงินค่าตอบแทนเบี้ยเลี้ยงเหมาจ่าย (ฉ.11)">
+<meta property="og:description" content="กรอกแล้วบันทึกเป็น PDF">
+<title>ใบขอรับเงินค่าตอบแทนเบี้ยเลี้ยงเหมาจ่าย (ฉ.11)</title>
+<link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
+<link rel="preload" as="image" href="../chicken-kit-clear.svg">
+<link rel="stylesheet" href="../theme.css?v=19">
+</head>
+<body>
+<script src="../loader.js?v=1"></script>
+<header><a class="back" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>สารบัญเอกสาร</a><h1>ใบขอรับเงินค่าตอบแทน เบี้ยเลี้ยงเหมาจ่าย <span class="nb">(ฉ.11)</span></h1><p>กรอก บันทึก PDF แล้วพิมพ์ไปเซ็น เว็บนี้ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง</p><img class="logo" src="../chicken-kit-clear.svg" width="96" height="96" alt="โลโก้ไก่ขาวถือเข็มฉีดยาและแคปซูล"></header>
+<main class="wrap">
+<form id="form" novalidate autocomplete="on">
+<p class="notice" id="line" hidden>เปิดจากแอป LINE อาจบันทึก PDF ไม่ได้ <a id="lineLink" href="#">เปิดในเบราว์เซอร์</a></p>
+<fieldset><legend><span class="plate">ผู้ขอรับเงิน</span></legend>
+ <div class="g2">
+ <div class="f"><label for="fullname">คำนำหน้า ชื่อ สกุล</label><input id="fullname" autocomplete="name"></div>
+ <div class="f"><label for="position">ตำแหน่ง</label><input id="position"></div>
+ <div class="f"><label for="grp">ระดับ/กลุ่ม</label><input id="grp" value="ศูนย์แพทย์แผนไทยพนา"></div>
+ <div class="f"><label for="job">กลุ่มอัตราเงิน</label><select id="job"><option value="">เลือกกลุ่ม</option><option value="md">แพทย์ ทันตแพทย์</option><option value="rx">เภสัชกร</option><option value="rn">พยาบาลวิชาชีพ</option><option value="multi">สหสาขาวิชาชีพ</option><option value="ba">สายงานอื่น ปริญญาตรีขึ้นไป</option><option value="low">สายงานอื่น ต่ำกว่าปริญญาตรี</option><option value="own">กรอกจำนวนเงินเอง</option></select><p class="hint" id="jobT"></p></div>
+ <div class="f"><label for="area">พื้นที่ของที่ทำงานปัจจุบัน</label><select id="area"><option value="city">พื้นที่ชุมชนเมือง</option><option value="n1">พื้นที่ปกติ ระดับ 1</option><option value="n2">พื้นที่ปกติ ระดับ 2</option><option value="n3" selected>พื้นที่ปกติ ระดับ 3</option><option value="s1">พื้นที่เฉพาะ ระดับ 1</option><option value="s2">พื้นที่เฉพาะ ระดับ 2</option><option value="ga">รพท. รพศ. ระดับ ก</option><option value="gb">รพท. รพศ. ระดับ ข</option></select><p class="hint">รพ.พนา คือ พื้นที่ปกติ ระดับ 3</p></div>
+ <div class="f"><label for="rate" id="rateK">เงินที่ได้รับต่อเดือน (บาท)</label><span class="lab" id="rateN">เงินที่ได้รับต่อเดือน</span><p class="now" id="rateV"></p><input id="rate" class="money" inputmode="decimal" autocomplete="off"><p class="hint" id="rateTh" role="status"></p></div>
+ </div>
+</fieldset>
+<fieldset><legend><span class="plate">เดือนที่เบิก</span></legend>
+ <div class="g3 fyrow">
+ <div class="f"><label for="year">ปีงบประมาณ</label><select id="year"></select></div>
+ <div class="f"><label for="from">ตั้งแต่เดือน</label><select id="from"></select></div>
+ <div class="f"><label for="to">ถึงเดือน</label><select id="to"></select></div>
+ </div>
+ <p class="hint" id="countTh" role="status"></p>
+ <div id="warn" class="notice warn" role="status" hidden></div>
+</fieldset>
+<fieldset><legend><span class="plate">เคยทำงานที่ไหนบ้าง</span></legend>
+ <p class="hint">เรียงจากเก่าไปใหม่ ช่วงสุดท้ายคือที่ทำงานปัจจุบัน เว็บนับปี เดือน วันให้ ช่วงลาศึกษาต่อไม่นับเป็นอายุงาน ให้แยกออก</p>
+ <div class="spell" id="s1">
+  <h3><span>ช่วงที่ 1</span><span class="line" id="h1s"></span><button type="button" class="small" data-edit="1" aria-expanded="true">ย่อ</button><button type="button" class="small" data-del="1" aria-label="ลบช่วงที่ 1">ลบ</button></h3>
+  <div class="sg">
+  <div class="f"><label for="h1t">ประเภท</label><select id="h1t"><option>รพ.</option><option>รพ.สต.</option><option>รพท.</option><option>รพศ.</option></select></div>
+  <div class="f"><label for="h1p">ชื่อที่ทำงาน</label><input id="h1p" value="พนา"></div>
+  <div class="f"><label for="h1v">จังหวัด</label><input id="h1v" value="อำนาจเจริญ"></div>
+  <div class="f"><label for="h1l">จัดระดับ</label><input id="h1l" inputmode="numeric" value="3"></div>
+  <div class="f"><label for="h1f">ตั้งแต่วันที่</label><input type="date" id="h1f"><p class="hint" id="h1fT"></p></div>
+  <div class="f"><span class="lab" id="h1n" hidden>ถึงวันที่</span><p class="now" id="h1w" hidden>สิ้นเดือนที่เบิก</p><label for="h1e" id="h1k">ถึงวันที่</label><input type="date" id="h1e"><p class="hint" id="h1eT"></p></div>
+  <div class="f"><span class="lab">รวม</span><p class="now" id="h1d"></p></div>
+  </div>
+ </div>
+ <div class="spell" id="s2" hidden>
+  <h3><span>ช่วงที่ 2</span><span class="line" id="h2s"></span><button type="button" class="small" data-edit="2" aria-expanded="true">ย่อ</button><button type="button" class="small" data-del="2" aria-label="ลบช่วงที่ 2">ลบ</button></h3>
+  <div class="sg">
+  <div class="f"><label for="h2t">ประเภท</label><select id="h2t"><option>รพ.</option><option>รพ.สต.</option><option>รพท.</option><option>รพศ.</option></select></div>
+  <div class="f"><label for="h2p">ชื่อที่ทำงาน</label><input id="h2p"></div>
+  <div class="f"><label for="h2v">จังหวัด</label><input id="h2v"></div>
+  <div class="f"><label for="h2l">จัดระดับ</label><input id="h2l" inputmode="numeric"></div>
+  <div class="f"><label for="h2f">ตั้งแต่วันที่</label><input type="date" id="h2f"><p class="hint" id="h2fT"></p></div>
+  <div class="f"><span class="lab" id="h2n" hidden>ถึงวันที่</span><p class="now" id="h2w" hidden>สิ้นเดือนที่เบิก</p><label for="h2e" id="h2k">ถึงวันที่</label><input type="date" id="h2e"><p class="hint" id="h2eT"></p></div>
+  <div class="f"><span class="lab">รวม</span><p class="now" id="h2d"></p></div>
+  </div>
+ </div>
+ <div class="spell" id="s3" hidden>
+  <h3><span>ช่วงที่ 3</span><span class="line" id="h3s"></span><button type="button" class="small" data-edit="3" aria-expanded="true">ย่อ</button><button type="button" class="small" data-del="3" aria-label="ลบช่วงที่ 3">ลบ</button></h3>
+  <div class="sg">
+  <div class="f"><label for="h3t">ประเภท</label><select id="h3t"><option>รพ.</option><option>รพ.สต.</option><option>รพท.</option><option>รพศ.</option></select></div>
+  <div class="f"><label for="h3p">ชื่อที่ทำงาน</label><input id="h3p"></div>
+  <div class="f"><label for="h3v">จังหวัด</label><input id="h3v"></div>
+  <div class="f"><label for="h3l">จัดระดับ</label><input id="h3l" inputmode="numeric"></div>
+  <div class="f"><label for="h3f">ตั้งแต่วันที่</label><input type="date" id="h3f"><p class="hint" id="h3fT"></p></div>
+  <div class="f"><span class="lab" id="h3n" hidden>ถึงวันที่</span><p class="now" id="h3w" hidden>สิ้นเดือนที่เบิก</p><label for="h3e" id="h3k">ถึงวันที่</label><input type="date" id="h3e"><p class="hint" id="h3eT"></p></div>
+  <div class="f"><span class="lab">รวม</span><p class="now" id="h3d"></p></div>
+  </div>
+ </div>
+ <div class="spell" id="s4" hidden>
+  <h3><span>ช่วงที่ 4</span><span class="line" id="h4s"></span><button type="button" class="small" data-edit="4" aria-expanded="true">ย่อ</button><button type="button" class="small" data-del="4" aria-label="ลบช่วงที่ 4">ลบ</button></h3>
+  <div class="sg">
+  <div class="f"><label for="h4t">ประเภท</label><select id="h4t"><option>รพ.</option><option>รพ.สต.</option><option>รพท.</option><option>รพศ.</option></select></div>
+  <div class="f"><label for="h4p">ชื่อที่ทำงาน</label><input id="h4p"></div>
+  <div class="f"><label for="h4v">จังหวัด</label><input id="h4v"></div>
+  <div class="f"><label for="h4l">จัดระดับ</label><input id="h4l" inputmode="numeric"></div>
+  <div class="f"><label for="h4f">ตั้งแต่วันที่</label><input type="date" id="h4f"><p class="hint" id="h4fT"></p></div>
+  <div class="f"><span class="lab" id="h4n" hidden>ถึงวันที่</span><p class="now" id="h4w" hidden>สิ้นเดือนที่เบิก</p><label for="h4e" id="h4k">ถึงวันที่</label><input type="date" id="h4e"><p class="hint" id="h4eT"></p></div>
+  <div class="f"><span class="lab">รวม</span><p class="now" id="h4d"></p></div>
+  </div>
+ </div>
+ <div class="spell" id="s5" hidden>
+  <h3><span>ช่วงที่ 5</span><span class="line" id="h5s"></span><button type="button" class="small" data-edit="5" aria-expanded="true">ย่อ</button><button type="button" class="small" data-del="5" aria-label="ลบช่วงที่ 5">ลบ</button></h3>
+  <div class="sg">
+  <div class="f"><label for="h5t">ประเภท</label><select id="h5t"><option>รพ.</option><option>รพ.สต.</option><option>รพท.</option><option>รพศ.</option></select></div>
+  <div class="f"><label for="h5p">ชื่อที่ทำงาน</label><input id="h5p"></div>
+  <div class="f"><label for="h5v">จังหวัด</label><input id="h5v"></div>
+  <div class="f"><label for="h5l">จัดระดับ</label><input id="h5l" inputmode="numeric"></div>
+  <div class="f"><label for="h5f">ตั้งแต่วันที่</label><input type="date" id="h5f"><p class="hint" id="h5fT"></p></div>
+  <div class="f"><span class="lab" id="h5n" hidden>ถึงวันที่</span><p class="now" id="h5w" hidden>สิ้นเดือนที่เบิก</p><label for="h5e" id="h5k">ถึงวันที่</label><input type="date" id="h5e"><p class="hint" id="h5eT"></p></div>
+  <div class="f"><span class="lab">รวม</span><p class="now" id="h5d"></p></div>
+  </div>
+ </div>
+ <div class="spell" id="s6" hidden>
+  <h3><span>ช่วงที่ 6</span><span class="line" id="h6s"></span><button type="button" class="small" data-edit="6" aria-expanded="true">ย่อ</button><button type="button" class="small" data-del="6" aria-label="ลบช่วงที่ 6">ลบ</button></h3>
+  <div class="sg">
+  <div class="f"><label for="h6t">ประเภท</label><select id="h6t"><option>รพ.</option><option>รพ.สต.</option><option>รพท.</option><option>รพศ.</option></select></div>
+  <div class="f"><label for="h6p">ชื่อที่ทำงาน</label><input id="h6p"></div>
+  <div class="f"><label for="h6v">จังหวัด</label><input id="h6v"></div>
+  <div class="f"><label for="h6l">จัดระดับ</label><input id="h6l" inputmode="numeric"></div>
+  <div class="f"><label for="h6f">ตั้งแต่วันที่</label><input type="date" id="h6f"><p class="hint" id="h6fT"></p></div>
+  <div class="f"><span class="lab" id="h6n" hidden>ถึงวันที่</span><p class="now" id="h6w" hidden>สิ้นเดือนที่เบิก</p><label for="h6e" id="h6k">ถึงวันที่</label><input type="date" id="h6e"><p class="hint" id="h6eT"></p></div>
+  <div class="f"><span class="lab">รวม</span><p class="now" id="h6d"></p></div>
+  </div>
+ </div>
+ <button type="button" class="small" id="add">+ เพิ่มช่วงถัดไป</button>
+ <p class="sum" id="sum" role="status"></p>
+</fieldset>
+<details id="more"><summary>หน่วยบริการ และผู้รับรอง<span id="moreNow"></span></summary>
+ <div class="in">
+  <div class="f"><label for="hosp">หน่วยบริการ</label><input id="hosp" value="โรงพยาบาลพนา"></div>
+  <div class="f"><label for="dir">ชื่อผู้รับรอง</label><input id="dir"></div>
+  <div class="f"><label for="dir1">ตำแหน่งผู้รับรอง บรรทัดที่ 1</label><textarea id="dir1" rows="1" data-one></textarea></div>
+  <div class="f"><label for="dir2">ตำแหน่งผู้รับรอง บรรทัดที่ 2</label><input id="dir2"></div>
+ </div>
+</details>
+<div class="keep"><label class="check"><input type="checkbox" id="keep" checked>จำข้อมูลไว้ในเครื่องนี้ เดือนหน้าไม่ต้องกรอกซ้ำ</label>
+<p class="hint">จำชื่อ กลุ่มอัตราเงิน และประวัติที่ทำงาน เครื่องที่ใช้ร่วมกันให้เอาเครื่องหมายออก ข้อมูลจะถูกลบทันที</p>
+</div>
+</form>
+<section class="paper" aria-label="ตัวอย่างใบจริง"><h2><span class="plate">ตัวอย่างใบจริง</span></h2><div class="flip" id="flip" hidden><button type="button" class="small" id="prev">ก่อนหน้า</button><span id="flipT" role="status"></span><button type="button" class="small" id="next">ถัดไป</button></div><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างใบขอรับเงินค่าตอบแทนตามที่กรอก"></canvas><div class="save"><div id="warn2" class="notice warn" hidden></div><button type="submit" form="form" id="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>บันทึก PDF</button><p id="msg" role="status"></p><p class="hint">พิมพ์แล้วเซ็น ข้อ 1 (ฝึกเพิ่มพูนทักษะ) เฉพาะแพทย์ เว้นไว้ให้เขียนเอง</p></div></section>
+</main>
+<script src="../form.js?v=6"></script>
+<script src="../money.js?v=1"></script>
+<script src="rates.js?v=1"></script>
+<script>
+'use strict';
+const IDX=[1,2,3,4,5,6],HF=['t','p','v','l','f','e'],KEEP=['fullname','position','grp','job','area','rate','hosp',...IDX.flatMap(i=>HF.map(k=>'h'+i+k)),'dir','dir1','dir2'];
+const Z=14,PAGES=()=>+el('to').value-+el('from').value+1;
+const moreText=()=>(val('hosp')||'ยังไม่ใส่หน่วยบริการ')+' ผู้รับรอง '+(val('dir')||'ยังไม่ใส่ชื่อ');
+/* ---------- เดือนที่เบิก ---------- */
+const now=new Date(),fy=now.getFullYear()+543+(now.getMonth()>8?1:0);
+for(let y=fy-1;y<=fy+1;y++)el('year').add(new Option(y,y));el('year').value=fy;
+/* เดือนในปีงบ: 0 = ตุลาคม ถึง 11 = กันยายน · ตั้งต้นครบทั้งปีงบ 12 ใบ (พี่สั่ง 2026-12-25) */
+for(const id of['from','to'])for(let i=0;i<12;i++)el(id).add(new Option('',i));el('to').value=11;
+const fyMonth=i=>[(i+9)%12,+el('year').value-543-(i<3?1:0)];
+const months=()=>{for(const id of['from','to'])[...el(id).options].forEach((o,i)=>{const[m,y]=fyMonth(i);o.textContent=MONTHS[m]+' '+(y+543)})};months();
+const sheetMonth=k=>fyMonth(+el('from').value+k); /* ใบที่ k (เริ่ม 0) → [เดือน 0-11, ค.ศ.] */
+const iso=(y,m,d)=>new Date(Date.UTC(y,m,d)).toISOString().slice(0,10),lastDay=k=>{const[m,y]=sheetMonth(k);return iso(y,m+1,0)},mName=k=>{const[m,y]=sheetMonth(k);return MONTHS[m]+' '+(y+543)};
+const dayAfter=s=>{const d=utc(s);return iso(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+1)};
+/* นับแบบรวมวันแรกและวันสุดท้าย: 25 ก.พ. ถึง 30 ก.ย. 2568 = 7 เดือน 6 วัน (ตรงกับใบจริง) */
+function span(a,b){if(!a||!b||a>b)return null;const s=utc(a),e=utc(dayAfter(b)),Y=s.getUTCFullYear(),M=s.getUTCMonth(),D=s.getUTCDate();
+ const at=n=>{const t=new Date(Date.UTC(Y,M+n,1)),L=new Date(Date.UTC(Y,M+n+1,0)).getUTCDate();t.setUTCDate(Math.min(D,L));return t};
+ let n=(e.getUTCFullYear()-Y)*12+e.getUTCMonth()-M;if(at(n)>e)n--;return[Math.floor(n/12),n%12,Math.round((e-at(n))/864e5)]}
+const plus=L=>{let[y,m,d]=L.reduce((t,x)=>[t[0]+x[0],t[1]+x[1],t[2]+x[2]],[0,0,0]);m+=Math.floor(d/30);d%=30;y+=Math.floor(m/12);return[y,m%12,d]};
+const shown=()=>IDX.filter(i=>!el('s'+i).hidden),endOf=(i,k)=>i===shown().at(-1)?lastDay(k):el('h'+i+'e').value;
+const spans=k=>shown().map(i=>span(el('h'+i+'f').value,endOf(i,k))),total=k=>plus(spans(k).filter(Boolean)),say=([y,m,d])=>[[y,'ปี'],[m,'เดือน'],[d,'วัน']].filter(x=>x[0]).map(x=>x.join(' ')).join(' ')||'0 วัน';
+/* กำลังอยู่ปีที่เท่าไร: เดือนที่ครบ 10 ปีบริบูรณ์ยังเป็นปีที่ 10 เดือนถัดไปเป็นปีที่ 11 (หลักเกณฑ์ ข้อ 9.1) เศษวันจึงไม่ปัดขึ้น */
+const nth=k=>{const[y,m]=total(k);return Math.max(1,Math.ceil((y*12+m)/12))},band=k=>nth(k)<4?0:nth(k)<11?1:2;
+/* เงินของใบที่ k เป็นสตางค์: คิดรายเดือนจากตารางใน rates.js หรือใช้ตัวเลขที่กรอกเอง */
+const byHand=()=>el('job').value==='own',big=()=>/^รพ[ทศ]/.test(el('h'+shown().at(-1)+'t').value),fits=()=>big()===/^g/.test(el('area').value);
+const pay=k=>byHand()?satang('rate'):el('job').value&&fits()&&spans(k).some(Boolean)?RATES[el('job').value][el('area').value][band(k)]*100:null,bath=s=>money(s).replace('.00','');
+/* ---------- วาดใบ ---------- */
+const TYPES=['รพศ.','รพท.','รพ.','รพ.สต.'];let cur=1;
+function draw(full,page=cur){
+ sheet(full);const k=page-1,S=shown(),last=S.at(-1),tot=total(k),any=spans(k).some(Boolean),sp=spans(k),end=lastDay(k),[mi,yy]=sheetMonth(k),s=pay(k);
+ const T=(t,x,y,o)=>ink(t,x,y,{z:Z,...o});
+ const F=(id,t,x1,x2,y)=>{g.save();g.lineWidth=.8;g.setLineDash([.8,1.4]);g.beginPath();g.moveTo(x1,y+1.8);g.lineTo(x2,y+1.8);g.stroke();g.restore();if(t===''||t==null)return;let z=Z;while(z>10&&width(t,z)>x2-x1-2)z-=.25;if(id&&width(t,z)>x2-x1-2)overflow.add(id);T(t,(x1+x2)/2,y,{a:'center',z})};
+ /* ประเภทหน่วยบริการ: ขีดฆ่าตัวที่ไม่ใช่ ช่วงที่ยังว่างไม่ขีด */
+ const type=(x,y,on)=>TYPES.forEach((t,i)=>{T(t,x,y);const w=width(t,Z);if(on&&t!==on){g.lineWidth=.8;g.beginPath();g.moveTo(x,y-3.6);g.lineTo(x+w,y-3.6);g.stroke()}x+=w;if(i<3){T('/',x,y);x+=width('/',Z)}});
+ const n=v=>v||'-';
+ ink('ใบขอรับเงินค่าตอบแทนเบี้ยเลี้ยงเหมาจ่ายสำหรับเจ้าหน้าที่',311.7,45.4,{z:18.6,b:1,a:'center'});ink('ที่ปฏิบัติงานในหน่วยบริการหรือหน่วยบริการในเครือข่าย',311.7,68.4,{z:15,b:1,a:'center'});
+ T('หน่วยบริการ',323,88.4);F('hosp',val('hosp'),374,539,88.4);T('ประจำเดือน',323,108.1);F('',MONTHS[mi],372,459,108.1);T('พ.ศ.',461,108.1);F('',yy+543,479,539,108.1);
+ T('ข้าพเจ้า ชื่อ',71,147.3);F('fullname',val('fullname'),118,285,147.3);T('ตำแหน่ง',287,147.3);F('position',val('position'),321,539,147.3);
+ T('ปัจจุบันปฏิบัติงานที่',71,167);type(151,167,el('h'+last+'t').value);F('h'+last+'p',val('h'+last+'p'),248,321,167);T('ระดับ/กลุ่ม',323,167);F('grp',val('grp'),369,539,167);
+ T('ปฏิบัติงานในหน่วยบริการหรือหน่วยบริการในเครือข่าย',71,186.7);F('',any?n(tot[0]):'',285,321,186.7);T('ปี',323,186.7);F('',any?n(tot[1]):'',332,396,186.7);T('เดือน',398,186.7);T('(นับถึงสิ้นเดือนที่เบิกจ่าย)',422,186.7);T('ได้รับ',525,186.7);
+ T('เงินจำนวน',71,206.2);F('',s?money(s).replace('.00',''):'',114,213,206.2);T('บาท (',215,206.2);F('',s?baht(s):'',240,432,206.2);T(')',434,206.2);
+ T('โดยมีรายละเอียดการปฏิบัติงาน ดังนี้ (เฉพาะสายแพทย์ตอบข้อ ๑ ด้วย)',71,225.9);
+ T('๑. ฝึกเพิ่มพูนทักษะ (ปีที่ ๑) รวมระยะเวลาการปฏิบัติงาน',71,245.6);F('','',295,357,245.6);T('ปี',359,245.6);F('','',367,429,245.6);T('เดือน  ดังนี้',431,245.6);
+ for(const y of[267.6,289.5]){g.beginPath();g.arc(113.5,y-4,2.2,0,7);g.fill();T('รพศ./รพท',128,y);F('','',171,275,y);T('จังหวัด',277,y);F('','',305,370,y);T('ตั้งแต่',372,y);F('','',394,429,y);T('ถึง',431,y);F('','',442,539,y)}
+ for(let r=0;r<6;r++){const a=309.2+39.35*r,b=a+19.65,i=S[r],p=i?'h'+i:'',d=i&&sp[r];
+  T((r+2)+'.',71,a);T('ปฏิบัติงานที่',83,a);type(134,a,i&&el(p+'t').value);F(p+'p',i?val(p+'p'):'',232,321,a);T('จังหวัด',323,a);F(p+'v',i?val(p+'v'):'',351,429,a);T('จัดระดับ',431,a);F(p+'l',i?val(p+'l'):'',467,539,a);
+  T('ตั้งแต่วันที่',84,b);F('',i?thai(el(p+'f').value):'',125,214,b);T('ถึงวันที่',216,b);F('',i&&el(p+'f').value?thai(endOf(i,k)):'',246,357,b);T('รวม',359,b);F('',d?n(d[0]):'',376,429,b);T('ปี',431,b);F('',d?n(d[1]):'',439,465,b);T('เดือน',467,b);F('',d?n(d[2]):'',489,524,b);T('วัน',526,b)}
+ T('รวมทั้งสิ้น',71,564.7);F('',any?n(tot[0]):'',111,213,564.7);T('ปี',215,564.7);F('',any?n(tot[1]):'',223,285,564.7);T('เดือน',287,564.7);F('',any?n(tot[2]):'',309,357,564.7);T('วัน',359,564.7);
+ T('ข้าพเจ้าขอรับรองว่าข้อมูลดังกล่าว เป็นความจริงทุกประการ',123,584.4);
+ F('','',288,421,623.6);T('(',290,643.3);F('fullname',val('fullname'),295,414,643.3);T(')',416,643.3);T('ตำแหน่ง',286,663);F('position',val('position'),321,421,663);
+ F('','',401,520,702.3);const C=(id,t,y)=>{let z=Z;while(z>10&&width(t,z)>170)z-=.25;if(id&&width(t,z)>170)overflow.add(id);T(t,460,y,{a:'center',z})};
+ C('dir','('+(val('dir')||'..................................................')+')',721.9);C('dir1',val('dir1'),741.6);C('dir2',val('dir2'),761.2);C('','ผู้รับรอง',780.9);C('','หัวหน้าหน่วยบริการ/หัวหน้าหน่วยงาน',800.5);
+ return 800.5}
+/* ---------- ตรวจ ---------- */
+const NEED={fullname:'กรอกชื่อผู้ขอรับเงิน',position:'กรอกตำแหน่ง',grp:'กรอกระดับหรือกลุ่ม',hosp:'กรอกหน่วยบริการ',dir:'กรอกชื่อผู้รับรอง'};
+const ALL=['fullname','position','grp','job','area','rate','year','from','to',...IDX.flatMap(i=>HF.map(k=>'h'+i+k)),'hosp','dir','dir1','dir2'];
+function check(){
+ clearTimeout(timer);cur=1;flip();draw();const e={},S=shown(),s=satang('rate');for(const i in NEED)if(!val(i))e[i]=NEED[i];
+ if(!el('job').value)e.job='เลือกกลุ่มอัตราเงิน';else if(!byHand()&&!fits())e.area=big()?'รพท. และ รพศ. ใช้ระดับ ก หรือ ข':'รพ. และ รพ.สต. ไม่ใช้ระดับ ก หรือ ข';
+ if(!byHand());else if(!val('rate'))e.rate='กรอกจำนวนเงินต่อเดือน';else if(s===null)e.rate='กรอกตัวเลข เช่น 5,500';else if(!s||s>99999999)e.rate='จำนวนเงินไม่ถูกต้อง โปรดตรวจ';
+ S.forEach((i,r)=>{const p='h'+i,f=el(p+'f').value,to=endOf(i,0),isLast=r===S.length-1;
+  if(!val(p+'p'))e[p+'p']='กรอกชื่อที่ทำงาน';if(!val(p+'v'))e[p+'v']='กรอกจังหวัด';if(!val(p+'l'))e[p+'l']='กรอกระดับ เช่น 3';
+  if(!f)e[p+'f']='เลือกวันที่เริ่ม';else if(f<'1960')e[p+'f']='ปีไม่ถูกต้อง โปรดเลือกวันใหม่';
+  if(!isLast&&!to)e[p+'e']='เลือกวันสุดท้าย';else if(f&&f>to)e[p+(isLast?'f':'e')]=isLast?'เริ่มงานหลังเดือนแรกที่เบิก ('+mName(0)+') โปรดเลือก ตั้งแต่เดือน ใหม่':'วันสุดท้ายอยู่ก่อนวันเริ่ม';
+  if(r&&f&&!e[p+'f']){const q=el('h'+S[r-1]+'e').value;if(q&&f<=q)e[p+'f']='ซ้อนกับช่วงก่อนหน้า ซึ่งสิ้นสุด '+thai(q)}});
+ overflow.forEach(i=>{if(!e[i])e[i]='ข้อความยาวเกินช่องในใบ โปรดย่อให้สั้นลง'});
+ S.forEach(i=>{if(Object.keys(e).some(k=>k.startsWith('h'+i)))shut(i,false)});lines();
+ return report(e,ALL)}
+/* ---------- เตือนแต่ไม่ห้าม ---------- */
+function warn(){const w=[],S=shown();
+ S.forEach((i,r)=>{if(!r)return;const q=el('h'+S[r-1]+'e').value,f=el('h'+i+'f').value;if(q&&f&&f>dayAfter(q))w.push('ช่วงที่ '+(r+1)+' ไม่ต่อกับช่วงก่อนหน้า วันที่ขาดหายไปไม่ถูกนับเป็นอายุงาน')});
+ if(spans(0).every(Boolean))for(let k=0;k<PAGES();k++){const[y,m,d]=total(k),n=y*12+m;
+  for(const t of[4,11]){if(n===(t-1)*12+1&&!(k&&nth(k-1)===t)){const a=k?pay(k-1):0,b=pay(k);if(byHand())w.push('เดือน'+mName(k)+' เริ่มเข้าปีที่ '+t+' อัตราเงินอาจเปลี่ยน'+(k?' ให้ทำใบก่อนหน้าและตั้งแต่เดือนนี้แยกกัน':' โปรดตรวจกับการเงิน'));else if(b)w.push('เดือน'+mName(k)+' เริ่มเข้าปีที่ '+t+(a&&a!==b?' เว็บเปลี่ยนเงินจาก '+bath(a)+' เป็น '+bath(b)+' บาทให้แล้ว':' ใช้อัตรา '+bath(b)+' บาท'))}
+   if(n===(t-1)*12&&d&&!byHand()&&pay(k))w.push('เดือน'+mName(k)+' ครบ '+(t-1)+' ปีกลางเดือน เว็บใช้อัตราเดิมถึงสิ้นเดือน แล้วเปลี่ยนเดือนถัดไป โปรดยืนยันกับการเงิน')}}
+ for(const id of['warn','warn2']){const x=el(id);x.hidden=!w.length;x.replaceChildren(...w.map(t=>{const p=document.createElement('p');p.textContent=t;return p}))}}
+/* ช่วงที่กรอกครบย่อเหลือบรรทัดเดียว: ย่อตอนเปิดหน้าใหม่ ตอนเพิ่มช่วง และตอนกด ย่อ · ไม่ย่อเองระหว่างพิมพ์ */
+const MS=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],short=s=>{const d=utc(s);return d.getUTCDate()+' '+MS[d.getUTCMonth()]+' '+(d.getUTCFullYear()+543)};
+const full=i=>['p','v','l'].every(k=>val('h'+i+k))&&!!span(el('h'+i+'f').value,endOf(i,0)),shut=(i,on)=>el('s'+i).classList.toggle('shut',on);
+function lines(){const S=shown(),last=S.at(-1);for(const i of S){const ok=full(i),b=form.querySelector('[data-edit="'+i+'"]');if(!ok)shut(i,false);const c=el('s'+i).classList.contains('shut');b.hidden=!ok;b.textContent=c?'แก้':'ย่อ';b.setAttribute('aria-expanded',!c);b.setAttribute('aria-label',(c?'แก้':'ย่อ')+'ช่วงที่ '+i);
+ el('h'+i+'s').textContent=c?val('h'+i+'t')+val('h'+i+'p')+' '+short(el('h'+i+'f').value)+' ถึง '+(i===last?'เดือนที่เบิก':short(el('h'+i+'e').value)):''}}
+function flip(){const n=PAGES();if(cur>n)cur=n;el('flip').hidden=n<2;el('flipT').textContent='ใบที่ '+cur+' จาก '+n+' '+mName(cur-1);el('prev').disabled=cur<2;el('next').disabled=cur>=n}
+function sync(){const S=shown(),last=S.at(-1),n=PAGES(),s=satang('rate');
+ IDX.forEach(i=>{const L=i===last;el('h'+i+'e').hidden=el('h'+i+'k').hidden=el('h'+i+'eT').hidden=L;el('h'+i+'n').hidden=el('h'+i+'w').hidden=!L;if(L&&el('h'+i+'e-err'))setErr('h'+i+'e');
+  el('h'+i+'w').textContent='สิ้นเดือนที่เบิก';for(const k of['f','e'])el('h'+i+k+'T').textContent=el('h'+i+k).value?thai(el('h'+i+k).value):''});
+ spans(0).forEach((d,r)=>el('h'+S[r]+'d').textContent=d?say(d):'รอวันที่');
+ for(const b of form.querySelectorAll('[data-del]'))b.hidden=S.length<2;el('add').hidden=S.length>5;
+ const o=byHand(),runs=[];if(!o)for(let k=0;k<n;k++){const p=pay(k);if(p&&p!==runs.at(-1)?.[0])runs.push([p,k])}
+ el('rate').hidden=el('rateK').hidden=!o;el('rateN').hidden=el('rateV').hidden=o;if(!o&&el('rate-err'))setErr('rate');
+ el('rateV').textContent=runs.length?runs.map(r=>bath(r[0])).join(' แล้วเป็น ')+' บาท':'รอข้อมูล';
+ el('rateTh').textContent=o?(s?baht(s):''):runs.length>1?'เปลี่ยนตั้งแต่เดือน'+runs.slice(1).map(r=>mName(r[1])).join(' และ '):runs.length?'ตามหลักเกณฑ์ พ.ศ. 2566 ปีที่ '+['1 ถึง 3','4 ถึง 10','11 ขึ้นไป'][band(0)]:!el('job').value?'เลือกกลุ่มอัตราเงินก่อน':!fits()?'พื้นที่ไม่ตรงกับประเภทที่ทำงาน':'ใส่วันที่เริ่มทำงานด้านล่าง แล้วเว็บเติมเงินให้';
+ el('jobT').textContent=el('job').value==='multi'?'มี 13 ตำแหน่ง เช่น '+MULTI.slice(0,4).join(' '):'';el('countTh').textContent=(n===12?'ครบทั้งปีงบ ได้ 12 ใบ ใบละเดือน':'ได้ '+n+' ใบ')+' เบิกเดือนเดียวให้เลือกเดือนเดียวกันทั้งสองช่อง';
+ /* บอกยอดรวมด้วยคำเดียวกับในใบ ขาดวันที่ช่วงไหนบอกช่วงนั้น จะได้ไม่เข้าใจว่าช่องรวมเสีย */
+ const gap=S.findIndex((i,r)=>!el('h'+i+'f').value||!endOf(i,0)),bad=spans(0).findIndex(d=>!d),yr=k=>say(total(k))+' (ปีที่ '+nth(k)+')';
+ el('sum').textContent=gap>=0?'รวมทั้งสิ้น เว็บเติมให้เมื่อใส่'+(el('h'+S[gap]+'f').value?'วันสุดท้าย':'วันที่เริ่ม')+'ของช่วงที่ '+(gap+1):bad>=0?'รวมทั้งสิ้น ยังนับไม่ได้ วันที่ของช่วงที่ '+(bad+1)+' ไม่ถูกต้อง':'รวมทั้งสิ้น '+(n>1?mName(0)+' '+yr(0)+' ถึง '+mName(n-1)+' '+yr(n-1):yr(0)+' นับถึงสิ้นเดือน'+mName(0));
+ lines();flip();warn()}
+/* พิมพ์ตำแหน่งแล้วเลือกกลุ่มให้ เว้นแต่ผู้กรอกเลือกเองไว้แล้ว */
+let guessed='';const autoJob=()=>{const j=el('job');if(j.value&&j.value!==guessed)return;const x=guessJob(val('position'));if(x||j.value===guessed)j.value=x;guessed=x;if(x&&el('job-err'))setErr('job')};
+form.addEventListener('input',e=>{const id=e.target.id;if(id!=='keep')dirty=true;if(id==='position')autoJob();if(/^h\dt$/.test(id)&&el('area-err'))setErr('area');el('msg').textContent='';if(el(id+'-err'))setErr(id);if(['year','from','to'].includes(id)){cur=1;months();if(PAGES()<1)el(id==='from'?'to':'from').value=el(id).value}sync();if(id==='keep')remember();redraw()});
+form.addEventListener('focusout',e=>{if(e.target.id==='rate'){const s=satang('rate');if(s!==null)e.target.value=money(s).replace('.00','')}});
+const go=d=>{cur+=d;flip();draw()};el('prev').addEventListener('click',()=>go(-1));el('next').addEventListener('click',()=>go(1));
+/* เพิ่มช่วง: เริ่มวันถัดจากวันสุดท้ายของช่วงก่อน */
+el('add').addEventListener('click',()=>{const n=shown().length,i=n+1,q=el('h'+n+'e').value;el('h'+i+'v').value=val('h'+n+'v');el('h'+i+'f').value=q?dayAfter(q):'';el('s'+i).hidden=false;shut(i,false);shown().slice(0,-1).forEach(j=>shut(j,full(j)));dirty=true;sync();redraw();el(q?'h'+i+'p':'h'+n+'e').focus()});
+form.addEventListener('change',e=>{const m=e.target.id.match(/^h(\d)e$/);if(m&&e.target.value){const f=el('h'+(+m[1]+1)+'f');if(f&&!f.value&&!el('s'+(+m[1]+1)).hidden){f.value=dayAfter(e.target.value);if(el(f.id+'-err'))setErr(f.id);sync();redraw()}}});
+const clear=i=>HF.forEach(k=>{const x=el('h'+i+k);x.value=k==='t'?'รพ.':''});
+form.addEventListener('click',e=>{const t=e.target.closest('[data-edit]');if(t){const i=+t.dataset.edit,c=!el('s'+i).classList.contains('shut');shut(i,c);lines();if(!c)el('h'+i+'p').focus();return}
+ const b=e.target.closest('[data-del]');if(!b)return;const n=shown().length;for(let i=+b.dataset.del;i<n;i++)shut(i,el('s'+(i+1)).classList.contains('shut')),HF.forEach(k=>el('h'+i+k).value=el('h'+(i+1)+k).value);
+ clear(n);el('s'+n).hidden=true;ALL.forEach(k=>el(k+'-err')&&setErr(k));dirty=true;sync();redraw();{const j=Math.min(+b.dataset.del,n-1),x=el('h'+j+'p');(x.offsetParent?x:form.querySelector('[data-edit="'+j+'"]')).focus()}});
+/* ช่วงที่จำไว้ โผล่กลับมาครบ */
+const reveal=()=>{IDX.forEach(i=>{if(i>1)el('s'+i).hidden=!(val('h'+i+'p')||el('h'+i+'f').value)});shown().forEach(i=>shut(i,full(i)));sync()};
+const pdfName=()=>'ฉ11_'+val('fullname')+'_'+(PAGES()===12?'ปีงบ '+el('year').value:mName(0)+(PAGES()>1?' ถึง '+mName(PAGES()-1):''));
+boot();{const d=stored();if(d.unit&&d.unit!==GROUP.unit&&!d.grp)el('grp').value=''}guessed=guessJob(val('position'));reveal();draw();
+el('reset').addEventListener('click',()=>{guessed='';reveal();redraw()});
+</script>
+</body></html>

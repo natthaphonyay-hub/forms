@@ -1,7 +1,7 @@
 'use strict';
 /* ส่วนกลางของทุกแบบ: วาดตัวหนังสือลงใบ ทำ PDF จำชื่อในเครื่อง เตือนช่อง
    แต่ละแบบต้องมี draw(full) check() pdfName() KEEP และเรียก boot() ท้ายสคริปต์
-   ใบหลายหน้า: ประกาศ const PAGES=จำนวนหน้า แล้วรับ draw(full,หน้า) · แบบที่ไม่มีช่องหัวหน้า: ประกาศ moreText() บอกข้อความใต้ส่วนที่พับ */
+   ใบหลายหน้า: ประกาศ const PAGES=จำนวนหน้า หรือฟังก์ชันที่คืนจำนวนหน้า แล้วรับ draw(full,หน้า) · แบบที่ไม่มีช่องหัวหน้า: ประกาศ moreText() บอกข้อความใต้ส่วนที่พับ */
 const DIR={dir:'นายอมรธีร์ ศรีสะอาด',dir1:'นายแพทย์ชำนาญการพิเศษ รักษาการในตำแหน่ง',dir2:'ผู้อำนวยการโรงพยาบาลพนา'};
 /* ค่าเริ่มต้นของกลุ่มงานเจ้าของเว็บ ใช้เมื่อชื่อกลุ่มงานตรงกับ unit เท่านั้น เปลี่ยนกลุ่มงานแล้วช่องที่เหลือจะว่าง */
 const GROUP={unit:'การแพทย์แผนไทยและการแพทย์ทางเลือก',office:'ศูนย์แพทย์แผนไทยพนา',noPrefix:'อจ 0033.308',head:'นางสาวฐิติมา ทวีท้าว',headpos:'เภสัชกรชำนาญการ'};
@@ -49,8 +49,9 @@ function report(e,ALL){
  el('msg').textContent='';return true}
 
 /* ---------- PDF A4 จากภาพใบ หน้าละภาพ ---------- */
+const pageCount=()=>typeof PAGES==='undefined'?1:typeof PAGES==='function'?PAGES():PAGES;
 function makePdf(){
- const pages=typeof PAGES==='number'?PAGES:1,enc=new TextEncoder(),out=[],off=[];let n=0;
+ const pages=pageCount(),enc=new TextEncoder(),out=[],off=[];let n=0;
  const put=d=>{const b=typeof d==='string'?enc.encode(d):d;out.push(b);n+=b.length},obj=(i,d)=>{off[i]=n;put(i+' 0 obj\n'+d+'\nendobj\n')};
  put('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids['+Array.from({length:pages},(_,i)=>3+i*3+' 0 R').join(' ')+']/Count '+pages+'>>');
  for(let p=0;p<pages;p++){const k=3+p*3;draw(true,p+1);
@@ -61,6 +62,7 @@ function makePdf(){
  const x=n,size=3+pages*3;put('xref\n0 '+size+'\n0000000000 65535 f \n'+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+size+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF');draw();
  return new Blob(out,{type:'application/pdf'})}
 async function savePdf(){
+ if(pageCount()>3){el('msg').textContent='กำลังทำ PDF '+pageCount()+' ใบ';await new Promise(r=>setTimeout(r,60))}
  const name=pdfName().replace(/[\\/:*?"<>|\s]+/g,'-')+'.pdf',blob=makePdf(),file=new File([blob],name,{type:'application/pdf'});
  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){
   try{await navigator.share({files:[file]});el('msg').textContent='ส่งไฟล์ PDF ให้แล้ว';return}catch(e){if(e.name==='AbortError'){el('msg').textContent='ยังไม่ได้บันทึก กดบันทึก PDF อีกครั้งได้';return}}}
@@ -100,6 +102,6 @@ for(const x of document.querySelectorAll('[data-one]')){x.addEventListener('keyd
 /* ล้างที่จำไว้ในเครื่องนี้ กลับเป็นค่าเริ่มต้น ช่องอื่นที่กรอกอยู่ (วันที่ เหตุผล) ไม่หาย */
 {const b=document.createElement('button');b.type='button';b.className='small';b.id='reset';b.textContent='ล้างที่จำไว้ กลับค่าเริ่มต้น';el('keep').closest('.keep').append(b);
  b.addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}
-  for(const k of KEEP){el(k).value=DIR[k]||GROUP[k]||'';if(el(k+'-err'))setErr(k)}if(el('self'))el('self').checked=false;wasOwn=true;
+  for(const k of KEEP){{const i=el(k);i.value=DIR[k]||GROUP[k]||(i.tagName==='SELECT'?([...i.options].find(o=>o.defaultSelected)||i.options[0]).value:i.type==='hidden'?'':i.defaultValue)}if(el(k+'-err'))setErr(k)}if(el('self'))el('self').checked=false;wasOwn=true;
   (el('unit')||el(KEEP[0])).dispatchEvent(new Event('input',{bubbles:true}));el('msg').textContent='';b.textContent='กลับค่าเริ่มต้นแล้ว';setTimeout(()=>b.textContent='ล้างที่จำไว้ กลับค่าเริ่มต้น',2500)})}
 function boot(){recall();moreNow();draw();Promise.all([document.fonts.load('400 16px Form','ก'),document.fonts.load('700 16px Form','ก')]).then(()=>draw())}
