@@ -75,6 +75,11 @@ const KEEP=['fullname','position','unit','office','noPrefix','selfKeep','head','
 const kind=()=>{const r=document.querySelector('[name=kind]:checked');return r?+r.value:-1};
 const now=new Date(),thisYear=now.getFullYear()+543,unitName=()=>{const u=val('unit');return !u||/^(กลุ่ม|งาน|ศูนย์|ฝ่าย|หน่วย|องค์กร)/.test(u)?u:'กลุ่มงาน'+u};
 MONTHS.forEach((m,i)=>el('month').add(new Option(m,i+1)));for(const y of [thisYear,thisYear-1])el('year').add(new Option(y,y));
+/* เดือนตั้งต้น: วันที่ 1-10 ยังชี้แจงของเดือนก่อน (ช่วง 20 ถึง 10 = เดือนของวันที่ 20) วันอื่นเดือนปัจจุบัน */
+const startMonth=d=>{const x=new Date(d.getFullYear(),d.getMonth()-(d.getDate()<=10?1:0),1);return[x.getMonth()+1,x.getFullYear()+543]};
+[el('month').value,el('year').value]=startMonth(now);
+/* วันที่ในบันทึก: ตั้งต้นเป็นวันนี้ ลบออกได้ */
+el('date').value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
 /* เวลา: รับ 8.00 08:00 ๐๘.๐๐ คืนเป็น 08.00 ผิดรูปแบบคืนว่าง */
 const clock=id=>{const m=arNum(val(id)).replace(/\s*น\.?$/,'').match(/^(\d{1,2})[.:](\d{2})$/);return m&&+m[1]<25&&+m[2]<60&&!(+m[1]===24&&+m[2])?m[1].padStart(2,'0')+'.'+m[2]:''};
 /* ข้อความตามแบบที่ รพ.พนา ใช้: เรื่อง · เหตุ · คำชี้แจง */
@@ -112,7 +117,7 @@ function warn(){
  if(m&&(y>now.getFullYear()||y===now.getFullYear()&&m>now.getMonth()+1))w.push('เดือนที่เลือกยังมาไม่ถึง โปรดตรวจเดือนและปี');
  if(m&&d>='2020'&&d<first)w.push('วันที่ในบันทึกอยู่ก่อนเดือนที่ชี้แจง โปรดตรวจวันที่');
  for(const id of['warn','warn2']){const x=el(id);x.hidden=!w.length;x.replaceChildren(...w.map(t=>{const p=document.createElement('p');p.textContent=t;return p}))}}
-function sync(){const k=kind();el('startF').hidden=k===1;el('endF').hidden=k===0;el('headF').hidden=el('self').checked;el('dateTh').textContent=thai(el('date').value,1)||'เว้นไว้เขียนเองได้'}
+function sync(){const k=kind();el('startF').hidden=k===1;el('endF').hidden=k===0;el('headF').hidden=el('self').checked;el('dateTh').textContent=el('date').value?thai(el('date').value,1)+' ลบออกได้ถ้าจะเขียนเอง':'เว้นไว้เขียนเองได้'}
 form.addEventListener('input',e=>{const id=e.target.name==='kind'?'kind':e.target.id;
  if(id==='month'&&el('month').value)el('year').value=+el('month').value>now.getMonth()+1?thisYear-1:thisYear;
  if((id==='no'||id==='noPrefix')&&el(id).value.includes('/')){const [a,...b]=el(id).value.split('/');if(a.trim())el('noPrefix').value=a.trim();const r=b.join('').trim();if(r||id==='no')el('no').value=r} /* วางเลขเต็มมา แยกช่องให้ */
