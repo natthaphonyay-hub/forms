@@ -181,5 +181,7 @@ form .now{margin:0;min-height:46px;display:flex;align-items:center;font-weight:6
  .paper canvas{width:100%;max-width:210mm;height:99.5%;max-height:296.5mm;aspect-ratio:auto;object-fit:contain;margin:0 auto;border:0}
 }
 
-/* ปุ่มบันทึกคู่ PDF และ Word */
-.saves{display:grid;grid-template-columns:3fr 2fr;gap:.6rem}.saves button{padding-inline:.6rem}.save #word{background:var(--field);color:#a33a00;border:2px solid #b54100}.save #word:hover{background:#fff1e8}
+/* 3 ปุ่มใต้ใบ: พรีวิว PDF Word สีเดียวกันทุกแบบ */
+.save{container-type:inline-size}.saves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}.saves button{padding-inline:.4rem;gap:.45rem;white-space:nowrap}
+.save #view{background:#3f4854}.save #view:hover{background:#2a313a}.save #pdf{background:#c62828}.save #pdf:hover{background:#9c1c1c}.save #word{background:#0a6ebd}.save #word:hover{background:#07548f}
+@container(max-width:479px){.saves .long{display:none}}

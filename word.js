@@ -72,6 +72,18 @@ function makeWord(){
  if(pic)files.push(['word/media/garuda.png',Uint8Array.from(atob(GARUDA.src.split(',')[1]),c=>c.charCodeAt(0))]);
  return new Blob(zip(files),{type:DOCX})}
 
-/* ปุ่มบันทึก Word อยู่คู่ปุ่ม PDF ทุกแบบ ตรวจช่องเหมือนกัน */
-{const b=document.createElement('button'),d=document.createElement('div'),p=el('pdf');b.type='button';b.id='word';b.textContent='บันทึก Word';d.className='saves';p.before(d);d.append(p,b);
+/* พรีวิวเปิดแท็บใหม่ ดูได้แม้กรอกไม่ครบ · คอมเปิดเป็น PDF · มือถือเปิดเป็นภาพ เพราะบางเครื่องเปิด PDF ในแท็บไม่ได้ */
+function preview(){
+ const w=window.open('','_blank');if(!w){el('msg').textContent='เบราว์เซอร์ไม่ยอมเปิดแท็บใหม่ ดูตัวอย่างใบในหน้านี้แทน หรืออนุญาตป๊อปอัปแล้วกดอีกครั้ง';return}
+ el('msg').textContent='';const d=w.document;d.title='พรีวิว';d.body.textContent='กำลังเปิดพรีวิว';
+ setTimeout(()=>{if(w.closed)return;
+  if(matchMedia('(pointer:coarse)').matches){d.documentElement.lang='th';const m=d.createElement('meta');m.name='viewport';m.content='width=device-width, initial-scale=1';d.head.append(m);d.body.textContent='';d.body.style.cssText='margin:0;background:#4b5563';
+   for(let p=1;p<=pageCount();p++){draw(true,p);const im=d.createElement('img');im.src=cv.toDataURL('image/jpeg',.85);im.alt='หน้า '+p;im.style.cssText='display:block;width:100%;max-width:900px;margin:0 auto 8px';d.body.append(im)}draw();return}
+  const u=URL.createObjectURL(makePdf());w.location.replace(u);setTimeout(()=>URL.revokeObjectURL(u),6e5)},60)}
+
+/* 3 ปุ่มใต้ใบทุกแบบ: พรีวิว (เทาเข้ม) PDF (แดง) Word (ฟ้า) */
+{const d=document.createElement('div'),p=el('pdf'),icon=x=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+x+'"/></svg>',DOWN='M12 4v11m-5-5 5 5 5-5M5 20h14';
+ const mk=(id,html)=>{const b=document.createElement('button');b.type='button';b.id=id;b.innerHTML=html;return b},save=t=>icon(DOWN)+'<span><span class="long">บันทึก </span>'+t+'</span>';
+ const v=mk('view',icon('M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zm10-3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z')+'พรีวิว'),b=mk('word',save('Word'));p.innerHTML=save('PDF');p.setAttribute('aria-label','บันทึก PDF');b.setAttribute('aria-label','บันทึก Word');v.setAttribute('aria-label','พรีวิว เปิดแท็บใหม่');
+ d.className='saves';p.before(d);d.append(v,p,b);v.addEventListener('click',preview);
  b.addEventListener('click',()=>{if(check()){remember();dirty=false;deliver(makeWord(),pdfName(),'docx','Word')}})}
