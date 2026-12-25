@@ -11,7 +11,7 @@
 <title>แบบรับรองการมอบหมายงาน (ลาคร่อมวันหยุด)</title>
 <link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
 <link rel="preload" as="image" href="../chicken-kit-clear.svg">
-<link rel="stylesheet" href="../theme.css?v=9">
+<link rel="stylesheet" href="../theme.css?v=11">
 </head>
 <body>
 <script src="../loader.js?v=1"></script>
@@ -20,11 +20,11 @@
 <form id="form" novalidate autocomplete="on">
 <p class="notice" id="line" hidden>เปิดจากแอป LINE อาจบันทึก PDF ไม่ได้ <a id="lineLink" href="#">เปิดในเบราว์เซอร์</a></p>
 <fieldset><legend><span class="plate">ผู้ขอลา</span></legend>
- <div class="f"><label for="fullname">คำนำหน้า ชื่อ สกุล</label><input id="fullname" autocomplete="name"><p class="hint">เช่น นางสาวใจดี มีสุข</p></div>
- <div>
+ <div class="g2">
+ <div class="f"><label for="fullname">คำนำหน้า ชื่อ สกุล</label><input id="fullname" autocomplete="name"></div>
  <div class="f"><label for="position">ตำแหน่ง</label><input id="position"></div>
- <div class="f"><label for="unit">กลุ่มงาน/หน่วยงาน</label><textarea id="unit" rows="1" data-one></textarea><p class="hint">กลุ่มงานอื่นพิมพ์ทับได้ ช่องชื่อหัวหน้าจะว่างให้กรอกใหม่</p></div>
  </div>
+ <div class="f"><label for="unit">กลุ่มงาน/หน่วยงาน</label><textarea id="unit" rows="1" data-one></textarea></div>
 </fieldset>
 <fieldset><legend><span class="plate">การลา</span></legend>
  <div class="f" role="radiogroup" aria-labelledby="tl"><span class="lab" id="tl">ประเภท</span><div class="types" id="types">
@@ -41,24 +41,30 @@
  <div class="f"><label for="reason">เนื่องจาก</label><input id="reason"></div>
 </fieldset>
 <fieldset><legend><span class="plate">งานที่มอบหมายและผู้แทน</span></legend>
- <div class="f"><label for="work">งานที่มอบหมาย / เวรที่ต้องปฏิบัติแทน</label><textarea id="work" rows="2"></textarea></div>
- <div class="f"><label for="sub">คำนำหน้า ชื่อ สกุล ผู้ปฏิบัติงานแทน</label><input id="sub"></div>
- <div class="f"><label for="subpos">ตำแหน่งผู้ปฏิบัติงานแทน</label><input id="subpos"></div>
+ <div class="f"><label for="work">งานที่มอบหมาย / เวรที่ต้องปฏิบัติแทน</label><textarea id="work" rows="1"></textarea></div>
+ <div class="g2">
+ <div class="f"><label for="sub">คำนำหน้า ชื่อ สกุล ผู้แทน</label><input id="sub"></div>
+ <div class="f"><label for="subpos">ตำแหน่งผู้แทน</label><input id="subpos"></div>
+ </div>
 </fieldset>
-<details id="more"><summary>ชื่อหัวหน้า ผู้อำนวยการ และวันที่เซ็น</summary>
- <div class="f"><label for="head">ชื่อหัวหน้ากลุ่มงาน (เว้นว่างได้ จะเป็นเส้นให้เขียน)</label><input id="head"></div>
- <div class="f"><label for="dir">ชื่อผู้บังคับบัญชา</label><input id="dir"></div>
- <div class="f"><label for="dir1">ตำแหน่งผู้บังคับบัญชา บรรทัดที่ 1</label><textarea id="dir1" rows="2"></textarea></div>
- <div class="f"><label for="dir2">ตำแหน่งผู้บังคับบัญชา บรรทัดที่ 2</label><input id="dir2"></div>
- <div class="f"><label for="signed">วันที่เซ็นของผู้ขอลาและผู้แทน (เว้นว่างไว้เขียนเองได้)</label><input type="date" id="signed"><p class="hint" id="signedTh"></p></div>
+<details id="more"><summary>หัวหน้า ผู้อำนวยการ และวันที่เซ็น<span id="moreNow"></span></summary>
+ <div class="in">
+  <div class="g2">
+  <div class="f"><label for="head">ชื่อหัวหน้ากลุ่มงาน</label><input id="head"><p class="hint">เว้นว่าง = เส้นให้เขียน</p></div>
+  <div class="f"><label for="signed">วันที่เซ็นของผู้ขอลาและผู้แทน</label><input type="date" id="signed"><p class="hint" id="signedTh">เว้นไว้เขียนเองได้</p></div>
+  </div>
+  <div class="f"><label for="dir">ชื่อผู้อำนวยการ</label><input id="dir"></div>
+  <div class="f"><label for="dir1">ตำแหน่งผู้อำนวยการ บรรทัดที่ 1</label><textarea id="dir1" rows="1"></textarea></div>
+  <div class="f"><label for="dir2">ตำแหน่งผู้อำนวยการ บรรทัดที่ 2</label><input id="dir2"></div>
+ </div>
 </details>
-<div class="keep"><label class="check"><input type="checkbox" id="keep" checked>จำชื่อ ตำแหน่ง กลุ่มงาน และหัวหน้าไว้ในเครื่องนี้</label>
-<p class="hint">เครื่องที่ใช้ร่วมกันหลายคน ให้เอาเครื่องหมายออก ชื่อที่จำไว้จะถูกลบทันที</p>
+<div class="keep"><label class="check"><input type="checkbox" id="keep" checked>จำชื่อและกลุ่มงานไว้ในเครื่องนี้</label>
+<p class="hint">เครื่องที่ใช้ร่วมกัน ให้เอาเครื่องหมายออก ชื่อที่จำไว้จะถูกลบทันที</p>
 </div>
 </form>
 <section class="paper" aria-label="ตัวอย่างใบจริง"><h2><span class="plate">ตัวอย่างใบจริง</span></h2><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างแบบรับรองการมอบหมายงานตามที่กรอก"></canvas><div class="save"><div id="dateWarn2" class="notice warn" hidden></div><button type="submit" form="form" id="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>บันทึก PDF</button><p id="msg" role="status"></p><p class="hint">หน้านี้ช่วยกรอกแบบแนบใบลาเท่านั้น ยังต้องยื่นใบลาตามขั้นตอนปกติ</p></div></section>
 </main>
-<script src="../form.js?v=2"></script>
+<script src="../form.js?v=3"></script>
 <script>
 'use strict';
 /* ---------- วันหยุดราชการ: คัดจาก HR02 00-สถานะ.md เมื่อ 2026-12-25 แก้ปีใหม่ที่นี่ ---------- */
@@ -161,7 +167,7 @@ function check(){
 form.addEventListener('input',e=>{const id=e.target.name==='kind'?'kind':e.target.id;
  if(id==='from'||id==='to'){if(id==='to')toAuto=false;else if(toAuto||!el('to').value||el('to').value<el('from').value){el('to').value=el('from').value;toAuto=true}updateDays();drawStrip();daysEdited=false;['from','to','days'].forEach(k=>el(k+'-err')&&setErr(k))}
  if(id==='days'){daysEdited=true;drawStrip()}if(id!=='keep')dirty=true;el('msg').textContent='';
- if(id==='signed')el('signedTh').textContent=thai(el('signed').value,1);
+ if(id==='signed')el('signedTh').textContent=thai(el('signed').value,1)||'เว้นไว้เขียนเองได้';
  el('fromTh').textContent=thai(el('from').value,1);el('toTh').textContent=thai(el('to').value,1);
  if(el(id+'-err'))setErr(id);if(id==='from'||id==='to')warnDates();if(id==='keep')remember();redraw()});
 el('daysBtn').addEventListener('click',()=>{const on=el('daysF').hidden;openDays(on);if(on){el('days').focus();el('days').select()}});

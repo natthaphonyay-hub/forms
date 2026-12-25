@@ -73,10 +73,13 @@ function recall(){Object.entries(DIR).forEach(([k,v])=>el(k).value=v);try{el('ke
  KEEP.forEach(k=>{if(k in GROUP)el(k).value=d[k]||(mine?GROUP[k]:'');else if(typeof d[k]==='string')el(k).value=d[k]});wasOwn=own()}
 const own=()=>val('unit')===GROUP.unit;let wasOwn=true;
 /* เปลี่ยนเป็นกลุ่มงานอื่น: ล้างชื่อหัวหน้าและหัวกระดาษที่ยังเป็นค่าเริ่มต้น · เปลี่ยนกลับ: เติมช่องที่ว่าง */
-function groupChanged(){if(own()===wasOwn)return;wasOwn=own();for(const k in GROUP)if(k!=='unit'&&el(k)){if(wasOwn){if(!val(k))el(k).value=GROUP[k]}else if(val(k)===GROUP[k])el(k).value=''}}
+function groupChanged(){if(own()===wasOwn)return;wasOwn=own();for(const k in GROUP)if(k!=='unit'&&el(k)){if(wasOwn){if(!val(k))el(k).value=GROUP[k]}else if(val(k)===GROUP[k])el(k).value=''}
+ if(!wasOwn)el('more').open=true}
+/* ส่วนที่พับไว้ บอกชื่อที่จะลงใบตอนนี้เสมอ */
+function moreNow(){const self=el('self')&&el('self').checked;el('moreNow').textContent=(self?'ผู้ชี้แจงเป็นหัวหน้าเอง':val('head')||'ยังไม่ใส่ชื่อหัวหน้า')+' และ '+(val('dir')||'ยังไม่ใส่ชื่อผู้อำนวยการ')}
 
 const form=el('form');
-form.addEventListener('input',e=>{if(e.target.id==='unit')groupChanged()});
+form.addEventListener('input',e=>{if(e.target.id==='unit')groupChanged();moreNow()});
 /* พิมพ์ปี พ.ศ. ในช่องวันที่ แปลงเป็น ค.ศ. ให้ */
 form.addEventListener('input',e=>{if(e.target.type==='date'&&+e.target.value.slice(0,4)>=2400)e.target.value=(+e.target.value.slice(0,4)-543)+e.target.value.slice(4)},true);
 form.addEventListener('submit',e=>{e.preventDefault();if(check()){remember();dirty=false;savePdf()}});
@@ -93,8 +96,8 @@ if(/\bLine\//.test(navigator.userAgent)&&location.protocol.startsWith('http')){c
 for(const x of document.querySelectorAll('[data-one]')){x.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});x.addEventListener('input',()=>{if(/\n/.test(x.value))x.value=x.value.replace(/\s*\n\s*/g,' ')},true)}
 {const pa=document.querySelector('.paper');new ResizeObserver(()=>pa.style.setProperty('--h',pa.offsetHeight+'px')).observe(pa)}
 /* ล้างที่จำไว้ในเครื่องนี้ กลับเป็นค่าเริ่มต้น ช่องอื่นที่กรอกอยู่ (วันที่ เหตุผล) ไม่หาย */
-{const b=document.createElement('button');b.type='button';b.className='small';b.id='reset';b.style.marginTop='.75rem';b.textContent='ล้างที่จำไว้ กลับค่าเริ่มต้น';el('keep').closest('.keep').append(b);
+{const b=document.createElement('button');b.type='button';b.className='small';b.id='reset';b.textContent='ล้างที่จำไว้ กลับค่าเริ่มต้น';el('keep').closest('.keep').append(b);
  b.addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}
   for(const k of KEEP){el(k).value=DIR[k]||GROUP[k]||'';if(el(k+'-err'))setErr(k)}if(el('self'))el('self').checked=false;wasOwn=true;
   el('unit').dispatchEvent(new Event('input',{bubbles:true}));el('msg').textContent='';b.textContent='กลับค่าเริ่มต้นแล้ว';setTimeout(()=>b.textContent='ล้างที่จำไว้ กลับค่าเริ่มต้น',2500)})}
-function boot(){recall();draw();Promise.all([document.fonts.load('400 16px Form','ก'),document.fonts.load('700 16px Form','ก')]).then(()=>draw())}
+function boot(){recall();moreNow();draw();Promise.all([document.fonts.load('400 16px Form','ก'),document.fonts.load('700 16px Form','ก')]).then(()=>draw())}

@@ -11,7 +11,7 @@
 <title>บันทึกข้อความ ชี้แจงไม่ได้ลงเวลา</title>
 <link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
 <link rel="preload" as="image" href="../chicken-kit-clear.svg">
-<link rel="stylesheet" href="../theme.css?v=9">
+<link rel="stylesheet" href="../theme.css?v=11">
 </head>
 <body>
 <script src="../loader.js?v=1"></script>
@@ -20,54 +20,54 @@
 <form id="form" novalidate autocomplete="on">
 <p class="notice" id="line" hidden>เปิดจากแอป LINE อาจบันทึก PDF ไม่ได้ <a id="lineLink" href="#">เปิดในเบราว์เซอร์</a></p>
 <fieldset><legend><span class="plate">ผู้ชี้แจง</span></legend>
- <div class="f"><label for="fullname">คำนำหน้า ชื่อ สกุล</label><input id="fullname" autocomplete="name"><p class="hint">เช่น นางสาวใจดี มีสุข</p></div>
+ <div class="g2">
+ <div class="f"><label for="fullname">คำนำหน้า ชื่อ สกุล</label><input id="fullname" autocomplete="name"></div>
  <div class="f"><label for="position">ตำแหน่ง</label><input id="position"></div>
- <div class="f"><label for="unit">กลุ่มงาน/หน่วยงาน</label><textarea id="unit" rows="1" data-one></textarea><p class="hint">กลุ่มงานอื่นพิมพ์ทับได้ ช่องหัวหน้าและหัวกระดาษจะว่างให้กรอกใหม่</p></div>
+ </div>
+ <div class="f"><label for="unit">กลุ่มงาน/หน่วยงาน</label><textarea id="unit" rows="1" data-one></textarea></div>
 </fieldset>
 <fieldset><legend><span class="plate">การลงเวลา</span></legend>
- <div class="two">
+ <div class="f" role="radiogroup" aria-labelledby="tl"><span class="lab" id="tl">ที่ขาด</span><div class="types pair" id="types">
+<label><input type="radio" name="kind" value="0" id="kind">ไม่ได้ลงเวลาเข้า</label><label><input type="radio" name="kind" value="1">ไม่ได้ลงเวลาออก</label><label><input type="radio" name="kind" value="2">ไม่ได้ลงทั้งคู่</label><label><input type="radio" name="kind" value="3">ลงไม่ครบบางวัน</label>
+ </div></div>
+ <div class="g4">
  <div class="f"><label for="month">เดือนที่ชี้แจง</label><select id="month"><option value="">เลือกเดือน</option></select></div>
  <div class="f"><label for="year">ปี พ.ศ.</label><select id="year"></select></div>
- </div>
- <div class="f" role="radiogroup" aria-labelledby="tl"><span class="lab" id="tl">ที่ขาด</span><div class="types pair" id="types">
-<label><input type="radio" name="kind" value="0" id="kind">ไม่ได้ลงเวลาเข้า</label><label><input type="radio" name="kind" value="1">ไม่ได้ลงเวลาออก</label><label><input type="radio" name="kind" value="2">ไม่ได้ลงทั้งเข้าและออก</label><label><input type="radio" name="kind" value="3">ลงไม่ครบบางวัน</label>
- </div></div>
- <div class="two">
- <div class="f" id="startF"><label for="start">เวลามาทำงานจริง</label><input id="start" inputmode="decimal" value="08.00"></div>
+ <div class="f" id="startF"><label for="start">เวลามาจริง</label><input id="start" inputmode="decimal" value="08.00"></div>
  <div class="f" id="endF"><label for="end">เวลากลับจริง</label><input id="end" inputmode="decimal" value="16.00"></div>
  </div>
- <p class="hint">ใบนี้รับรองว่าข้อความเป็นจริง โปรดแก้เวลาให้ตรงกับที่ปฏิบัติงาน</p>
+ <p class="hint">ใบนี้รับรองว่าเป็นความจริง โปรดแก้เวลาให้ตรงกับที่ปฏิบัติงาน</p>
  <div id="warn" class="notice warn" role="status" hidden></div>
 </fieldset>
-<fieldset><legend><span class="plate">หัวกระดาษ</span></legend>
- <div class="f"><label for="office">ส่วนราชการ</label><textarea id="office" rows="1" data-one></textarea><p class="hint">เว้นว่าง = ใช้ชื่อกลุ่มงานข้างบน เว็บเติม โรงพยาบาลพนา อำเภอพนา จังหวัดอำนาจเจริญ ให้</p></div>
- <div class="two">
+<fieldset><legend><span class="plate">เลขที่และวันที่ <span class="opt">เว้นไว้เขียนเองได้</span></span></legend>
+ <div class="g3">
  <div class="f"><label for="noPrefix">เลขกลุ่มงาน (หน้า /)</label><input id="noPrefix"></div>
- <div class="f"><label for="no">เลขรัน (หลัง /)</label><input id="no" inputmode="numeric"><p class="hint">ยังไม่มีเลข เว้นไว้เขียนเองได้</p></div>
+ <div class="f"><label for="no">เลขรัน (หลัง /)</label><input id="no" inputmode="numeric"></div>
+ <div class="f"><label for="date">วันที่ในบันทึก</label><input type="date" id="date"><p class="hint" id="dateTh"></p></div>
  </div>
- <div class="f"><label for="date">วันที่ในบันทึก</label><input type="date" id="date"><p class="hint" id="dateTh">เว้นไว้เขียนเองได้</p></div>
 </fieldset>
-<fieldset><legend><span class="plate">หัวหน้ากลุ่มงาน</span></legend>
- <label class="check"><input type="checkbox" id="self">ผู้ชี้แจงเป็นหัวหน้ากลุ่มงานเอง</label>
- <div id="headF">
- <div class="f"><label for="head">คำนำหน้า ชื่อ สกุล หัวหน้า</label><input id="head"><p class="hint">เว้นว่างได้ จะเป็นเส้นให้เขียน</p></div>
- <div class="f"><label for="headpos">ตำแหน่งหัวหน้า</label><input id="headpos"></div>
+<details id="more"><summary>หัวหน้า ผู้อำนวยการ และส่วนราชการ<span id="moreNow"></span></summary>
+ <div class="in">
+  <label class="check"><input type="checkbox" id="self">ผู้ชี้แจงเป็นหัวหน้ากลุ่มงานเอง</label>
+  <div class="g2" id="headF">
+  <div class="f"><label for="head">ชื่อหัวหน้ากลุ่มงาน</label><input id="head"><p class="hint">เว้นว่าง = เส้นให้เขียน</p></div>
+  <div class="f"><label for="headpos">ตำแหน่งหัวหน้า</label><input id="headpos"></div>
+  </div>
+  <div class="f"><label for="headrole">หน้าที่ใต้ชื่อหัวหน้า</label><textarea id="headrole" rows="1" data-one></textarea><p class="hint">เว้นว่าง = หัวหน้า ตามด้วยชื่อกลุ่มงาน</p></div>
+  <div class="f"><label for="office">ส่วนราชการบนหัวกระดาษ</label><textarea id="office" rows="1" data-one></textarea><p class="hint">เว้นว่าง = ใช้ชื่อกลุ่มงาน เว็บเติมชื่อโรงพยาบาลและจังหวัดให้</p></div>
+  <div class="f"><label for="dir">ชื่อผู้อำนวยการ</label><input id="dir"></div>
+  <div class="f"><label for="dir1">ตำแหน่งผู้อำนวยการ บรรทัดที่ 1</label><textarea id="dir1" rows="1"></textarea></div>
+  <div class="f"><label for="dir2">ตำแหน่งผู้อำนวยการ บรรทัดที่ 2</label><input id="dir2"></div>
  </div>
- <div class="f"><label for="headrole">หน้าที่ใต้ชื่อหัวหน้า</label><textarea id="headrole" rows="1" data-one></textarea><p class="hint">เว้นว่าง = หัวหน้า ตามด้วยชื่อกลุ่มงาน</p></div>
-</fieldset>
-<details id="more"><summary>ชื่อผู้อำนวยการ</summary>
- <div class="f"><label for="dir">ชื่อผู้อำนวยการ</label><input id="dir"></div>
- <div class="f"><label for="dir1">ตำแหน่ง บรรทัดที่ 1</label><textarea id="dir1" rows="2"></textarea></div>
- <div class="f"><label for="dir2">ตำแหน่ง บรรทัดที่ 2</label><input id="dir2"></div>
 </details>
 <input type="hidden" id="selfKeep">
-<div class="keep"><label class="check"><input type="checkbox" id="keep" checked>จำชื่อ ตำแหน่ง กลุ่มงาน และหัวหน้าไว้ในเครื่องนี้</label>
-<p class="hint">เครื่องที่ใช้ร่วมกันหลายคน ให้เอาเครื่องหมายออก ชื่อที่จำไว้จะถูกลบทันที</p>
+<div class="keep"><label class="check"><input type="checkbox" id="keep" checked>จำชื่อและกลุ่มงานไว้ในเครื่องนี้</label>
+<p class="hint">เครื่องที่ใช้ร่วมกัน ให้เอาเครื่องหมายออก ชื่อที่จำไว้จะถูกลบทันที</p>
 </div>
 </form>
 <section class="paper" aria-label="ตัวอย่างใบจริง"><h2><span class="plate">ตัวอย่างใบจริง</span></h2><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างบันทึกข้อความตามที่กรอก"></canvas><div class="save"><div id="warn2" class="notice warn" hidden></div><button type="submit" form="form" id="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>บันทึก PDF</button><p id="msg" role="status"></p><p class="hint">พิมพ์แล้วเซ็น ออกเลขหนังสือ และเสนอตามขั้นตอนปกติ</p></div></section>
 </main>
-<script src="../form.js?v=2"></script>
+<script src="../form.js?v=3"></script>
 <script src="../memo.js?v=2"></script>
 <script>
 'use strict';
@@ -117,7 +117,7 @@ function warn(){
  if(m&&(y>now.getFullYear()||y===now.getFullYear()&&m>now.getMonth()+1))w.push('เดือนที่เลือกยังมาไม่ถึง โปรดตรวจเดือนและปี');
  if(m&&d>='2020'&&d<first)w.push('วันที่ในบันทึกอยู่ก่อนเดือนที่ชี้แจง โปรดตรวจวันที่');
  for(const id of['warn','warn2']){const x=el(id);x.hidden=!w.length;x.replaceChildren(...w.map(t=>{const p=document.createElement('p');p.textContent=t;return p}))}}
-function sync(){const k=kind();el('startF').hidden=k===1;el('endF').hidden=k===0;el('headF').hidden=el('self').checked;el('dateTh').textContent=el('date').value?thai(el('date').value,1)+' ลบออกได้ถ้าจะเขียนเอง':'เว้นไว้เขียนเองได้'}
+function sync(){const k=kind();el('startF').hidden=k===1;el('endF').hidden=k===0;el('headF').hidden=el('self').checked;el('dateTh').textContent=el('date').value?thai(el('date').value,1):''}
 form.addEventListener('input',e=>{const id=e.target.name==='kind'?'kind':e.target.id;
  if(id==='month'&&el('month').value)el('year').value=+el('month').value>now.getMonth()+1?thisYear-1:thisYear;
  if((id==='no'||id==='noPrefix')&&el(id).value.includes('/')){const [a,...b]=el(id).value.split('/');if(a.trim())el('noPrefix').value=a.trim();const r=b.join('').trim();if(r||id==='no')el('no').value=r} /* วางเลขเต็มมา แยกช่องให้ */

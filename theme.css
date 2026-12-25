@@ -21,8 +21,12 @@ input:not([type=radio]):not([type=checkbox]),textarea{width:100%;min-height:46px
 input:hover:not([type=radio]):not([type=checkbox]),textarea:hover{border-color:var(--p)}
 select{width:100%;min-height:46px;font:inherit;color:inherit;background:var(--field);border:1px solid var(--line);border-radius:var(--r);padding:.55rem .7rem}
 select:hover{border-color:var(--p)}
+/* ทุกช่องบรรทัดเดียวสูงเท่ากัน: Safari ไม่ใช้ min-height กับช่องเลือก และทำช่องวันที่สูงกว่าช่องอื่น */
+select,input:not([type=radio]):not([type=checkbox]){height:46px;margin:0}
+select{-webkit-appearance:none;appearance:none;padding-right:2rem;background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300636b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right .6rem center/1.1rem}
+input::-webkit-date-and-time-value{text-align:left}
 textarea{resize:vertical;display:block;field-sizing:content}
-@media(max-width:420px){[data-one]{min-height:4.4rem}}
+@supports not (field-sizing:content){@media(max-width:420px){[data-one]{min-height:4.4rem}}}
 input[type=radio],input[type=checkbox]{width:18px;height:18px;margin:0;flex:none}
 :focus-visible{outline:3px solid var(--focus,var(--p));outline-offset:2px}
 [aria-invalid=true]{border:2px solid #b3261e!important}
@@ -88,7 +92,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:210/297;background:#fff
 @font-face{font-family:"NotoThai";font-weight:700;font-display:swap;src:url(fonts/NotoThai-700-thai.woff2) format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
 @font-face{font-family:"NotoThai";font-weight:700;font-display:swap;src:url(fonts/NotoThai-700-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
 
-/* ป้ายบอกทาง: หัวป้ายเขียวน้ำเงินตัวใหญ่ ชื่อช่องซ้าย ช่องกรอกขวา ส้มใช้กับปุ่มบันทึกอย่างเดียว */
+/* ป้ายบอกทาง: หัวป้ายเขียวน้ำเงินตัวใหญ่ ชื่อช่องอยู่เหนือช่อง ส้มใช้กับปุ่มบันทึกอย่างเดียว */
 :root{--ui:"NotoThai","Leelawadee UI",Thonburi,sans-serif;--bg:#eef9fa;--ink:#0b2326;--mut:#445d60;--line:#5f7a7d;--p:#00636b;--p2:#004f56;--soft-p:#c6f1f6;--field:#fff;--r:8px}
 header{background:var(--p);color:#fff;padding:.25rem 1.25rem 1.25rem}
 header>*{max-width:1140px;margin-left:auto;margin-right:auto}
@@ -113,8 +117,23 @@ details{border-top:2px solid var(--p);border-bottom:2px solid var(--p);margin-bo
 .paper h2{font-size:1.2rem;font-weight:700;margin:0 0 .5rem}
 canvas{border:1px solid var(--line)}
 .save button{background:#b54100}.save button:hover{background:#8f3300}
-@media(min-width:1100px){fieldset>.f,fieldset>div:not(.two):not(#strip)>.f{display:grid;grid-template-columns:170px minmax(0,1fr);column-gap:1rem}fieldset>div:not(.two):not(#strip):not(.f){display:grid;gap:.9rem}
- fieldset>.f>*,fieldset>div>.f>*{grid-column:2}fieldset>.f>label,fieldset>.f>.lab,fieldset>div:not(.two)>.f>label{grid-column:1;padding-top:.6rem;line-height:1.35}}
+/* แถวช่องกรอก: ชื่อช่องอยู่บนทุกช่อง · g2 คู่ (มือถือซ้อนกัน) · g3 g4 มือถือเป็น 2 ช่อง */
+.g2,.g3,.g4,.in{display:grid;gap:.75rem .9rem;grid-template-columns:minmax(0,1fr);align-items:start}
+.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3>:last-child{grid-column:1/-1}
+@media(min-width:560px){.g2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:620px) and (max-width:959px),(min-width:1100px){.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g3>:last-child{grid-column:auto}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+form fieldset{gap:.75rem;margin-bottom:1.25rem}
+form legend{font-size:1.1rem;padding:.3rem .8rem;margin-bottom:.6rem}
+form .f>label,form .lab{margin-bottom:.15rem;line-height:1.4}
+fieldset>.hint{margin-top:-.25rem}
+#strip:empty{display:none}
+.types.pair{gap:.5rem .9rem}
+.opt{font-weight:400;font-size:.94rem;margin-left:.4rem}
+summary>span{display:block;font-weight:400;color:var(--mut);font-size:.94rem}
+.in{padding-bottom:1rem}.in .f{margin:0}
+.keep{display:grid;grid-template-columns:minmax(0,1fr);gap:0 1rem}.keep .small{margin-top:.6rem}
+@media(min-width:560px){.keep{grid-template-columns:minmax(0,1fr) auto;align-items:center}.keep .small{grid-area:1/2;margin:0}.keep .hint{grid-column:1/-1}}
 .home h1{font-size:2.25rem}
 .home h2{background:#b9e6ec;border-radius:8px;padding:.45rem 1rem;font-weight:700}
 .home li a{background:#fff;border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem}
