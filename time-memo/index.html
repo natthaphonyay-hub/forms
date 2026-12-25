@@ -11,7 +11,7 @@
 <title>บันทึกข้อความ ชี้แจงไม่ได้ลงเวลา</title>
 <link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
 <link rel="preload" as="image" href="../chicken-kit-clear.svg">
-<link rel="stylesheet" href="../theme.css?v=23">
+<link rel="stylesheet" href="../theme.css?v=24">
 </head>
 <body>
 <script src="../loader.js?v=1"></script>
@@ -97,7 +97,7 @@ function draw(full){
  y=para(['เนื่องด้วยข้าพเจ้า ',{t:(val('fullname')||DOTS)+' '},'ตำแหน่ง ',{t:(val('position')||DOTS)+' '},'ปฏิบัติงานที่'+(unit||'กลุ่มงาน'+DOTS)+' ',['โรงพยาบาลพนา '],'ได้มาปฏิบัติงานประจำเดือน ',[month+' '],k?k[1]:DOTS+DOTS+' นั้น'],y)+1.8;
  y=para(['ข้าพเจ้า ขอชี้แจงว่าข้าพเจ้าได้มาปฏิบัติงานและปฏิบัติหน้าที่ ',...(k?k[2]():[DOTS]),' โดยขอรับรองว่าข้อความข้างต้นเป็นความจริงทุกประการ และจะใช้ความระมัดระวังรอบคอบในการลงเวลาปฏิบัติงานทั้งเข้าและออกให้ครบถ้วนต่อไป'],y)+1.8;
  y=para(['จึงเรียนมาเพื่อโปรดทราบและพิจารณา'],y)+LH;
- const A=425.2,H=208.7,D=368.5,name=id=>'('+(val(id)||DOTS)+')';
+ const A=425.2,H=208.7,D=368.5,name=id=>'( '+(val(id)||DOTS)+' )';
  y=signer([['fullname',name('fullname')],['position',val('position')||DOTS],...(self?[['headrole',role]]:[])],A,y,226);
  if(self)y+=LH;else{ink('จึงเรียนมาเพื่อโปรดทราบ',MT,y);y=signer([['head',name('head')],['headpos',val('headpos')||DOTS],['headrole',role]],H,y+LH*3,246)+LH*2}
  ink('ทราบ',D,y,{a:'center'});y=signer([['dir',name('dir')],['dir1',val('dir1')],['dir2',val('dir2')]],D,y+LH*3,330);

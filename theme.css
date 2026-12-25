@@ -89,12 +89,15 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:210/297;background:#fff
 :root{--ui:"NotoThai","Leelawadee UI",Thonburi,sans-serif;--bg:#eef9fa;--ink:#0b2326;--mut:#445d60;--line:#5f7a7d;--p:#00636b;--p2:#004f56;--soft-p:#c6f1f6;--bar:#b9e6ec;--field:#fff;--r:8px}
 header{background:var(--p);color:#fff;padding:.25rem 1.25rem 1.25rem}
 header>*{max-width:1140px;margin-left:auto;margin-right:auto}
-header .back{display:flex;font-weight:600}
+/* ปุ่มกลับสารบัญ: ใหญ่ กดง่าย แต่สีจางกว่าหัวเรื่อง ชิดซ้ายแนวเดียวกับเนื้อหา · ลดระยะรอบหัวเรื่องชดเชย หัวหน้าจึงไม่สูงขึ้น */
+header .back{display:flex;width:fit-content;min-height:48px;margin:.5rem 0 .5rem max(0px,calc((100% - 1140px)/2));padding:.3rem 1.2rem .3rem .9rem;font-size:1.15rem;font-weight:600;color:#fff;text-decoration:none;background:rgb(255 255 255/.14);border:1.5px solid rgb(255 255 255/.75);border-radius:var(--r);transition:background-color .15s}
+header .back:hover{background:#fff;color:var(--p)}
+header:has(.back){padding-top:.05rem;padding-bottom:.55rem}header:has(.back) p{margin-top:.25rem}
 h1{font-size:2rem;font-weight:700}
 /* ไก่ลายเซ็น มุมบนขวาของหัวทุกหน้า ไม่อยู่ในใบ A4 */
 header{position:relative}
 header .logo{position:absolute;margin:0;top:50%;transform:translateY(-50%);right:max(1.25rem,calc((100% - 1140px)/2))}
-@media(max-width:700px){header .back{min-height:68px}header .logo{width:60px;height:60px;top:.4rem;transform:none}}
+@media(max-width:700px){header .logo{width:60px;height:60px;top:.4rem;transform:none}}
 header :focus-visible{--focus:#fff}
 fieldset{margin-bottom:1.75rem;display:grid;gap:.9rem}
 legend{width:100%;background:var(--bar);border-radius:8px;padding:.45rem 1rem;font-weight:700;margin-bottom:.9rem}

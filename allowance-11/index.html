@@ -11,7 +11,7 @@
 <title>ใบขอรับเงินค่าตอบแทนเบี้ยเลี้ยงเหมาจ่าย (ฉ.11)</title>
 <link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
 <link rel="preload" as="image" href="../chicken-kit-clear.svg">
-<link rel="stylesheet" href="../theme.css?v=23">
+<link rel="stylesheet" href="../theme.css?v=24">
 </head>
 <body>
 <script src="../loader.js?v=1"></script>
@@ -184,7 +184,7 @@ function draw(full,page=cur){
  T('ข้าพเจ้าขอรับรองว่าข้อมูลดังกล่าว เป็นความจริงทุกประการ',123,584.4);
  F('','',288,421,623.6);T('(',290,643.3);F('fullname',val('fullname'),295,414,643.3);T(')',416,643.3);T('ตำแหน่ง',286,663);F('position',val('position'),321,421,663);
  F('','',401,520,702.3);const C=(id,t,y)=>{let z=Z;while(z>10&&width(t,z)>170)z-=.25;if(id&&width(t,z)>170)overflow.add(id);T(t,460,y,{a:'center',z})};
- C('dir','('+(val('dir')||'..................................................')+')',721.9);C('dir1',val('dir1'),741.6);C('dir2',val('dir2'),761.2);C('','ผู้รับรอง',780.9);C('','หัวหน้าหน่วยบริการ/หัวหน้าหน่วยงาน',800.5);
+ C('dir','( '+(val('dir')||'..................................................')+' )',721.9);C('dir1',val('dir1'),741.6);C('dir2',val('dir2'),761.2);C('','ผู้รับรอง',780.9);C('','หัวหน้าหน่วยบริการ/หัวหน้าหน่วยงาน',800.5);
  return 800.5}
 /* ---------- ตรวจ ---------- */
 const NEED={fullname:'กรอกชื่อผู้ขอรับเงิน',position:'กรอกตำแหน่ง',grp:'กรอกระดับหรือกลุ่ม',hosp:'กรอกหน่วยบริการ',dir:'กรอกชื่อผู้รับรอง'};
@@ -234,7 +234,7 @@ form.addEventListener('input',e=>{const id=e.target.id;if(id!=='keep')dirty=true
 form.addEventListener('focusout',e=>{if(e.target.id==='rate'){const s=satang('rate');if(s!==null)e.target.value=money(s).replace('.00','')}});
 const go=d=>{cur+=d;flip();draw()};el('prev').addEventListener('click',()=>go(-1));el('next').addEventListener('click',()=>go(1));
 /* เพิ่มช่วง: เริ่มวันถัดจากวันสุดท้ายของช่วงก่อน */
-el('add').addEventListener('click',()=>{const n=shown().length,i=n+1,q=el('h'+n+'e').value;el('h'+i+'v').value=val('h'+n+'v');el('h'+i+'f').value=q?dayAfter(q):'';el('s'+i).hidden=false;shut(i,false);shown().slice(0,-1).forEach(j=>shut(j,full(j)));dirty=true;sync();redraw();el(q?'h'+i+'p':'h'+n+'e').focus()});
+el('add').addEventListener('click',()=>{const n=shown().length,i=n+1,q=el('h'+n+'e').value;Object.entries({p:'พนา',v:'อำนาจเจริญ',l:'3'}).forEach(([k,v])=>el('h'+i+k).value=v);el('h'+i+'f').value=q?dayAfter(q):'';el('s'+i).hidden=false;shut(i,false);shown().slice(0,-1).forEach(j=>shut(j,full(j)));dirty=true;sync();redraw();const x=el(q?'h'+i+'p':'h'+n+'e');x.focus();if(q)x.select()});
 form.addEventListener('change',e=>{const m=e.target.id.match(/^h(\d)e$/);if(m&&e.target.value){const f=el('h'+(+m[1]+1)+'f');if(f&&!f.value&&!el('s'+(+m[1]+1)).hidden){f.value=dayAfter(e.target.value);if(el(f.id+'-err'))setErr(f.id);sync();redraw()}}});
 const clear=i=>HF.forEach(k=>{const x=el('h'+i+k);x.value=k==='t'?'รพ.':''});
 form.addEventListener('click',e=>{const t=e.target.closest('[data-edit]');if(t){const i=+t.dataset.edit,c=!el('s'+i).classList.contains('shut');shut(i,c);lines();if(!c)el('h'+i+'p').focus();return}

@@ -11,7 +11,7 @@
 <title>บันทึกข้อความ ขออนุมัติไปราชการ</title>
 <link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
 <link rel="preload" as="image" href="../chicken-kit-clear.svg">
-<link rel="stylesheet" href="../theme.css?v=23">
+<link rel="stylesheet" href="../theme.css?v=24">
 </head>
 <body>
 <script src="../loader.js?v=1"></script>
@@ -69,7 +69,7 @@
  <div class="f" id="vehF"><label for="veh" id="vehK">ทะเบียนรถ</label><input id="veh"></div>
  </div>
  <div class="f" role="radiogroup" aria-labelledby="pl"><span class="lab" id="pl">ค่าใช้จ่าย</span><div class="types" id="pays">
-<label><input type="radio" name="pay" value="0" id="pay">เบิกจาก รพ.พนา</label><label><input type="radio" name="pay" value="1">ผู้จัดออกให้</label><label><input type="radio" name="pay" value="2">ไม่ขอเบิก</label>
+<label><input type="radio" name="pay" value="0" id="pay" checked>เบิกจาก รพ.พนา</label><label><input type="radio" name="pay" value="1">ผู้จัดออกให้</label><label><input type="radio" name="pay" value="2">ไม่ขอเบิก</label>
  </div></div>
  <div class="f" id="costF" role="group" aria-labelledby="cl"><span class="lab" id="cl">รายการที่ขอเบิก</span><div class="types pair">
 <label><input type="checkbox" name="cost" value="ค่าเบี้ยเลี้ยง" id="cost">ค่าเบี้ยเลี้ยง</label><label><input type="checkbox" name="cost" value="ค่าที่พัก">ค่าที่พัก</label><label><input type="checkbox" name="cost" value="ค่าพาหนะ">ค่าพาหนะ</label><label><input type="checkbox" name="cost" value="ค่าลงทะเบียน">ค่าลงทะเบียน</label>
@@ -142,7 +142,7 @@ function draw(full){
   [' เดินทางโดย'+(by==='-'?veh||D:by||D)],(car?' หมายเลขทะเบียน '+(veh||D)+' ตลอดเส้นทาง':''),
   k===0?' และขออนุมัติเบิก'+(list(C)||D)+' จากโรงพยาบาลพนา':k===1?' โดยผู้จัดงานเป็นผู้รับผิดชอบค่าใช้จ่าย':k===2?' โดยไม่ขอเบิกค่าใช้จ่ายในการเดินทาง':'',el('att').checked?' รายละเอียดปรากฏตามเอกสารที่แนบมาพร้อมนี้':''].filter(Boolean),y)+1.8;
  y=para(['จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติ'],y)+LH;
- const name=id=>'('+(val(id)||D)+')',ok='(   ) อนุมัติ      (   ) ไม่อนุมัติ',dirs=[['dir',name('dir')],['dir1',val('dir1')],['dir2',val('dir2')]],heads=[['head',name('head')],['headpos',val('headpos')||D],['headrole',role]];
+ const name=id=>'( '+(val(id)||D)+' )',ok='(   ) อนุมัติ      (   ) ไม่อนุมัติ',dirs=[['dir',name('dir')],['dir1',val('dir1')],['dir2',val('dir2')]],heads=[['head',name('head')],['headpos',val('headpos')||D],['headrole',role]];
  y=signer([['fullname',name('fullname')],['position',val('position')||D],...(self?[['headrole',role]]:[])],425.2,y,226);
  /* ปกติหัวหน้าอยู่เหนือผู้อำนวยการแบบบันทึกจริง ข้อความยาวจนเลยหน้า วางสองคนข้างกัน */
  if(self){y+=LH;ink(ok,368.5,y,{a:'center'});y=signer(dirs,368.5,y+LH*3,330)}
