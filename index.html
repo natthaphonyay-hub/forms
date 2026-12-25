@@ -11,19 +11,31 @@
 <title>แบบเอกสารกรอกง่าย</title>
 <link rel="icon" type="image/svg+xml" href="chicken-kit.svg">
 <link rel="preload" as="image" href="chicken-kit-clear.svg">
-<link rel="stylesheet" href="theme.css?v=11">
+<link rel="stylesheet" href="theme.css?v=14">
+<link rel="stylesheet" href="home.css?v=3">
 </head>
 <body class="home">
 <script src="loader.js?v=1"></script>
-<header><div><h1>แบบเอกสารกรอกง่าย</h1><p>เลือกเอกสาร กรอก บันทึก PDF แล้วพิมพ์ไปเซ็น</p></div><img class="logo" src="chicken-kit-clear.svg" width="96" height="96" alt="โลโก้ไก่ขาวถือเข็มฉีดยาและแคปซูล"></header>
+<header><div><h1>แบบเอกสารกรอกง่าย</h1><p>เลือกแฟ้ม กรอก บันทึก PDF <span class="nb">แล้วพิมพ์ไปเซ็น</span></p></div><div class="chick"><span><img src="chicken-kit-clear.svg" width="140" height="140" alt="โลโก้ไก่ขาวถือเข็มฉีดยาและแคปซูล"></span></div></header>
 <main>
-<!-- เพิ่มเอกสารใหม่: ทำโฟลเดอร์ใหม่ที่มี index.html แล้วเพิ่ม <li> ใต้หมวดที่ตรง -->
+<!-- เพิ่มเอกสารใหม่: ทำโฟลเดอร์ใหม่ที่มี index.html กับ thumb.webp (ครึ่งบนของใบเปล่า 560x440 ไม่มีชื่อคน) แล้วคัดลอก <li> วาดไอคอนใหม่ใน .ico เปลี่ยนสี c-... ตามลำดับใน theme.css -->
 <h2>งานบุคคล</h2>
-<ul>
-<li><a href="leave-holiday/index.html"><b>แบบรับรองการมอบหมายงาน <span class="nb">(ลาคร่อมวันหยุด)</span></b>แนบใบลา เมื่อลาก่อนหรือหลังวันหยุดให้หยุดต่อเนื่องกัน</a></li>
-<li><a href="time-memo/index.html"><b>บันทึกข้อความ <span class="nb">ชี้แจงไม่ได้ลงเวลา</span></b>เมื่อเดือนนั้นไม่ได้ลงเวลาเข้า ออก หรือลงไม่ครบ</a></li>
+<ul class="shelf">
+<li><a class="folder" href="leave-holiday/index.html"><span class="box"><span class="back"></span><span class="base"></span><span class="page"></span><span class="page"></span><span class="sheet"><img src="leave-holiday/thumb.webp" width="560" height="440" alt=""></span><span class="front"><b>แบบรับรองการมอบหมายงาน <span class="nb">(ลาคร่อมวันหยุด)</span></b><span>ใช้แนบใบลา</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="9" width="33" height="32" rx="5" class="w"/><path class="f" d="M5 19v-5a5 5 0 0 1 5-5h23a5 5 0 0 1 5 5v5z"/><path d="M14 4.500v8M29 4.500v8M12 26h5M22 26h5M12 33h5"/><circle cx="34" cy="34" r="11" fill="#fff" stroke="none"/><circle class="y" cx="34" cy="34" r="4.500"/><path d="M34 24.500v2M34 41.500v2M24.500 34h2M41.500 34h2M27.300 27.300l1.400 1.400M39.300 39.300l1.400 1.400M27.300 40.700l1.400-1.400M39.300 28.700l1.400-1.400" style="stroke:#f5a623;stroke-width:3"/></svg></span><span class="go">กรอกแบบนี้ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></span></span></a></li>
+<li class="c-violet"><a class="folder" href="time-memo/index.html"><span class="box"><span class="back"></span><span class="base"></span><span class="page"></span><span class="page"></span><span class="sheet"><img src="time-memo/thumb.webp" width="560" height="440" alt=""></span><span class="front"><b>บันทึกข้อความ <span class="nb">ชี้แจงไม่ได้ลงเวลา</span></b><span>เมื่อลงเวลาไม่ครบ</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="21.500" cy="23" r="17" class="w"/><path d="M21.500 12.500V23l7 5M21.500 6v2M4.500 23h2M21.500 40v-2"/><circle cx="37" cy="36" r="11" fill="#fff" stroke="none"/><circle cx="37" cy="36" r="8.500" class="y"/><path d="M37 31v5.500M37 40.400v.2" style="stroke:#fff;stroke-width:3.400"/></svg></span><span class="go">กรอกแบบนี้ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></span></span></a></li>
 </ul>
 <p class="note">ข้อมูลที่กรอกไม่ถูกส่งหรือเก็บไว้ส่วนกลาง</p>
 </main>
+<script>
+/* ไก่มีความหนา: ซ้อนภาพเดิมไปด้านหลัง · แฟ้มและไก่หันตามเมาส์ (มือถือและคนที่ปิดภาพเคลื่อนไหวเห็นท่านิ่ง) */
+{const c=document.querySelector('.chick>span'),im=c.querySelector('img');
+for(let i=8;i;i--){const x=im.cloneNode();x.alt='';x.style.transform='translateZ('+(-i*1.5)+'px)';x.style.filter=i===8?'brightness(.55)':'brightness(.72)';c.prepend(x)}
+if(matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
+ const lim=(v,m)=>Math.max(-m,Math.min(m,v)),fs=[...document.querySelectorAll('.folder')];let e,wait=0;
+ const turn=()=>{wait=0;for(const f of fs){const r=f.getBoundingClientRect(),b=f.querySelector('.box').style;b.setProperty('--ry',lim((e.clientX-r.left-r.width/2)/60,12)+'deg');b.setProperty('--rx',lim(-(e.clientY-r.top-r.height/2)/110-2,5)+'deg')}
+  const r=c.getBoundingClientRect();c.style.setProperty('--cy',lim((e.clientX-r.left-r.width/2)/16,38)+'deg')};
+ addEventListener('pointermove',v=>{e=v;if(!wait)wait=requestAnimationFrame(turn)});
+ document.documentElement.addEventListener('pointerleave',()=>{for(const f of fs)f.querySelector('.box').removeAttribute('style');c.removeAttribute('style')})}}
+</script>
 </body>
 </html>
