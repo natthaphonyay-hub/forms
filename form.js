@@ -92,4 +92,9 @@ if(/\bLine\//.test(navigator.userAgent)&&location.protocol.startsWith('http')){c
 /* ช่อง data-one ตัดบรรทัดบนจอได้ แต่ค่าต้องเป็นบรรทัดเดียว */
 for(const x of document.querySelectorAll('[data-one]')){x.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});x.addEventListener('input',()=>{if(/\n/.test(x.value))x.value=x.value.replace(/\s*\n\s*/g,' ')},true)}
 {const pa=document.querySelector('.paper');new ResizeObserver(()=>pa.style.setProperty('--h',pa.offsetHeight+'px')).observe(pa)}
+/* ล้างที่จำไว้ในเครื่องนี้ กลับเป็นค่าเริ่มต้น ช่องอื่นที่กรอกอยู่ (วันที่ เหตุผล) ไม่หาย */
+{const b=document.createElement('button');b.type='button';b.className='small';b.id='reset';b.style.marginTop='.75rem';b.textContent='ล้างที่จำไว้ กลับค่าเริ่มต้น';el('keep').closest('.keep').append(b);
+ b.addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}
+  for(const k of KEEP){el(k).value=DIR[k]||GROUP[k]||'';if(el(k+'-err'))setErr(k)}if(el('self'))el('self').checked=false;wasOwn=true;
+  el('unit').dispatchEvent(new Event('input',{bubbles:true}));el('msg').textContent='';b.textContent='กลับค่าเริ่มต้นแล้ว';setTimeout(()=>b.textContent='ล้างที่จำไว้ กลับค่าเริ่มต้น',2500)})}
 function boot(){recall();draw();Promise.all([document.fonts.load('400 16px Form','ก'),document.fonts.load('700 16px Form','ก')]).then(()=>draw())}
