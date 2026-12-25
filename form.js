@@ -1,6 +1,7 @@
 'use strict';
 /* ส่วนกลางของทุกแบบ: วาดตัวหนังสือลงใบ ทำ PDF จำชื่อในเครื่อง เตือนช่อง
-   แต่ละแบบต้องมี draw(full) check() pdfName() KEEP และเรียก boot() ท้ายสคริปต์ */
+   แต่ละแบบต้องมี draw(full) check() pdfName() KEEP และเรียก boot() ท้ายสคริปต์
+   ใบหลายหน้า: ประกาศ const PAGES=จำนวนหน้า แล้วรับ draw(full,หน้า) · แบบที่ไม่มีช่องหัวหน้า: ประกาศ moreText() บอกข้อความใต้ส่วนที่พับ */
 const DIR={dir:'นายอมรธีร์ ศรีสะอาด',dir1:'นายแพทย์ชำนาญการพิเศษ รักษาการในตำแหน่ง',dir2:'ผู้อำนวยการโรงพยาบาลพนา'};
 /* ค่าเริ่มต้นของกลุ่มงานเจ้าของเว็บ ใช้เมื่อชื่อกลุ่มงานตรงกับ unit เท่านั้น เปลี่ยนกลุ่มงานแล้วช่องที่เหลือจะว่าง */
 const GROUP={unit:'การแพทย์แผนไทยและการแพทย์ทางเลือก',office:'ศูนย์แพทย์แผนไทยพนา',noPrefix:'อจ 0033.308',head:'นางสาวฐิติมา ทวีท้าว',headpos:'เภสัชกรชำนาญการ'};
@@ -47,16 +48,17 @@ function report(e,ALL){
  if(bad.length){if(bad.some(k=>el('more').contains(el(k))))el('more').open=true;el('msg').textContent='ยังไม่ครบหรือไม่ถูก '+bad.length+' ช่อง ดูข้อความสีแดงใต้ช่อง';el(bad[0]).focus();return false}
  el('msg').textContent='';return true}
 
-/* ---------- PDF 1 หน้า A4 จากภาพใบ ---------- */
+/* ---------- PDF A4 จากภาพใบ หน้าละภาพ ---------- */
 function makePdf(){
- draw(true);
- const jpg=Uint8Array.from(atob(cv.toDataURL('image/jpeg',.92).split(',')[1]),c=>c.charCodeAt(0)),enc=new TextEncoder(),out=[],off=[];let n=0;
+ const pages=typeof PAGES==='number'?PAGES:1,enc=new TextEncoder(),out=[],off=[];let n=0;
  const put=d=>{const b=typeof d==='string'?enc.encode(d):d;out.push(b);n+=b.length},obj=(i,d)=>{off[i]=n;put(i+' 0 obj\n'+d+'\nendobj\n')};
- put('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');
- obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I 5 0 R>>>>/Contents 4 0 R>>');
- const c='q 595.28 0 0 841.89 0 0 cm /I Do Q';obj(4,'<</Length '+c.length+'>>\nstream\n'+c+'\nendstream');
- off[5]=n;put('5 0 obj\n<</Type/XObject/Subtype/Image/Width '+cv.width+'/Height '+cv.height+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jpg.length+'>>\nstream\n');put(jpg);put('\nendstream\nendobj\n');
- const x=n;put('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(i=>String(off[i]).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF');draw();
+ put('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids['+Array.from({length:pages},(_,i)=>3+i*3+' 0 R').join(' ')+']/Count '+pages+'>>');
+ for(let p=0;p<pages;p++){const k=3+p*3;draw(true,p+1);
+  const jpg=Uint8Array.from(atob(cv.toDataURL('image/jpeg',.92).split(',')[1]),c=>c.charCodeAt(0));
+  obj(k,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I '+(k+2)+' 0 R>>>>/Contents '+(k+1)+' 0 R>>');
+  const c='q 595.28 0 0 841.89 0 0 cm /I Do Q';obj(k+1,'<</Length '+c.length+'>>\nstream\n'+c+'\nendstream');
+  off[k+2]=n;put((k+2)+' 0 obj\n<</Type/XObject/Subtype/Image/Width '+cv.width+'/Height '+cv.height+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jpg.length+'>>\nstream\n');put(jpg);put('\nendstream\nendobj\n')}
+ const x=n,size=3+pages*3;put('xref\n0 '+size+'\n0000000000 65535 f \n'+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+size+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF');draw();
  return new Blob(out,{type:'application/pdf'})}
 async function savePdf(){
  const name=pdfName().replace(/[\\/:*?"<>|\s]+/g,'-')+'.pdf',blob=makePdf(),file=new File([blob],name,{type:'application/pdf'});
@@ -69,14 +71,14 @@ async function savePdf(){
 const stored=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return{}}};
 function remember(){try{localStorage.setItem(KEY+'Keep',el('keep').checked?'1':'0');if(!el('keep').checked){localStorage.removeItem(KEY);return}
  const d=stored();for(const k of KEEP){if(val(k)===DIR[k]||own()&&val(k)===GROUP[k])delete d[k];else d[k]=val(k)}localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
-function recall(){Object.entries(DIR).forEach(([k,v])=>el(k).value=v);try{el('keep').checked=localStorage.getItem(KEY+'Keep')!=='0'}catch(e){}const d=stored();const mine=!d.unit||d.unit===GROUP.unit;
+function recall(){Object.entries(DIR).forEach(([k,v])=>{if(el(k))el(k).value=v});try{el('keep').checked=localStorage.getItem(KEY+'Keep')!=='0'}catch(e){}const d=stored();const mine=!d.unit||d.unit===GROUP.unit;
  KEEP.forEach(k=>{if(k in GROUP)el(k).value=d[k]||(mine?GROUP[k]:'');else if(typeof d[k]==='string')el(k).value=d[k]});wasOwn=own()}
-const own=()=>val('unit')===GROUP.unit;let wasOwn=true;
+const own=()=>!el('unit')||val('unit')===GROUP.unit;let wasOwn=true;
 /* เปลี่ยนเป็นกลุ่มงานอื่น: ล้างชื่อหัวหน้าและหัวกระดาษที่ยังเป็นค่าเริ่มต้น · เปลี่ยนกลับ: เติมช่องที่ว่าง */
 function groupChanged(){if(own()===wasOwn)return;wasOwn=own();for(const k in GROUP)if(k!=='unit'&&el(k)){if(wasOwn){if(!val(k))el(k).value=GROUP[k]}else if(val(k)===GROUP[k])el(k).value=''}
  if(!wasOwn)el('more').open=true}
 /* ส่วนที่พับไว้ บอกชื่อที่จะลงใบตอนนี้เสมอ */
-function moreNow(){const self=el('self')&&el('self').checked;el('moreNow').textContent=(self?'ผู้ชี้แจงเป็นหัวหน้าเอง':val('head')||'ยังไม่ใส่ชื่อหัวหน้า')+' และ '+(val('dir')||'ยังไม่ใส่ชื่อผู้อำนวยการ')}
+function moreNow(){if(typeof moreText==='function'){el('moreNow').textContent=moreText();return}const self=el('self')&&el('self').checked;el('moreNow').textContent=(self?'ผู้ชี้แจงเป็นหัวหน้าเอง':val('head')||'ยังไม่ใส่ชื่อหัวหน้า')+' และ '+(val('dir')||'ยังไม่ใส่ชื่อผู้อำนวยการ')}
 
 const form=el('form');
 form.addEventListener('input',e=>{if(e.target.id==='unit')groupChanged();moreNow()});
@@ -99,5 +101,5 @@ for(const x of document.querySelectorAll('[data-one]')){x.addEventListener('keyd
 {const b=document.createElement('button');b.type='button';b.className='small';b.id='reset';b.textContent='ล้างที่จำไว้ กลับค่าเริ่มต้น';el('keep').closest('.keep').append(b);
  b.addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}
   for(const k of KEEP){el(k).value=DIR[k]||GROUP[k]||'';if(el(k+'-err'))setErr(k)}if(el('self'))el('self').checked=false;wasOwn=true;
-  el('unit').dispatchEvent(new Event('input',{bubbles:true}));el('msg').textContent='';b.textContent='กลับค่าเริ่มต้นแล้ว';setTimeout(()=>b.textContent='ล้างที่จำไว้ กลับค่าเริ่มต้น',2500)})}
+  (el('unit')||el(KEEP[0])).dispatchEvent(new Event('input',{bubbles:true}));el('msg').textContent='';b.textContent='กลับค่าเริ่มต้นแล้ว';setTimeout(()=>b.textContent='ล้างที่จำไว้ กลับค่าเริ่มต้น',2500)})}
 function boot(){recall();moreNow();draw();Promise.all([document.fonts.load('400 16px Form','ก'),document.fonts.load('700 16px Form','ก')]).then(()=>draw())}

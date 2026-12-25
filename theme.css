@@ -126,6 +126,15 @@ summary>span{display:block;font-weight:400;color:var(--mut);font-size:.94rem}
 .in{padding-bottom:1rem}.in .f{margin:0}
 .keep{display:grid;grid-template-columns:minmax(0,1fr);gap:0 1rem}.keep .small{margin-top:.6rem}
 @media(min-width:560px){.keep{grid-template-columns:minmax(0,1fr) auto;align-items:center}.keep .small{grid-area:1/2;margin:0}.keep .hint{grid-column:1/-1}}
+/* แถวรายการกับจำนวนเงิน (แบบ 216) มือถือ: ชื่อรายการเต็มแถว จำนวนเงินกับปุ่มลบอยู่ล่าง */
+form .row{display:grid;gap:.4rem .6rem;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+.row .f:first-child{grid-column:1/-1}
+.row button{width:46px;min-height:46px;padding:0;margin-top:1.55rem;background:var(--field);color:var(--p);border:1px solid var(--line)}.row button:hover{background:var(--soft-p)}
+.row+.row{border-top:1px solid var(--bar);padding-top:.6rem}
+.money{text-align:right}
+.pages{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:.6rem}
+.sum{background:var(--soft-p);border-radius:8px;padding:.55rem .9rem;margin:0;font-weight:600}.sum b{font-size:1.25rem}
+@media(min-width:560px){form .row{grid-template-columns:minmax(0,1fr) 9rem auto}.row .f:first-child{grid-column:auto}.row+.row{border-top:0;padding-top:0}}
 /* สีประจำแบบ: ใส่ class ที่ <html> ของหน้าแบบ และที่ <li> ในสารบัญ ไม่ใส่ = เขียวน้ำเงิน · ม่วงคำนวณจาก ชุดสี.mjs --สี ม่วง --โทน เข้ม */
 .c-violet{--bg:#f7f5fe;--ink:#201c2c;--mut:#595568;--line:#736d86;--p:#4c0d99;--p2:#390875;--soft-p:#e9e4ff;--bar:#dcd3fb}
 .c-violet select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234c0d99' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}

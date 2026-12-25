@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="th" class="c-green">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#187815">
+<meta name="description" content="กรอกแล้วบันทึกเป็น PDF ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง">
+<meta property="og:title" content="สัญญาการยืมเงิน แบบ 216">
+<meta property="og:description" content="กรอกแล้วบันทึกเป็น PDF">
+<title>สัญญาการยืมเงิน แบบ 216</title>
+<link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
+<link rel="preload" as="image" href="../chicken-kit-clear.svg">
+<link rel="stylesheet" href="../theme.css?v=16">
+</head>
+<body>
+<script src="../loader.js?v=1"></script>
+<header><a class="back" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>สารบัญเอกสาร</a><h1>สัญญาการยืมเงิน <span class="nb">แบบ 216</span></h1><p>กรอก บันทึก PDF แล้วพิมพ์ไปเซ็น เว็บนี้ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง</p><img class="logo" src="../chicken-kit-clear.svg" width="96" height="96" alt="โลโก้ไก่ขาวถือเข็มฉีดยาและแคปซูล"></header>
+<main class="wrap">
+<form id="form" novalidate autocomplete="on">
+<p class="notice" id="line" hidden>เปิดจากแอป LINE อาจบันทึก PDF ไม่ได้ <a id="lineLink" href="#">เปิดในเบราว์เซอร์</a></p>
+<fieldset><legend><span class="plate">ผู้ยืม</span></legend>
+ <div class="g2">
+ <div class="f"><label for="fullname">คำนำหน้า ชื่อ สกุล</label><input id="fullname" autocomplete="name"></div>
+ <div class="f"><label for="position">ตำแหน่ง</label><input id="position"></div>
+ </div>
+</fieldset>
+<fieldset><legend><span class="plate">ยืมไปทำอะไร เท่าไร</span></legend>
+ <div class="f"><label for="job">ชื่องาน หรือโครงการ</label><textarea id="job" rows="1" data-one></textarea><p class="hint">เช่น เข้าร่วมงานมหกรรมสมุนไพรแห่งชาติ ครั้งที่ 23</p></div>
+ <datalist id="kinds"><option value="ค่าลงทะเบียน"><option value="ค่าเบี้ยเลี้ยง (240 บาท 2 วัน จำนวน 1 คน)"><option value="ค่าเช่าที่พัก"><option value="ค่าพาหนะ"></datalist>
+ <div class="row" id="row1">
+  <div class="f"><label for="item1">รายการที่ 1</label><input id="item1" list="kinds" autocomplete="off"></div>
+  <div class="f"><label for="amt1">จำนวนเงิน (บาท)</label><input id="amt1" class="money" inputmode="decimal" autocomplete="off"></div>
+  <button type="button" data-del="1" aria-label="ลบรายการที่ 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
+ </div>
+ <div class="row" id="row2" hidden>
+  <div class="f"><label for="item2">รายการที่ 2</label><input id="item2" list="kinds" autocomplete="off"></div>
+  <div class="f"><label for="amt2">จำนวนเงิน (บาท)</label><input id="amt2" class="money" inputmode="decimal" autocomplete="off"></div>
+  <button type="button" data-del="2" aria-label="ลบรายการที่ 2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
+ </div>
+ <div class="row" id="row3" hidden>
+  <div class="f"><label for="item3">รายการที่ 3</label><input id="item3" list="kinds" autocomplete="off"></div>
+  <div class="f"><label for="amt3">จำนวนเงิน (บาท)</label><input id="amt3" class="money" inputmode="decimal" autocomplete="off"></div>
+  <button type="button" data-del="3" aria-label="ลบรายการที่ 3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
+ </div>
+ <div class="row" id="row4" hidden>
+  <div class="f"><label for="item4">รายการที่ 4</label><input id="item4" list="kinds" autocomplete="off"></div>
+  <div class="f"><label for="amt4">จำนวนเงิน (บาท)</label><input id="amt4" class="money" inputmode="decimal" autocomplete="off"></div>
+  <button type="button" data-del="4" aria-label="ลบรายการที่ 4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
+ </div>
+ <div class="row" id="row5" hidden>
+  <div class="f"><label for="item5">รายการที่ 5</label><input id="item5" list="kinds" autocomplete="off"></div>
+  <div class="f"><label for="amt5">จำนวนเงิน (บาท)</label><input id="amt5" class="money" inputmode="decimal" autocomplete="off"></div>
+  <button type="button" data-del="5" aria-label="ลบรายการที่ 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
+ </div>
+ <button type="button" class="small" id="add">+ เพิ่มรายการ</button>
+ <p class="sum" id="sum" role="status"></p>
+</fieldset>
+<details id="more"><summary>ยื่นต่อใคร สังกัด และยืมจากไหน<span id="moreNow"></span></summary>
+ <div class="in">
+  <div class="f"><label for="to">ยื่นต่อ และเสนอ</label><input id="to" value="ผู้อำนวยการโรงพยาบาลพนา"></div>
+  <div class="g2">
+  <div class="f"><label for="org">สังกัด</label><input id="org" value="โรงพยาบาลพนา"></div>
+  <div class="f"><label for="prov">จังหวัด</label><input id="prov" value="อำนาจเจริญ"></div>
+  <div class="f"><label for="lender">ขอยืมเงินจาก</label><input id="lender" value="โรงพยาบาลพนา"></div>
+  <div class="f"><label for="purpose">เพื่อเป็นค่าใช้จ่ายในการ</label><input id="purpose" value="ทดรองจ่าย"></div>
+  </div>
+ </div>
+</details>
+<div class="keep"><label class="check"><input type="checkbox" id="keep" checked>จำชื่อและตำแหน่งไว้ในเครื่องนี้</label>
+<p class="hint">เครื่องที่ใช้ร่วมกัน ให้เอาเครื่องหมายออก ชื่อที่จำไว้จะถูกลบทันที</p>
+</div>
+</form>
+<section class="paper" aria-label="ตัวอย่างใบจริง"><h2><span class="plate">ตัวอย่างใบจริง</span></h2><div class="types pages" role="radiogroup" aria-label="เลือกหน้าที่ดู"><label><input type="radio" name="view" value="1" checked>หน้าแรก</label><label><input type="radio" name="view" value="2">หน้าหลัง</label></div><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างสัญญาการยืมเงินตามที่กรอก"></canvas><div class="save"><button type="submit" form="form" id="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>บันทึก PDF</button><p id="msg" role="status"></p><p class="hint">PDF มีทั้งหน้าแรกและหน้าหลัง (ตารางส่งใช้เงินคืน) เลือกพิมพ์สองด้านจะได้แผ่นเดียว พิมพ์ 2 ชุดแล้วเซ็นผู้ยืม ช่องเลขที่ วันครบกำหนด และจำนวนวัน เว้นไว้ให้การเงิน</p></div></section>
+</main>
+<script src="../form.js?v=4"></script>
+<script>
+'use strict';
+const KEEP=['fullname','position'],PAGES=2,MAX=5,Z=14.4; /* Z = ขนาดตัวหนังสือตามใบจริง */
+const moreText=()=>'ยื่นต่อ '+(val('to')||'ยังไม่ใส่')+' ยืมจาก '+(val('lender')||'ยังไม่ใส่');
+/* เงินคิดเป็นสตางค์จำนวนเต็ม กันเศษเพี้ยน · รับ 1500 1,500 1,500.50 ๑๕๐๐ คืน null ถ้าอ่านไม่ได้ */
+const satang=id=>{const m=arNum(val(id)).replace(/\s*(บาท|฿)\s*$/,'').match(/^(\d+|\d{1,3}(?:,\d{3})+)(?:\.(\d{1,2}))?$/);return m?+m[1].replace(/,/g,'')*100+ +(m[2]||'0').padEnd(2,'0'):null};
+const money=s=>Math.floor(s/100).toString().replace(/\B(?=(\d{3})+$)/g,',')+'.'+String(s%100).padStart(2,'0');
+/* จำนวนเงินเป็นตัวอักษร */
+function words(n){if(!n)return'';if(n>=1e6)return words(Math.floor(n/1e6))+'ล้าน'+words(n%1e6);
+ const D=['','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'],P=['','สิบ','ร้อย','พัน','หมื่น','แสน'],s=String(n);
+ return[...s].map((c,i)=>{const d=+c,p=s.length-1-i;if(!d)return'';if(p===1)return(d===1?'':d===2?'ยี่':D[d])+'สิบ';if(p===0&&d===1&&s.length>1)return'เอ็ด';return D[d]+P[p]}).join('')}
+/* หลักล้านที่ตามด้วยหนึ่งตัวเดียว เช่น 1,000,001 อ่านว่า เอ็ด */
+const baht=s=>{const b=Math.floor(s/100),c=s%100;let w=words(b);if(b>1e6&&b%1e6===1)w=w.replace(/หนึ่ง$/,'เอ็ด');return(b?w+'บาท':'')+(c?words(c)+'สตางค์':b?'ถ้วน':'')};
+const ROWS=[1,2,3,4,5],shown=()=>ROWS.filter(i=>!el('row'+i).hidden),filled=()=>shown().filter(i=>val('item'+i)||val('amt'+i));
+const total=()=>filled().reduce((t,i)=>t+(satang('amt'+i)||0),0);
+const line=(x1,y1,x2,y2,w=1.6)=>{g.lineWidth=w;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()};
+/* ข้อความในช่อง: ย่อตัวให้พอดี ยาวเกินจริงจึงเตือน */
+function put(id,t,x,y,max,o={}){let z=o.z||Z;while(z>10.5&&width(t,z,o.b)>max)z-=.3;if(id&&width(t,z,o.b)>max)overflow.add(id);ink(t,x,y,{...o,z})}
+const DOTS='........................................';
+/* หน้าที่กำลังดูบนจอ · PDF ระบุหน้าเองจึงได้ครบ 2 หน้าเสมอ */
+const views=[...document.querySelectorAll('[name=view]')],view=()=>views[1].checked?2:1;
+views.forEach(v=>v.addEventListener('change',()=>draw()));
+function draw(full,page=view()){
+ sheet(full);g.lineCap='butt';if(page===2)return back();
+ const T=(t,x,y,o)=>ink(t,x,y,{z:Z,...o}),l=42.2,r=573,m=421.4,X=45.1,N=109.4;
+ T('แบบ 216',578.3,36.9,{a:'right'});
+ ink('สัญญาการยืมเงิน',232,75.6,{z:21.6,b:1,a:'center'});T('เลขที่',424.3,73.4);T('วันที่ครบกำหนด',497.3,102.2,{a:'center'});
+ T('ยื่นต่อ',X,126.2);put('to',val('to')||DOTS,N,126.2,290);T('(1)',419.5,126.2,{a:'right'});
+ T('ข้าพเจ้า',X,149.2);put('fullname',val('fullname')||DOTS,N,149.2,208);T('ตำแหน่ง',322.6,149.2);put('position',val('position')||DOTS,424.3,149.2,146);
+ T('สังกัด',X,169.4);put('org',val('org')||DOTS,N,169.4,208);T('จังหวัด',322.6,169.4);put('prov',val('prov')||DOTS,424.3,169.4,146);
+ T('มีความประสงค์ขอยืมเงินจาก',X,188.6);put('lender',val('lender')||DOTS,185.3,188.6,370);T('(2)',571.2,188.6,{a:'right'});
+ T('เพื่อเป็นค่าใช้จ่ายในการ',X,208.8);put('purpose',val('purpose')||DOTS,185.3,208.8,268);T('(3) ดังรายละเอียดต่อไปนี้',571.2,208.8,{a:'right'});
+ /* รายการ: ชื่องานไม่เกิน 2 บรรทัด ตามด้วยรายการที่มีเลขข้อ กรอบยืดเมื่อเกิน 4 บรรทัด */
+ const sum=total(),has=sum>0,none=sum%100===0,STEP=20.2;let y=229.9;
+ const job=val('job');if(job){const w=fitJob(job);w.lines.forEach((t,i)=>T(t,N,y+i*STEP,{z:w.z}));if(has&&none)T('-',535.4,y,{a:'center'});y+=w.lines.length*STEP}
+ filled().forEach((i,k)=>{T(k+1,74.8,y,{a:'center'});put('item'+i,val('item'+i),N,y,306);const s=satang('amt'+i);if(s!==null)T(money(s),490.4,y,{a:'right'});y+=STEP});
+ const d=Math.max(0,Math.round((y-229.9)/STEP)-4)*STEP,q=v=>v+d,num=has?money(sum):'',txt=has?baht(sum):'';
+ /* เส้นกรอบ */
+ line(l-.8,52.8,r+.8,52.8);line(l,52.8,l,q(733.4));line(r,52.8,r,q(733.4));line(m,52.8,m,134.4);line(m,87.4,r,87.4);line(l,134.4,r,134.4);line(l,215,r,215);line(m,215,m,q(333));line(l,q(294.7),m,q(294.7),.7);line(m,q(294.7),r,q(294.7));line(497.3,q(294.7),497.3,q(333));line(l,q(333),r,q(333));line(l,q(448.3),r,q(448.3));line(l,q(623),r,q(623));line(l-.8,q(733.4),r+.8,q(733.4));
+ T('(ตัวอักษร)',X,q(318.2));put('',txt,213.5,q(318.2),240,{a:'center'});T('รวมเงิน (บาท)',399.4,q(318.2),{a:'right'});T(num,490.4,q(318.2),{a:'right'});if(has&&none)T('-',535.4,q(318.2),{a:'center'});
+ T('ข้าพเจ้าสัญญาว่าจะปฏิบัติตามระเบียบของทางราชการทุกประการ   และจะนำใบสำคัญคู่จ่ายที่ถูกต้อง',N,q(347));
+ T('พร้อมทั้งเงินเหลือจ่าย (ถ้ามี)  ส่งใช้ภายในกำหนดไว้ในระเบียบการเบิกจ่ายเงินจากคลัง  คือภายใน',X,q(368.1));T('วัน',478,q(368.1));dots(435,474,q(364.5));
+ put('','นับแต่วันที่ได้รับเงินยืมนี้ ถ้าข้าพเจ้าไม่ส่งตามกำหนด ข้าพเจ้ายินยอมให้หักเงินค่าจ้าง เบี้ยหวัด บำเหน็จ บำนาญ หรือเงินอื่นใดที่',X,q(390.2),524);
+ T('ข้าพเจ้าจะพึงได้จากทางราชการชดใช้จำนวนเงินที่ยืมไปจนครบถ้วนได้ทันที',X,q(411.3));
+ T('ลายมือชื่อ',X,q(443));T('ผู้ยืม',318.1,q(443),{a:'right'});T('วันที่',322.6,q(443));
+ T('เสนอ',X,q(463.2));put('to',val('to')||DOTS,N,q(463.2),440);T('(4)',571.2,q(463.2),{a:'right'});
+ T('ได้ตรวจสอบแล้ว เห็นสมควรอนุมัติให้ยืมตามใบยืมฉบับนี้ได้ จำนวน',N,q(483.3));T(num,490.4,q(483.3),{a:'right'});T('บาท',500.2,q(483.3));if(has)put('','( '+txt+' )',438.3,q(502.5),255,{a:'center'});
+ T('ลงชื่อ',X,q(523.6));T('วันที่',322.6,q(523.6));
+ T('คำอนุมัติ',307.6,q(554.4),{a:'center',b:1});T('อนุมัติให้ยืมตามเงื่อนไขข้างใต้นี้ เป็นเงิน',N,q(576.4));T(num,490.4,q(577),{a:'right'});T('บาท',500.2,q(577));if(has)put('','( '+txt+' )',438.3,q(596.6),255,{a:'center'});
+ T('ลงชื่อผู้อนุมัติ',X,q(617));T('วันที่',322.6,q(617));
+ T('ใบรับเงิน',307.6,q(648.4),{a:'center',b:1});T('ได้รับเงินยืม จำนวน',X,q(672.4));T(num,253.3,q(672.4),{a:'right'});T('บาท',261.1,q(672.4));if(has)put('','( '+txt+' )',322.6,q(672.4),247);
+ T('ไปเป็นการถูกต้องแล้ว',X,q(695.5));T('ลายมือชื่อ',X,q(728.1));T('ผู้รับเงิน',317.5,q(728.1),{a:'right'});T('วันที่',322.6,q(728.1));
+ return q(733.4)}
+function fitJob(t){for(let z=Z;z>=11;z-=.4){const L=[''];for(const p of pieces(t)){if(width(L.at(-1)+p,z)>306&&L.at(-1))L.push(p.trimStart());else L[L.length-1]+=p}if(L.length<=2&&L.every(x=>width(x,z)<=306))return{z,lines:L};if(z-.4<11){overflow.add('job');return{z,lines:L.slice(0,2)}}}}
+/* หน้าที่ 2 รายการส่งใช้เงินคืน เป็นตารางเปล่าให้การเงินเขียน */
+function back(){
+ const z=12.6,T=(t,x,y,o)=>ink(t,x,y,{z,...o}),C=[42.4,91.5,155,230.6,307,321,397.5,411.5,487,562.5],top=87,mid=108,h=140.3,bot=483.5,rh=(bot-h)/21;
+ ink('แบบ 216',578.3,36.9,{z:Z,a:'right'});ink('รายการส่งใช้เงินคืน',303,75.6,{z:21.6,b:1,a:'center'});
+ for(const y of[top,h,bot])line(C[0],y,C[9],y,1.4);line(C[2],mid,C[5],mid,1);
+ for(let i=1;i<21;i++)line(C[0],h+i*rh,C[9],h+i*rh,.7);
+ C.forEach((x,i)=>line(x,i===3?mid:i===4||i===6?h:top,x,bot,i===0||i===9?1.4:.8));
+ const c=(t,a,b,y)=>T(t,(a+b)/2,y,{a:'center'});
+ c('ครั้งที่',C[0],C[1],117);c('วันเดือนปี',C[1],C[2],117);c('รายการส่งใช้',C[2],C[5],101);c('เงินสดหรือใบสำคัญ',C[2],C[3],127.5);c('จำนวนเงิน',C[3],C[5],127.5);c('ค้าง',C[5],C[7],117);c('ลายมือชื่อผู้รับ',C[7],C[8],117);c('ใบรับเลขที่',C[8],C[9],117);
+ T('หมายเหตุ',49.9,512,{b:1});
+ [['ยื่นต่อ ผู้อำนวยการกองคลัง หัวหน้ากองคลัง หัวหน้าแผนกคลัง หรือตำแหน่งอื่นใด ปฏิบัติงานเช่นเดียวกันแล้วแต่กรณี',512],['ให้ระบุชื่อส่วนราชการที่จ่ายเงินยืม',537],['ระบุวัตถุประสงค์ที่จะนำเงินยืมไปใช้จ่าย',562],['เสนอต่อผู้ที่มีอำนาจอนุมัติ',587]].forEach(([t,y],i)=>{T('('+(i+1)+')',142.1,y);T(t,157.4,y)});
+ return bot}
+
+const NEED={fullname:'กรอกชื่อผู้ยืม',position:'กรอกตำแหน่ง',job:'กรอกชื่องานหรือโครงการ',to:'กรอกว่ายื่นต่อใคร',org:'กรอกสังกัด',prov:'กรอกจังหวัด',lender:'กรอกว่ายืมเงินจากไหน',purpose:'กรอกวัตถุประสงค์'};
+const ALL=['fullname','position','job',...ROWS.flatMap(i=>['item'+i,'amt'+i]),'to','org','prov','lender','purpose'];
+function check(){
+ clearTimeout(timer);views[0].checked=true;draw();const e={};for(const i in NEED)if(!val(i))e[i]=NEED[i];
+ const f=filled();if(!f.length){e.item1='กรอกรายการอย่างน้อย 1 รายการ';e.amt1='กรอกจำนวนเงิน'}
+ for(const i of f){const s=satang('amt'+i);if(!val('item'+i))e['item'+i]='กรอกชื่อรายการ';if(!val('amt'+i))e['amt'+i]='กรอกจำนวนเงิน';else if(s===null)e['amt'+i]='กรอกตัวเลข เช่น 1,500 หรือ 1500.50';else if(!s)e['amt'+i]='จำนวนเงินต้องมากกว่า 0';else if(s>999999999)e['amt'+i]='เกิน 9,999,999.99 บาท โปรดตรวจตัวเลข'}
+ if(total()>999999999&&!f.some(i=>e['amt'+i]))e['amt'+f.at(-1)]='ยอดรวมเกิน 9,999,999.99 บาท โปรดตรวจตัวเลข';
+ overflow.forEach(i=>{if(!e[i])e[i]='ข้อความยาวเกินช่องในใบ โปรดย่อให้สั้นลง'});
+ return report(e,ALL)}
+function sync(){const s=total(),n=shown().length;el('sum').innerHTML=s?'รวม <b>'+money(s)+'</b> บาท <span class="nb">('+baht(s)+')</span>':'รวม 0.00 บาท';el('add').hidden=n>=MAX;for(const b of form.querySelectorAll('[data-del]'))b.disabled=b.hidden=n<2}
+form.addEventListener('input',e=>{const id=e.target.id;if(id!=='keep'){dirty=true;views[0].checked=true}el('msg').textContent='';if(el(id+'-err'))setErr(id);sync();if(id==='keep')remember();redraw()});
+/* ออกจากช่องเงินแล้วจัดรูปให้ เช่น 1500 เป็น 1,500.00 */
+form.addEventListener('focusout',e=>{if(/^amt/.test(e.target.id)){const s=satang(e.target.id);if(s!==null)e.target.value=money(s)}});
+el('add').addEventListener('click',()=>{const i=shown().length+1;el('row'+i).hidden=false;sync();el('item'+i).focus()});
+/* ลบแถว: เลื่อนแถวล่างขึ้นมาแทน เลขรายการจึงเรียงเสมอ */
+form.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const n=shown().length;for(let i=+b.dataset.del;i<n;i++)for(const k of['item','amt'])el(k+i).value=el(k+(i+1)).value;
+ for(const k of['item','amt'])el(k+n).value='';el('row'+n).hidden=true;ROWS.forEach(i=>['item','amt'].forEach(k=>el(k+i+'-err')&&setErr(k+i)));dirty=true;sync();redraw();el('item'+Math.min(+b.dataset.del,n-1)).focus()});
+const pdfName=()=>'สัญญายืมเงิน_'+val('fullname')+'_'+money(total()).replace(/,|\.00$/g,'')+' บาท';
+boot();sync();
+</script>
+</body></html>
