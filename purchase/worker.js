@@ -9,7 +9,7 @@ const jobs = {
   async start({ zip, central }) {
     link = central; const first = link && (link.state ? Promise.resolve(link) : send({ op: 'sync' })); first?.catch(() => {});
     say('กำลังโหลดตัวโปรแกรม', 10);
-    const libs = fetch(here + 'rt/lib.zip?v=b632c7fcb9').then((r) => { if (!r.ok) throw new Error('โหลดไฟล์โปรแกรมไม่ครบ ตรวจอินเทอร์เน็ตแล้วลองใหม่'); return r.arrayBuffer(); });
+    const libs = fetch(here + 'rt/lib.zip?v=8469c80faf').then((r) => { if (!r.ok) throw new Error('โหลดไฟล์โปรแกรมไม่ครบ ตรวจอินเทอร์เน็ตแล้วลองใหม่'); return r.arrayBuffer(); });
     py = await loadPyodide({ indexURL: here + 'rt/', packageBaseUrl: here + 'rt/', env: { HOME: '/home/pyodide', RS19_DATA: link ? '/c' : '/data', ...(link && { RS19_CENTRAL: '1' }) } });
     say('กำลังโหลดตัวสร้าง Word', 45);
     await py.loadPackage(['lxml', 'markupsafe'], { messageCallback() {} });
