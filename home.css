@@ -1,63 +1,65 @@
-/* หน้าสารบัญ: แฟ้มหนึ่งเล่มต่อหนึ่งแบบ ปกสีอ่อน สันสีเข้ม ใบจริงโผล่ ใช้สีประจำแบบจาก theme.css (class c-... ที่ <li>) */
-.home header{padding:1.75rem 1.25rem 0}
-.home header>div{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.home h1{font-size:2.5rem;line-height:1.25;letter-spacing:-.01em}
-.home header p{color:var(--mut);margin:.4rem 0 0;font-size:1.05rem}
-.home main{max-width:1120px;margin:0 auto;padding:1.25rem 1.25rem 3rem;background:none}
-/* กรอบกลุ่ม: เส้นบางมุมมน ชื่อกลุ่มคาบบนเส้น กว้างพอดีจำนวนแฟ้ม */
-.home{--pad:1.3rem;--gap:1.35rem}
-.home section{position:relative;box-sizing:border-box;margin-top:1rem;border:1.5px solid #b3c6c9;border-radius:24px;padding:2.9rem var(--pad) var(--pad)}
-.home section+section{margin-top:2.75rem}
-.home h2{position:absolute;top:0;left:2rem;transform:translateY(-50%);margin:0;padding:0 .6rem;background:#fbfdfd;font-size:1.25rem;font-weight:700;line-height:1.3}
-.home .note{color:var(--mut);margin:2.5rem 0 0;font-size:.94rem}
+/* หน้าสารบัญ: ช่องค้นหาบนสุด กล่องกลุ่มสีขาว แฟ้มหนึ่งเล่มต่อหนึ่งแบบ ใช้สีประจำแบบจาก theme.css (class c-... ที่ <li>) */
+.home{min-height:100vh;background:#fbfdfd linear-gradient(180deg,#c9e9ec 0,#e6f4f5 260px,#fbfdfd 620px) no-repeat}
+.home>main{max-width:1112px;margin:0 auto;padding:1.5rem 1rem 3rem;background:none!important}
+.top{display:flex;align-items:center;gap:2rem;max-width:none;margin:0 0 1.75rem;padding:0 .5rem}
+.top>div:first-child{flex:1;min-width:0}
+.home h1{font-size:2.4rem;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.top p{margin:.1rem 0 1rem;color:var(--mut);font-size:1.05rem}
+.find{position:relative}
+.find svg{position:absolute;left:1rem;top:50%;width:22px;height:22px;transform:translateY(-50%);fill:none;stroke:var(--p);stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.find input#q{height:52px;border-radius:14px;padding:0 1rem 0 2.9rem;background:#fff;border:1.5px solid var(--line);font-size:1.05rem;-webkit-appearance:none;appearance:none}
+.find input::placeholder{color:#5a6b6d;opacity:1}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* กล่องกลุ่ม: กว้างตามจำนวนแฟ้ม (--n ที่ <section>) รวมแถวละ 5 · เพิ่มแฟ้มแล้วแก้ --n ให้ตรง */
+.groups{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.25rem}
+.home section{grid-column:span var(--n);min-width:0;border:1px solid #cfe0e2;border-radius:22px;background:#fff}
+.home h2{display:flex;align-items:center;gap:.55rem;margin:0;padding:1rem 1.4rem 0;font-size:1.2rem;font-weight:700;white-space:nowrap}
+.home h2 svg{width:23px;height:23px;flex:none;fill:none;stroke:var(--p);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.home h2 strong{padding:.05rem .65rem;border-radius:99px;background:#f5a623;color:#0b2326;font-size:.875rem;font-weight:600}
+.shelf{list-style:none;margin:0;padding:2.2rem 1.4rem 1.5rem;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:2.3rem 1.9rem}
+.home .note{margin:1.5rem .5rem 0;color:var(--mut);font-size:.94rem}
+#none{padding:1.5rem;border:1px solid #cfe0e2;border-radius:22px;background:#fff;text-align:center}#none p{margin:0 0 .8rem}#none button{margin:0 auto}
+
+/* แฟ้ม */
+.folder{position:relative;display:block;height:134px;color:var(--ink);text-decoration:none;perspective:1100px;border-radius:12px}
+.folder>span{position:absolute;display:block}
+.bk{inset:0;background:var(--p);border-radius:0 12px 12px 12px}
+.bk::before{content:"";position:absolute;left:0;top:-10px;width:42%;height:22px;background:inherit;border-radius:8px 8px 0 0}
+.pg{left:12px;right:12px;top:-17px;height:78px;border-radius:4px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgb(11 35 38/.16);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.pg img{display:block;width:100%;height:auto}
+.folder>.fr{inset:13px 0 0;padding:.6rem .8rem;background:var(--soft-p);border-radius:12px;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 1px 0 rgb(255 255 255/.7),0 -2px 6px rgb(11 35 38/.12)}
+.fr b{display:block;font-size:1rem;font-weight:700;line-height:1.35}
+.fr small{display:block;font-size:.8125rem;line-height:1.5;color:var(--mut)}
+.fr em{position:absolute;right:.6rem;top:-.75rem;padding:.02rem .55rem;border-radius:99px;background:#f5a623;color:#0b2326;font:600 .8125rem/1.6 var(--ui)}
+.fr .ico{--tile:var(--soft-p);position:absolute;right:.6rem;bottom:.5rem;width:36px;height:36px}
+.folder:is(:hover,:focus-visible) .fr{transform:rotateX(-13deg)}
+.folder:is(:hover,:focus-visible) .pg{transform:translateY(-10px)}
+.folder:active .fr{transform:rotateX(-5deg)}
+.folder:focus-visible{outline:3px solid var(--p);outline-offset:5px}
 
 /* ไก่: ภาพเดียวกันซ้อนหลายชั้นให้มีความหนา */
-.chick{position:relative;flex:none;width:140px;height:140px;perspective:600px}
+.chick{position:relative;flex:none;width:124px;height:124px;perspective:600px}
 .chick::after{content:"";position:absolute;left:18%;right:18%;bottom:6px;height:10px;border-radius:50%;background:radial-gradient(closest-side,rgb(11 35 38/.28),transparent)}
 .chick>span{position:absolute;inset:0;z-index:1;transform-style:preserve-3d;transform-origin:50% 100%;transform:rotateY(var(--cy,-24deg));transition:transform .35s ease-out;animation:turn 1.6s .8s ease-in-out 1 backwards}
 .chick img{position:absolute;inset:0;width:100%;height:100%}
 @keyframes turn{0%{transform:rotateY(-24deg)}45%{transform:rotateY(34deg)}100%{transform:rotateY(-24deg)}}
 
-.shelf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:3rem var(--gap)}
-.folder{position:relative;display:block;height:190px;color:var(--ink);text-decoration:none;perspective:1100px;border-radius:14px}
-.folder>span{position:absolute;display:block}
-.bk{inset:0;background:var(--p);border-radius:0 14px 14px 14px}
-.bk::before{content:"";position:absolute;left:0;top:-13px;width:42%;height:26px;background:inherit;border-radius:10px 10px 0 0}
-.pg{left:14px;right:14px;top:-22px;height:120px;border-radius:4px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgb(11 35 38/.16);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.pg img{display:block;width:100%;height:auto}
-.folder>.fr{inset:16px 0 0;background:var(--soft-p);border-radius:14px;padding:.85rem 1rem;display:flex;flex-direction:column;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 1px 0 rgb(255 255 255/.7),0 -3px 8px rgb(11 35 38/.14)}
-.fr b{font-size:1.15rem;font-weight:700;line-height:1.35}
-.fr small{margin-top:.1rem;font-size:.8125rem;line-height:1.5;color:var(--mut)}
-/* กลุ่มทดลอง: กรอบเส้นประสีส้ม ให้ต่างจากกลุ่มที่ใช้จริง */
-.home .beta{border:2.5px dashed #c77700;background:#fffaf0}.home .beta h2{padding:.1rem .8rem;border-radius:8px;background:#f5a623;color:#0b2326}
-/* ป้ายบอกว่ายังเป็นรุ่นทดลอง */
-.fr small strong{display:inline-block;margin-top:.15rem;padding:0 .4rem;border-radius:5px;background:#f5a623;color:#0b2326;font-weight:600}
-.ft{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between}
-.ft .ico{--tile:var(--soft-p);width:52px;height:52px}
-.arr{flex:none;width:22px;height:22px;fill:none;stroke:var(--p);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
-.folder:is(:hover,:focus-visible) .fr{transform:rotateX(-13deg)}
-.folder:is(:hover,:focus-visible) .pg{transform:translateY(-14px)}
-.folder:is(:hover,:focus-visible) .arr{transform:translateX(5px)}
-.folder:active .fr{transform:rotateX(-5deg)}
-.folder:focus-visible{outline:3px solid var(--p);outline-offset:18px}
-/* จอคอม: แฟ้มกว้างเท่ากันทุกกรอบ แถวละ 5 กลุ่มเล็กอยู่แถวเดียวกัน เพิ่มแฟ้มแล้วกรอบขยายเอง */
-@media(min-width:1000px){
- .home main{display:flex;flex-wrap:wrap;gap:2.75rem 1.5rem;padding-top:2.25rem}
- .home section{--n:5;flex:none;width:calc((100% - 2*var(--pad) - 3px - 4*var(--gap))/5*var(--n) + (var(--n) - 1)*var(--gap) + 2*var(--pad) + 3px)}
- .home section:has(li:nth-child(4):last-child){--n:4}.home section:has(li:nth-child(3):last-child){--n:3}
- .home section:has(li:nth-child(2):last-child){--n:2}.home section:has(li:only-child){--n:1}
- .home section,.home section+section{margin:0}.home .trip{order:1}
- .shelf{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
- .home .note{order:2;width:100%;margin:0}
+
+/* กำลังค้น: กลุ่มเต็มแถว */
+.on section{grid-column:1/-1}.on .shelf{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:760px){
+ .home>main{padding:1rem .75rem 2.5rem}
+ .top{position:relative;margin-bottom:1.25rem;padding:0 .25rem}
+ .home h1{font-size:1.75rem;padding-right:96px}.top p{padding-right:96px;font-size:1rem;line-height:1.5}
+ .chick{position:absolute;right:.25rem;top:0;width:88px;height:88px}
+ .groups{gap:.9rem}.home section{grid-column:1/-1;border-radius:18px}
+ .home h2{padding:.8rem .95rem 0;font-size:1.1rem}
+ .shelf,.on .shelf{grid-template-columns:repeat(2,minmax(0,1fr));padding:1.8rem .95rem 1.1rem;gap:1.9rem 1.1rem}
+ .folder{height:126px}
+ /* จำนวนคี่: เล่มแรกเต็มแถว ไม่เหลือช่องว่าง */
+ .shelf li:first-child:nth-last-child(odd){grid-column:1/-1}.shelf li:first-child:nth-last-child(odd) .folder{height:84px}
+ .on .shelf li:first-child:nth-last-child(odd){grid-column:auto}.on .shelf li:first-child:nth-last-child(odd) .folder{height:126px}
 }
-@media(max-width:700px){
- .home header{padding-top:1rem}.home h1{font-size:1.9rem}.home header p{font-size:1rem}
- .chick{width:96px;height:96px}
- .home{--pad:.8rem;--gap:.8rem}.home main{padding-inline:.75rem}.home .note{padding:0 .5rem}
- .home section{padding-top:2.6rem;border-radius:20px}.home h2{left:1.6rem}.home section+section{margin-top:2.25rem}
- .shelf{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2.6rem}
- .folder{height:172px}.folder>.fr{padding:.7rem .75rem}.fr b{font-size:1.05rem}.ft .ico{width:42px;height:42px}
- .folder:focus-visible{outline-offset:5px}
-}
-@media(max-width:359px){.folder{height:204px}}
-@media(prefers-reduced-motion:reduce){.chick>span{animation:none}.chick>span,.fr,.pg,.arr{transition:none!important}}
+@media(max-width:350px){.fr b{font-size:.94rem}.folder>.fr{padding-inline:.6rem}.home h1{font-size:1.55rem}}
+@media(prefers-reduced-motion:reduce){.chick>span{animation:none}.fr,.pg,.chick>span{transition:none!important}}
