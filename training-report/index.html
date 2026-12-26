@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="th" class="c-slate">
+<head>
+<meta charset="utf-8">
+<!-- ห้ามหน้านี้ส่งข้อมูลออกหรือโหลดของจากที่อื่น -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src blob:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbfdfd">
+<meta name="description" content="กรอกแล้วบันทึกเป็น PDF หรือ Word ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง">
+<meta property="og:title" content="รายงานผลหลังอบรม และขอเบิกค่าลงทะเบียน">
+<meta property="og:description" content="กรอกแล้วบันทึกเป็น PDF หรือ Word">
+<title>รายงานผลหลังอบรม และขอเบิกค่าลงทะเบียน</title>
+<link rel="icon" type="image/svg+xml" href="../chicken-kit.svg">
+<link rel="preload" as="image" href="../chicken-kit-clear.svg">
+<link rel="stylesheet" href="../theme.css?v=26">
+<link rel="stylesheet" href="../trip-next.css?v=1">
+</head>
+<body>
+<script src="../loader.js?v=1"></script>
+<header><a class="back" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>สารบัญเอกสาร</a><div class="tabrow"><div class="tab"><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="5" width="29" height="38" rx="5" class="w"/><path class="f" d="M6 14v-4a5 5 0 0 1 5-5h19a5 5 0 0 1 5 5v4z"/><path d="M13 21h15M13 27h15M13 33h7"/><circle cx="36" cy="34" r="12" fill="#fff" stroke="none"/><circle cx="36" cy="34" r="9.500" class="y"/><path d="m31.500 34.200 3.200 3.200 5.800-6.400" style="stroke:#fff;stroke-width:3.200"/></svg></span><div><h1><span class="nb">รายงานผลหลังอบรม</span> <span class="nb">และเบิกค่าลงทะเบียน</span></h1><p>กรอก บันทึก PDF หรือ Word แล้วพิมพ์ไปเซ็น เว็บนี้ไม่ส่งและไม่เก็บข้อมูลไว้ส่วนกลาง</p></div></div><img class="logo" src="../chicken-kit-clear.svg" width="96" height="96" alt="โลโก้ไก่ขาวถือเข็มฉีดยาและแคปซูล"></div></header>
+<main class="wrap">
+<form id="form" novalidate autocomplete="on">
+<p class="notice" id="line" hidden>เปิดจากแอป LINE อาจบันทึกไฟล์ไม่ได้ <a id="lineLink" href="#">เปิดในเบราว์เซอร์</a></p>
+<fieldset><legend><span class="plate">ผู้รายงาน</span></legend>
+ <div class="g2">
+ <div class="f"><label for="fullname">คำนำหน้า ชื่อ สกุล</label><input id="fullname" autocomplete="name"></div>
+ <div class="f"><label for="position">ตำแหน่ง</label><input id="position"></div>
+ </div>
+ <div class="f"><label for="unit">กลุ่มงาน/หน่วยงาน</label><textarea id="unit" rows="1" data-one></textarea></div>
+ <div class="f"><label for="mates">ไปพร้อมกับ <span class="opt">ไปคนเดียวเว้นว่าง</span></label><textarea id="mates" rows="1" data-one></textarea><p class="hint">พิมพ์ชื่อและตำแหน่ง หลายคนพิมพ์ต่อกันได้</p></div>
+</fieldset>
+<fieldset><legend><span class="plate">ไปอบรมอะไร ที่ไหน</span></legend>
+ <div class="g2">
+ <div class="f"><label for="kind">ประเภท</label><select id="kind"><option value="0">อบรม</option><option value="1">ประชุม</option><option value="2">สัมมนา</option><option value="3">ศึกษาดูงาน</option></select></div>
+ <div class="f"><label for="org">ผู้จัดงาน</label><input id="org"></div>
+ </div>
+ <div class="f"><label for="topic">ชื่อหลักสูตรหรือเรื่อง</label><textarea id="topic" rows="1" data-one></textarea><p class="hint">พิมพ์ชื่อเต็มตามหนังสือเชิญหรือใบประกาศ</p></div>
+ <label class="check"><input type="checkbox" id="online">เรียนหรือประชุมออนไลน์</label>
+ <div class="g2" id="whereF">
+ <div class="f"><label for="place">สถานที่</label><input id="place"></div>
+ <div class="f"><label for="prov">จังหวัด</label><input id="prov"></div>
+ </div>
+ <div class="g2">
+ <div class="f"><label for="from">ตั้งแต่วันที่</label><input type="date" id="from"><p class="hint" id="fromT"></p></div>
+ <div class="f"><label for="to">ถึงวันที่</label><input type="date" id="to"><p class="hint" id="toT"></p></div>
+ </div>
+ <div class="g2">
+ <div class="f"><label for="let">เลขที่บันทึกที่อนุมัติให้ไป</label><input id="let"><p class="hint">ไม่มีเลขเว้นว่างได้</p></div>
+ <div class="f"><label for="letD">ลงวันที่</label><input type="date" id="letD"><p class="hint" id="letDT"></p></div>
+ </div>
+ <div id="warn" class="notice warn" role="status" hidden></div>
+</fieldset>
+<fieldset><legend><span class="plate">ค่าลงทะเบียน</span></legend>
+ <div class="f" role="radiogroup" aria-labelledby="cl"><span class="lab" id="cl">ขอเบิกค่าลงทะเบียนพร้อมกันไหม</span><div class="types pair">
+<label><input type="radio" name="claim" value="1" id="claim" checked>ขอเบิกคืน</label><label><input type="radio" name="claim" value="0">ไม่ขอเบิก</label>
+ </div></div>
+ <div id="claimF">
+ <div class="g3">
+ <div class="f"><label for="fee">จำนวนเงิน (บาท)</label><input id="fee" class="money" inputmode="decimal" autocomplete="off"><p class="hint" id="feeT"></p></div>
+ <div class="f"><label for="rcpt">เลขที่ใบเสร็จ</label><input id="rcpt" autocomplete="off"></div>
+ <div class="f"><label for="rcptD">ใบเสร็จลงวันที่</label><input type="date" id="rcptD"><p class="hint" id="rcptDT"></p></div>
+ </div>
+ <div class="f"><label for="fund">เบิกจาก</label><input id="fund" value="เงินบำรุงของโรงพยาบาลพนา"></div>
+ <p class="notice warn">ถ้าใส่ค่าลงทะเบียนในใบเบิกแบบ 8708 แล้ว ให้เลือก ไม่ขอเบิก กันเบิกซ้ำ ส่วนเงินที่ยืม รพ. ไปจ่าย ให้ถามการเงินเรื่องส่งใช้เงินยืม ไม่ใช้ใบนี้</p>
+ </div>
+</fieldset>
+<fieldset><legend><span class="plate">สรุปผล <span class="opt">ขึ้นบรรทัดใหม่ = ข้อใหม่ เว็บใส่เลขข้อให้</span></span></legend>
+ <div class="f"><label for="s1">วัตถุประสงค์</label><textarea id="s1" rows="2"></textarea></div>
+ <div class="f"><label for="s2">เนื้อหาและความรู้ที่ได้รับ</label><textarea id="s2" rows="5"></textarea></div>
+ <div class="f"><label for="s3">ประโยชน์ต่อตนเอง <span class="opt">ไม่มีเว้นว่างได้</span></label><textarea id="s3" rows="2"></textarea></div>
+ <div class="f"><label for="s4">ประโยชน์ต่อหน่วยงาน และการนำมาใช้</label><textarea id="s4" rows="3"></textarea></div>
+ <div class="f"><label for="s5">การถ่ายทอดความรู้ให้ผู้เกี่ยวข้อง <span class="opt">ไม่มีเว้นว่างได้</span></label><textarea id="s5" rows="2"></textarea></div>
+ <div class="f"><label for="s6">ข้อเสนอแนะ <span class="opt">ไม่มีเว้นว่างได้</span></label><textarea id="s6" rows="2"></textarea></div>
+</fieldset>
+<fieldset><legend><span class="plate">เลขที่และวันที่ <span class="opt">เว้นไว้เขียนเองได้</span></span></legend>
+ <div class="g3">
+ <div class="f"><label for="noPrefix">เลขกลุ่มงาน (หน้า /)</label><input id="noPrefix"></div>
+ <div class="f"><label for="no">เลขรัน (หลัง /)</label><input id="no" inputmode="numeric"></div>
+ <div class="f"><label for="date">วันที่ในบันทึก</label><input type="date" id="date"><p class="hint" id="dateT"></p></div>
+ </div>
+</fieldset>
+<details id="more"><summary>หัวหน้า ผู้อำนวยการ และส่วนราชการ<span id="moreNow"></span></summary>
+ <div class="in">
+  <label class="check"><input type="checkbox" id="self">ผู้รายงานเป็นหัวหน้ากลุ่มงานเอง</label>
+  <div class="g2" id="headF">
+  <div class="f"><label for="head">ชื่อหัวหน้ากลุ่มงาน</label><input id="head"><p class="hint">เว้นว่าง = เส้นให้เขียน</p></div>
+  <div class="f"><label for="headpos">ตำแหน่งหัวหน้า</label><input id="headpos"></div>
+  </div>
+  <div class="f"><label for="headrole">หน้าที่ใต้ชื่อหัวหน้า</label><textarea id="headrole" rows="1" data-one></textarea><p class="hint">เว้นว่าง = หัวหน้า ตามด้วยชื่อกลุ่มงาน</p></div>
+  <div class="f"><label for="office">ส่วนราชการบนหัวกระดาษ</label><textarea id="office" rows="1" data-one></textarea><p class="hint">เว้นว่าง = ใช้ชื่อกลุ่มงาน เว็บเติมชื่อโรงพยาบาลและจังหวัดให้</p></div>
+  <div class="f"><label for="dir">ชื่อผู้อำนวยการ</label><input id="dir"></div>
+  <div class="f"><label for="dir1">ตำแหน่งผู้อำนวยการ บรรทัดที่ 1</label><textarea id="dir1" rows="1"></textarea></div>
+  <div class="f"><label for="dir2">ตำแหน่งผู้อำนวยการ บรรทัดที่ 2</label><input id="dir2"></div>
+ </div>
+</details>
+<input type="hidden" id="selfKeep">
+<div class="keep"><label class="check"><input type="checkbox" id="keep" checked>จำชื่อและกลุ่มงานไว้ในเครื่องนี้</label>
+<p class="hint">เครื่องที่ใช้ร่วมกัน ให้เอาเครื่องหมายออก ชื่อที่จำไว้จะถูกลบทันที</p>
+</div>
+</form>
+<section class="paper" aria-label="ตัวอย่างใบจริง"><h2><span class="plate">ตัวอย่างใบจริง</span></h2><div class="flip" id="flip"><button type="button" class="small" id="prev">ก่อนหน้า</button><span id="flipT" role="status"></span><button type="button" class="small" id="next">ถัดไป</button></div><canvas id="c" width="2480" height="3508" role="img" aria-label="ตัวอย่างบันทึกและรายงานสรุปผลตามที่กรอก"></canvas><div class="save"><div id="warn2" class="notice warn" hidden></div><button type="submit" form="form" id="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>บันทึก PDF</button><p id="msg" role="status"></p><p class="hint" id="attach"></p></div><nav class="next" aria-labelledby="nextH"><h3 id="nextH">บันทึกไฟล์แล้ว ทำต่อ</h3><a class="go-btn" href="../travel-8708/index.html">ไปต่อ เบิกค่าเดินทาง แบบ 8708</a><a class="go-btn alt" href="../index.html">กลับสารบัญ</a></nav></section>
+</main>
+<script src="../form.js?v=8"></script>
+<script src="../money.js?v=1"></script>
+<script src="../memo.js?v=4"></script>
+<script src="report.js?v=1"></script>
+<script src="../plan-fill.js?v=2"></script>
+<script src="../word.js?v=3"></script>
+<script>const BOOK={groups:[{kind:'places',ask:true,pairs:[['place','prov']]},{kind:'people',pairs:[['head','headpos']]}]};</script>
+<script src="../book.js?v=2"></script>
+</body></html>

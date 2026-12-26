@@ -13,7 +13,7 @@
 
 /* กล่องกลุ่ม: กว้างตามจำนวนแฟ้ม (--n ที่ <section>) รวมแถวละ 5 · เพิ่มแฟ้มแล้วแก้ --n ให้ตรง */
 .groups{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.25rem}
-.home section{grid-column:span var(--n);min-width:0;border:1px solid #cfe0e2;border-radius:22px;background:#fff}
+.home section{grid-column:span min(var(--n),5);min-width:0;border:1px solid #cfe0e2;border-radius:22px;background:#fff}
 .home h2{display:flex;align-items:center;gap:.55rem;margin:0;padding:1rem 1.4rem 0;font-size:1.2rem;font-weight:700;white-space:nowrap}
 .home h2 svg{width:23px;height:23px;flex:none;fill:none;stroke:var(--p);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .home h2 strong{padding:.05rem .65rem;border-radius:99px;background:#f5a623;color:#0b2326;font-size:.875rem;font-weight:600}
