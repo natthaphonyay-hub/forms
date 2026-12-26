@@ -60,8 +60,9 @@ function rosterPage(full,list,from,pageNo,pages){
  return y}
 
 /* ---------- 2 บันทึกขออนุมัติ และคำสั่ง (แนวตั้ง) ---------- */
-/* คอลัมน์ตำแหน่งขยับขวาตามชื่อที่ยาวสุด เท่าที่ตำแหน่งยาวสุดยังพอดีหน้า */
-const nameRow=(p,i,y,z,P)=>{const x=MT+(P.length>9?25:18),long=k=>Math.max(...P.map(p=>width(p[k],z))),col=Math.max(176,Math.min(x-MT+long('name')+8,MR-MT-46-long('pos')));ink((i+1)+'.',MT,y,{z});let q=z;while(q>11&&width(p.name,q)>MT+col-6-x)q-=.25;ink(p.name,x,y,{z:q});ink('ตำแหน่ง',MT+col,y,{z});q=z;while(q>11&&width(p.pos,q)>MR-MT-col-46)q-=.25;ink(p.pos,MT+col+44,y,{z:q})};
+/* คอลัมน์ตำแหน่งขยับขวาตามชื่อที่ยาวสุด เท่าที่ตำแหน่งยาวสุดยังพอดีหน้า · ใส่ mid = วางรายชื่อทั้งกลุ่มให้กึ่งกลางอยู่ที่ mid ชื่อยังชิดซ้ายตรงกันทุกบรรทัด */
+const MID=311.7;
+const nameRow=(p,i,y,z,P,mid)=>{const off=P.length>9?25:18,long=k=>Math.max(...P.map(p=>width(p[k],z))),L=long('name'),R=long('pos');let X=MT,col=Math.max(176,Math.min(off+L+8,MR-MT-46-R));if(mid){col=Math.min(off+L+28,Math.max(150,MR-ML-46-R));X=Math.max(ML,mid-(col+44+Math.min(R,MR-ML-col-46))/2)}const x=X+off;ink((i+1)+'.',X,y,{z});let q=z;while(q>11&&width(p.name,q)>col-6-off)q-=.25;ink(p.name,x,y,{z:q});ink('ตำแหน่ง',X+col,y,{z});q=z;while(q>11&&width(p.pos,q)>MR-X-col-46)q-=.25;ink(p.pos,X+col+44,y,{z:q})};
 /* รายชื่อยาวแล้วล้นหน้า: บีบระยะบรรทัดลงทีละนิดจนจบใน 1 หน้า */
 function squeeze(full,body,max=806){for(let lh=LH;;lh-=.6){if(REC)REC.length=0;sheet(full);const y=body(lh);if(y<=max)return y;if(lh<14.6){overflow.add('page');return y}}}
 const purpose='เพื่อสามารถผลิตยาสมุนไพรได้เพียงพอต่อความต้องการใช้ของผู้ใช้ยาสมุนไพร และภาระงานอื่นที่ไม่สามารถดำเนินการแล้วเสร็จในเวลาราชการได้';
@@ -77,12 +78,12 @@ function askPage(full){const P=orderCrew(),{m,y:Y}=mName();return squeeze(full,l
  ink('เรียน ผู้อำนวยการโรงพยาบาลพนา',ML,y);ink('- เพื่อโปรดพิจารณาอนุมัติ',ML+20,y+lh);ink('อนุมัติ',425,y+lh,{a:'center'});
  const s=y+lh*3.4;signBox(195,s,216,'',sv('rev'),sv('revPos'),{lh,z:16});return signBox(425,s,232,'',sv('dir'),[sv('dir1'),sv('dir2')],{lh,z:16})})}
 function orderPage(full){const P=orderCrew(),{m,y:Y,last}=mName();return squeeze(full,lh=>{
- const w=64,H=70,gx=311.7-w/2; /* ครุฑแนวเดียวกับชื่อคำสั่ง (กลางระหว่างขอบซ้ายขวา ไม่ใช่กลางกระดาษ) ตามคำสั่ง รพ. จริง */
+ const w=64,H=70,gx=MID-w/2; /* ครุฑแนวเดียวกับชื่อคำสั่ง (กลางระหว่างขอบซ้ายขวา ไม่ใช่กลางกระดาษ) ตามคำสั่ง รพ. จริง */
  note({k:'pic',x:gx,y:44,w,h:H});if(GARUDA.complete&&GARUDA.naturalWidth)g.drawImage(GARUDA,gx,44,w,H);
- ink('คำสั่งโรงพยาบาลพนา',311.7,142,{b:1,z:18,a:'center'});ink('ที่ '+orderText(),311.7,163,{a:'center'});ink('เรื่อง ให้เจ้าหน้าที่ขึ้นปฏิบัติงานนอกเวลาราชการ และในวันหยุดราชการ',311.7,184,{a:'center',b:1});ink('---------------------------------',311.7,201,{a:'center'});
+ ink('คำสั่งโรงพยาบาลพนา',MID,142,{b:1,z:18,a:'center'});ink('ที่ '+orderText(),MID,163,{a:'center'});ink('เรื่อง ให้เจ้าหน้าที่ขึ้นปฏิบัติงานนอกเวลาราชการ และในวันหยุดราชการ',MID,184,{a:'center',b:1});ink('---------------------------------',MID,201,{a:'center'});
  let y=para([purpose+' ตลอดจนเพื่อให้การปฏิบัติงานบังเกิดผลดีแก่ทางราชการ และผลิตผลิตภัณฑ์ยาสมุนไพรดังกล่าวเป็นไปอย่างต่อเนื่องและมีประสิทธิภาพ ดังนั้น จึงให้เจ้าหน้าที่ขึ้นปฏิบัติงานนอกเวลาราชการ ',['ตั้งแต่วันที่ 1 ถึงวันที่ '+last+' '],[m+' พ.ศ. '+Y+' '],...supText(),' และขอให้ปฏิบัติหน้าที่ด้วยความเป็นระเบียบเรียบร้อย อย่าให้เกิดผลเสียหายแก่ทางราชการได้ หากมีปัญหาเกิดขึ้น ขอให้รายงานผู้บังคับบัญชาตามลำดับขั้นทราบ'],224,lh)+1.5;
  y=para(['รายนามเจ้าหน้าที่ที่ขอขึ้นปฏิบัติงานนอกเวลาราชการ และในวันหยุดราชการ มีดังต่อไปนี้'],y,lh)+1.5;
- const z=lh<17?14.5:16;P.forEach((p,i)=>{nameRow(p,i,y,z,P);y+=lh*.96});y+=lh*.6;
+ const z=lh<17?14.5:16;P.forEach((p,i)=>{nameRow(p,i,y,z,P,MID);y+=lh*.96});y+=lh*.6;
  ink('ทั้งนี้ ตั้งแต่วันที่ 1 '+m+' พ.ศ. '+Y+' เป็นต้นไป',MT,y);y+=lh*1.6;ink('สั่ง ณ วันที่ '+(thai(el('orderDate').value)||DOT+DOT+DOT),MT+70,y);
  return signBox(388,y+lh*3,260,'',sv('dir'),[sv('dir1'),sv('dir2')],{lh,z:16})})}
 
