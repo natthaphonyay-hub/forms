@@ -5,7 +5,7 @@
      setup [{from:เดือนที่เริ่มใช้ ('' = ตั้งแต่แรก),shifts,rules}] เรียงตามเดือน
        shifts [{code,name,start,end,pay:'day'|'hour'|'none',auto:[วันในสัปดาห์],hol,need:{กลุ่ม:คน}}]
        rules {maxRun,workweek,minRest,maxNight,sunVol}
-     months {'2027-01':{open:{วัน:[รหัสกะ]},hol:{วัน:ชื่อ|false},need:{'วัน|กะ|กลุ่ม':คน},duty:{คน:{วัน:กะ}},pin:{คน:{วัน:1}} (ตรึงช่องที่ไม่มีเวร = เอาออกเอง ไม่ใส่กลับ),wish:{คน:{วัน:'leave'|'off'|'can'}},doc:{}}} */
+     months {'2027-01':{open:{วัน:[รหัสกะ]},hol:{วัน:ชื่อ|false},need:{'วัน|กะ|กลุ่ม':คน},duty:{คน:{วัน:กะ}},pin:{คน:{วัน:1}} (ตรึงช่องที่ไม่มีเวร = เอาออกเอง ไม่ใส่กลับ),wish:{คน:{วัน:'leave'|'off'|'can'}},doc:{ชุดเบิก|'all':{เลขและวันที่ในใบ,issued:{on,list:[{id,name,pos,set}],sign}}},swaps:[{id,on,p,d,c,q,e,z}]}} */
 (function(root,make){if(typeof module!=='undefined'&&module.exports)module.exports=make();else root.Core=make()})(this,function(){
 'use strict';
 const MONTH=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
@@ -26,7 +26,7 @@ const fiscal=ym=>{const[y,m]=parts(ym);return y+543+(m>=10?1:0)};
 const fiscalBefore=ym=>{const o=[];for(let k=addMonth(ym,-1);fiscal(k)===fiscal(ym);k=addMonth(k,-1))o.unshift(k);return o};
 
 /* ---------- ข้อมูลเดือน ---------- */
-const blank=()=>({open:{},hol:{},need:{},duty:{},pin:{},wish:{},doc:{}});
+const blank=()=>({open:{},hol:{},need:{},duty:{},pin:{},wish:{},doc:{},swaps:[]});
 const EMPTY=Object.freeze(blank());
 const month=(b,ym)=>b.months[ym]||EMPTY;
 const ensure=(b,ym)=>{const m=b.months[ym]||(b.months[ym]={});const z=blank();for(const k in z)if(!m[k])m[k]=z[k];return m};
@@ -73,6 +73,25 @@ const team=(b,ym)=>b.people.filter(p=>active(p,ym)||hasDuty(b,ym,p.id));
 /* ใครเข้าใครออกแต่ละวัน เทียบเวรตอนนี้กับ old (เวรชุดก่อน รูปเดียวกับ duty) · ref ของเดือน = {duty, sent} ตารางที่ส่งให้ทีมแล้ว (sent) หรือที่จัดครั้งล่าสุด */
 function diff(b,ym,old){const o=[],now=month(b,ym).duty,at1=(x,p,d)=>(x[p.id]||{})[d],codes=[...new Set([...at(b,ym).shifts.map(s=>s.code),...[now,old].flatMap(x=>b.people.flatMap(p=>Object.values(x[p.id]||{})))])];
  for(let d=1;d<=daysIn(ym);d++)for(const code of codes)for(const g of b.groups){const P=b.people.filter(p=>p.group===g.id),a=P.filter(p=>at1(now,p,d)===code&&at1(old,p,d)!==code).map(p=>p.id),z=P.filter(p=>at1(old,p,d)===code&&at1(now,p,d)!==code).map(p=>p.id);if(a.length||z.length)o.push({d,code,g:g.id,in:a,out:z})}return o}
+
+/* ---------- สลับเวร ---------- */
+/* p วัน d สลับกับ q วัน e · วันเดียวกันและ q ไม่มีเวร = q ขึ้นแทน p · คืน {err} ถ้าสลับไม่ได้ หรือ {log ไว้จด, set:[[คน,วัน,กะ หรือ '']] ช่องที่เปลี่ยน} */
+function swapPlan(b,ym,p,d,q,e){const c=duty(b,ym,p,d),z=duty(b,ym,q,e);if(!c)return{err:'none'};if(p===q)return{err:'self'};if(d!==e&&!z)return{err:'empty'};if(d===e&&c===z)return{err:'same'};
+ if(d!==e){if(duty(b,ym,q,d))return{err:'busy',pid:q,d};if(duty(b,ym,p,e))return{err:'busy',pid:p,d:e}}
+ return{log:{p,d,c,q,e,z},set:d===e?[[p,d,z],[q,d,c]]:[[p,d,''],[q,d,c],[q,e,''],[p,e,z]]}}
+/* ตรึงทุกช่องที่สลับ กดเติมหรือจัดใหม่แล้วไม่ย้ายกลับ */
+function swapApply(b,ym,x,on){const m=ensure(b,ym);for(const[p,d,c]of x.set){const D=m.duty[p]||(m.duty[p]={});if(c)D[d]=c;else delete D[d];(m.pin[p]||(m.pin[p]={}))[d]=1}m.swaps.push({id:newId(),on,...x.log})}
+/* เรื่องที่เกิดใหม่ถ้าสลับ: ผิดกติกา คนขาด หรือคนนอกคำสั่ง (k:'order') */
+function swapTrouble(b,ym,x){const t={...b,months:{...b.months,[ym]:JSON.parse(JSON.stringify(month(b,ym)))}},key=i=>[i.k,i.pid,i.d,i.code,i.g].join('|'),was=new Map(check(b,ym).map(i=>[key(i),i])),out=orderGaps(b,ym,'').extra;swapApply(t,ym,x,'');
+ return[...check(t,ym).filter(i=>{const o=was.get(key(i));return BROKEN.includes(i.k)?!o:i.k==='short'&&(!o||i.got<o.got)}),...orderGaps(t,ym,'').extra.filter(p=>!out.includes(p)).map(pid=>({k:'order',pid}))]}
+
+/* ---------- คำสั่งที่ออกแล้ว ---------- */
+/* รายชื่อถูกเก็บไว้ตอนกด ออกคำสั่งแล้ว · ชุดที่ใช้เลขคำสั่งเดียวกับ ทุกคน ใช้รายชื่อของ ทุกคน */
+function orderOf(b,ym,setId){const D=month(b,ym).doc||{},k=setId||'all',own=D[k]||{},all=D.all||{},ok=x=>x.issued&&Array.isArray(x.issued.list);if(ok(own))return{key:k,...own.issued};return setId&&ok(all)&&(!own.orderNo||own.orderNo===all.orderNo)?{key:'all',...all.issued}:null}
+/* extra มีเวรแต่ไม่มีชื่อในคำสั่ง · missing มีชื่อแต่ไม่มีเวรแล้ว · renamed ชื่อหรือตำแหน่งไม่ตรงกับในคำสั่ง */
+function orderGaps(b,ym,setId){const extra=[],renamed=[],on=team(b,ym).filter(p=>hasDuty(b,ym,p.id)),o=orderOf(b,ym,setId);
+ for(const p of on){const s=setOf(p,ym);if(setId&&s!==setId)continue;const l=o||!setId&&s&&orderOf(b,ym,s);if(!l)continue;const e=l.list.find(x=>x.id===p.id);if(!e)extra.push(p.id);else if(e.name!==p.name||e.pos!==p.pos)renamed.push(p.id)}
+ return{extra,renamed,missing:o?o.list.filter(x=>(!setId||x.set===setId)&&!on.some(p=>p.id===x.id)):[]}}
 
 /* ---------- นับเวร ---------- */
 function count(b,ym,pid){const o={all:0};for(const s of at(b,ym).shifts)o[s.code]=0;const x=month(b,ym).duty[pid]||{};for(const d in x){if(+d>daysIn(ym))continue;o.all++;o[x[d]]=(o[x[d]]||0)+1}return o}
@@ -188,6 +207,13 @@ function gaps(b,ym){const o=[],near=a=>{const f=(a||[]).filter(x=>x[1]!==null&&x
  return o}
 const fillGaps=(b,ym)=>{for(const[p,c,v]of gaps(b,ym))c?setRate(b,ym,p,c,v):setSet(b,ym,p,v)};
 /* แถวเบิกเงินของชุด: 1 คนได้หลายแถวตามกะ · รายวันนับเป็นวัน รายชั่วโมงนับชั่วโมง */
+/* ใบที่พิมพ์แล้วยังตรงกับตารางไหม: ตอนพิมพ์เก็บรอยของข้อมูลในใบ (month.printed กับ month.claimed = {ชุดหรือ all: รอย})
+   stamped คืน '' ยังไม่พิมพ์ · 'ok' ครบและยังตรง · 'part' พิมพ์แล้วบางชุด · 'old' ข้อมูลเปลี่ยนหลังพิมพ์ */
+function stamp(b,ym,kind,setId){const m=month(b,ym),r=team(b,ym).filter(p=>hasDuty(b,ym,p.id)&&(!setId||setOf(p,ym)===setId)).map(p=>[p.id,p.name,p.pos,Object.entries(m.duty[p.id]).sort((x,y)=>x[0]-y[0]).map(([d,c])=>kind==='claimed'?[d,c,rateOf(b,ym,p,c),shift(b,ym,c)]:[d,c])]),t=JSON.stringify(r);let x=5381;for(let i=0;i<t.length;i++)x=x*33^t.charCodeAt(i);return r.length+':'+x}
+/* พิมพ์ใหม่แล้ว ทิ้งรอยของชุดที่ไม่เหลือใครมีเวร เพราะไม่มีใบให้พิมพ์แทน */
+function mark(b,ym,kind,setId){const m=ensure(b,ym);if(!m[kind]||typeof m[kind]!=='object')m[kind]={};const M=m[kind];for(const k of Object.keys(M))if(k!=='all'&&stamp(b,ym,kind,k).startsWith('0:'))delete M[k];M[setId||'all']=stamp(b,ym,kind,setId)}
+function stamped(b,ym,kind){const M=month(b,ym)[kind];if(!M||typeof M!=='object'||!Object.keys(M).length)return'';const same=k=>M[k]===stamp(b,ym,kind,k==='all'?'':k);if(M.all&&same('all'))return'ok';
+ const S=[...new Set(team(b,ym).filter(p=>hasDuty(b,ym,p.id)).map(p=>setOf(p,ym)))];if(S.length&&S.every(s=>s&&M[s])&&Object.keys(M).every(k=>k==='all'||same(k)))return'ok';return Object.keys(M).every(same)?'part':'old'}
 function pay(b,ym,setId){const rows=[],missing=[];
  for(const p of team(b,ym)){if(setId&&setOf(p,ym)!==setId)continue;const x=month(b,ym).duty[p.id]||{};
   for(const s of at(b,ym).shifts){if(s.pay==='none')continue;const days=Object.keys(x).filter(d=>x[d]===s.code&&+d<=daysIn(ym)).map(Number).sort((a,z)=>a-z);if(!days.length)continue;
@@ -209,4 +235,4 @@ function pharmacy(){return{kind:'pharmacy',name:'เภสัช',unit:'กล�
  setup:[{from:'',shifts:[{code:'ช',name:'เช้าวันหยุด',start:'08:00',end:'16:00',pay:'day',auto:[0,6],hol:true,need:{ph:2}},{code:'บ',name:'บ่าย',start:'16:00',end:'00:00',pay:'day',auto:[0,1,2,3,4,5,6],hol:true,need:{ph:1}},{code:'ด',name:'ดึก',start:'00:00',end:'08:00',pay:'day',auto:[0,1,2,3,4,5,6],hol:true,need:{ph:1}}],
  rules:{maxRun:0,workweek:false,minRest:8,maxNight:2,sunVol:false}}],people:[1,2,3,4,5,6,7].map(i=>person({id:'t'+i,name:'เภสัชกร '+i+' สมมติ',pos:'เภสัชกร',group:'ph',set:'staff'})),months:{}}}
 
-return{MONTH,DAY,DAY2,HOLIDAYS,HOL_FROM,HOL_TO,HOL_GUESS,daysIn,dow,iso,addMonth,monthName,fiscal,fiscalBefore,month,ensure,at,edit,holiday,isOff,openOn,openDays,shift,need,duty,wish,pinned,span,hours,isNight,bare,fake,shorts,active,hasDuty,team,diff,count,total,carry,regular,works,check,BROKEN,blockedBy,why,problem,apply,rateOf,setRate,setOf,setSet,gaps,fillGaps,done,clash,pay,person,newId,factory,pharmacy}});
+return{MONTH,DAY,DAY2,HOLIDAYS,HOL_FROM,HOL_TO,HOL_GUESS,daysIn,dow,iso,addMonth,monthName,fiscal,fiscalBefore,month,ensure,at,edit,holiday,isOff,openOn,openDays,shift,need,duty,wish,pinned,span,hours,isNight,bare,fake,shorts,active,hasDuty,team,diff,swapPlan,swapApply,swapTrouble,orderOf,orderGaps,stamp,mark,stamped,count,total,carry,regular,works,check,BROKEN,blockedBy,why,problem,apply,rateOf,setRate,setOf,setSet,gaps,fillGaps,done,clash,pay,person,newId,factory,pharmacy}});

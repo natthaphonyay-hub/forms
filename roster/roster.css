@@ -13,15 +13,11 @@ h2,h3{line-height:1.35}
 @media screen and (max-width:700px){.trial{padding:.45rem .75rem;gap:.2rem .8rem}.trial strong{font-size:1.65rem}.trial a{padding:.2rem .85rem;font-size:1rem}}
 
 /* เปิดด้วยลิงก์ #people หรือ #rules ให้เริ่มที่หัวหน้าเว็บ ไม่เลื่อนลงไปหากล่องที่ชื่อเดียวกัน */
-#people,#rules{scroll-margin-top:9999px}
+#people,#rules,#solve{scroll-margin-top:9999px}
 
-/* ---------- แถบบน: 4 ส่วน กับเดือน ---------- */
+/* ---------- แถบบน: เดือน กับปุ่มตั้งค่า ---------- */
 .topbar{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:center;justify-content:space-between;margin-bottom:1.1rem}
-.views{display:flex;gap:.4rem}
 button{transition:none}
-.views button{width:auto;min-height:44px;padding:.35rem 1rem;font-size:1rem;background:var(--field);color:var(--p);border:1px solid var(--line)}
-.views button:hover{background:var(--soft-p)}
-.views button[aria-current=page]{background:var(--p);color:#fff;border-color:var(--p)}
 .mon{display:flex;align-items:center;gap:.4rem}
 .mon h2{margin:0;min-width:10.5rem;text-align:center;font-size:1.3rem;font-weight:700;white-space:nowrap}
 .mon button{width:44px;min-height:44px;padding:0;background:var(--field);color:var(--p);border:1px solid var(--line)}
@@ -60,6 +56,10 @@ button.small.quiet{background:none;border-color:var(--line);color:var(--ink);fon
 #diff{padding:.7rem .95rem;border-radius:var(--r);background:var(--field);border:1px solid var(--soft)}#diff[hidden]{display:none}
 #diff ul{list-style:none;margin:.2rem 0 .6rem;padding:0;line-height:1.6}
 .cell.chg{position:relative}.cell.chg::before{content:"";position:absolute;left:4px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--pin);border:1.5px solid var(--s3)}
+#swaps{padding:.7rem .95rem;border-radius:var(--r);background:var(--field);border:1px solid var(--soft)}#swaps[hidden]{display:none}#swaps ul{list-style:none;margin:.2rem 0 0;padding:0;line-height:1.6}#swaps small{color:var(--mut);font-size:.875rem;white-space:nowrap}
+.cell.sel{outline:3px solid var(--pin);outline-offset:0;box-shadow:0 0 0 5px var(--s3)}#swapT{margin:.4rem 0 0;font-weight:600}
+#issue{margin-top:1rem;display:grid;gap:.6rem;justify-items:start;padding:.8rem .95rem;border-radius:var(--r);background:var(--field);border:1px solid var(--soft)}#issue p{margin:0}#issue.on{border-color:var(--p)}
+#askP{white-space:pre-line;max-height:55vh;overflow:auto}
 /* แถบเลือกก่อนกดช่อง ติดบนจอ จะได้ไม่ต้องเลื่อนกลับไปเปลี่ยน */
 .brushes{position:sticky;top:0;z-index:5;background:var(--sheet);padding:.35rem 0 .45rem;margin-bottom:-.35rem}
 #brush{display:flex;flex-wrap:wrap;gap:.4rem}
@@ -151,7 +151,7 @@ button.small.quiet{background:none;border-color:var(--line);color:var(--ink);fon
 .types.one{grid-template-columns:minmax(0,1fr);margin-top:.5rem}.types label{line-height:1.35;padding:.3rem .5rem;text-align:center}.types.pair label{text-align:left}
 
 /* ---------- ผลของการกดในตาราง ลอยล่างจอ ---------- */
-#toast{position:fixed;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;gap:.9rem;align-items:center;width:max-content;max-width:calc(100vw - 1.5rem);padding:.45rem .5rem .45rem 1rem;border-radius:var(--r);background:var(--s3);color:#fff;box-shadow:0 8px 28px rgb(11 35 38/.35)}
+#toast{position:fixed;left:50%;bottom:calc(var(--nb,0px) + .8rem);transform:translateX(-50%);z-index:20;display:flex;gap:.9rem;align-items:center;width:max-content;max-width:calc(100vw - 1.5rem);padding:.45rem .5rem .45rem 1rem;border-radius:var(--r);background:var(--s3);color:#fff;box-shadow:0 8px 28px rgb(11 35 38/.35)}
 #toast[hidden]{display:none}#toast:has(button[hidden]){padding:.75rem 1rem}#toast button{flex:none}
 
 /* ---------- กล่องถาม ---------- */
@@ -168,9 +168,8 @@ dialog h2{margin:0;font-size:1.25rem}dialog p{margin:.5rem 0 1.1rem}dialog .acts
  /* ไก่ยืนข้างลิ้นแฟ้ม ไม่ลอยทับ */
  header .back{margin-left:1rem}
  header .logo{position:static;width:54px;height:54px;margin:0 .8rem -2px .5rem}
- .topbar{gap:.6rem}.views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;width:100%}
- .views button{padding:.3rem .1rem;font-size:.875rem;width:100%}
- .mon{width:100%}.mon h2{flex:1}
+ .topbar{gap:.6rem;flex-wrap:nowrap}header .tab p{display:none}
+ .mon{flex:1;min-width:0}.mon h2{flex:1;min-width:0;font-size:1.15rem}
  #v-roster .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.acts button:not(.small){width:100%;grid-column:1/-1}#v-roster .acts .small{width:100%;padding:.3rem .2rem;font-size:.94rem}.acts .long,.cell .long{display:none}
  .cal{padding:0 .7rem}#cal{gap:3px}#grid .fy{display:none}#grid .tot{min-width:2.6rem}#grid .tot small{display:block;font-weight:400;font-size:.8125rem;color:var(--mut)}
  #issues li{align-items:flex-start;flex-direction:column;gap:.4rem;padding:.6rem .9rem}
@@ -182,4 +181,37 @@ dialog h2{margin:0;font-size:1.25rem}dialog p{margin:.5rem 0 1.1rem}dialog .acts
  #brush{gap:.3rem}#brush label{padding:.25rem .55rem;font-size:.94rem}#brush label::before{display:none}
 }
 @media(max-width:360px){.sf,.rf,.person{grid-template-columns:minmax(0,1fr)}}
-@media print{.trial,.topbar,#sample,.notice,#toast{display:none!important}}
+@media print{.trial,.topbar,#sample,.notice,#toast,#steps,#task,#nextbar{display:none!important}}
+
+/* ---------- ขั้น 1 ถึง 6 (steps.js) ---------- */
+#gear{width:auto;min-height:44px;padding:.3rem .9rem;font-size:1rem;background:var(--field);color:var(--p);border:1px solid var(--line)}#gear:hover{background:var(--soft-p)}#gear[aria-current=page]{background:var(--p);color:#fff;border-color:var(--p)}
+#steps{list-style:none;margin:0 0 1.1rem;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+#steps li{position:relative}#steps li+li::before{content:"";position:absolute;top:21px;right:50%;width:100%;height:3px;background:var(--soft)}#steps li.ok+li::before{background:var(--p)}
+#steps button{position:relative;z-index:1;display:grid;justify-items:center;gap:.25rem;padding:.2rem 0;min-height:0;background:none;color:var(--ink);font-size:1rem;font-weight:400;line-height:1.25}
+#steps i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--field);border:2px solid var(--line);font-style:normal;font-weight:700;color:var(--ink)}#steps button:hover i{background:var(--soft-p)}
+#steps .ok i{background:var(--p);border-color:var(--p);color:#fff}#steps .ok button:hover i{background:var(--p2)}#steps [aria-current] i:is(*,:hover){background:var(--pin);border-color:var(--s3);color:var(--s3);box-shadow:0 0 0 3px var(--s3)}#steps [aria-current]{font-weight:700}
+#steps small{font-size:.8125rem;color:var(--mut);font-weight:400}
+#task{display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:baseline;margin:0 0 .9rem}#task h2{margin:0;font-size:1.35rem;font-weight:700;outline:0}#task p{margin:0;flex:1 1 20rem}
+@media screen and (max-width:700px){#steps{margin-bottom:.8rem}#steps button{font-size:.875rem}#steps small{display:none}#task p{font-size:.94rem;line-height:1.45}}
+
+/* ปุ่มเดียวที่ต้องกดต่อ อยู่ล่างจอที่เดิมทุกขั้น · จอเตี้ย (มือถือแนวนอน) ไม่ลอยทับ */
+html{scroll-padding-bottom:calc(var(--nb,0px) + 1rem)}body:is(*,:has(.saves)){padding-bottom:calc(var(--nb,0px) + 1.2rem)}
+#nextbar{position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--field);border-top:1px solid var(--bar);box-shadow:0 -6px 18px rgb(11 35 38/.1);padding:.6rem 1.25rem calc(.6rem + env(safe-area-inset-bottom))}
+#nextbar>div{max-width:1480px;margin:auto;display:flex;align-items:center;gap:1.2rem;justify-content:flex-end;min-height:48px}#nextbar p{margin:0;line-height:1.4;font-weight:600}
+#go{width:auto;min-width:17rem;flex:none}#go[hidden]{display:none}#go[aria-disabled=true]{opacity:.6;cursor:default}
+@media screen and (max-width:700px){#nextbar{padding:.5rem 1rem calc(.55rem + env(safe-area-inset-bottom))}#nextbar>div{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem;min-height:0}#go{width:100%;min-width:0}#nextbar p{font-size:.94rem}}
+@media(max-height:480px){#nextbar{position:static;margin-top:1.5rem}html{--nb:0px!important}}
+
+/* แต่ละขั้นเห็นเฉพาะเครื่องมือของขั้นนั้น · ปุ่มใน .acts กับแถบล่างเรียกคำสั่งเดียวกัน จึงซ่อนตัวที่ซ้ำ */
+#brush label[hidden]{display:none}#sample:not(.lost){display:none}[data-at=send] #sample:not([hidden]),[data-at=claim] #sample:not([hidden]){display:block}
+[data-at] :is(#solve,#fill,#toLine,#clear),#undo:disabled{display:none!important}[data-at=solve].has :is(#solve,#clear){display:flex!important}
+[data-at=leave] :is(#issues,#diff,#swaps,#grid .need,#grid .tot){display:none!important}[data-at=leave]:not(.has) :is(#v-roster .acts,#status:not(.tell)){display:none!important}
+[data-at=solve] :is(#calBox,#swaps),[data-at=during] #calBox{display:none!important}
+[data-at=solve] .board,[data-at=during] .board{grid-template-columns:minmax(0,1fr)}
+#v-roster .acts:not(:has(button:not([hidden],:disabled))){display:none!important}
+#keep0{display:none!important}[data-at=solve].has:not(.bk) #keep0:not([hidden]),[data-at=during]:not(.bk) #keep0:not([hidden]){display:flex!important}
+[data-at=send] #form>fieldset:first-of-type>.f:last-of-type,[data-at=claim] #form>fieldset:first-of-type>.f:first-of-type{display:none}[data-at=send] #issue{display:none!important}
+#sendbox{display:grid;gap:.5rem;margin:0 0 1.2rem;padding:0;list-style:none}#sendbox[hidden]{display:none}
+#sendbox li{display:flex;align-items:center;gap:.5rem 1rem;justify-content:space-between;background:var(--field);border:1px solid var(--soft);border-radius:var(--r);padding:.55rem .55rem .55rem .95rem;line-height:1.45}#sendbox li.ok{border-color:var(--p)}#sendbox span{display:block;color:var(--mut);font-size:.94rem}#sendbox button{flex:none;width:auto;min-width:8.6rem}
+/* ปุ่มใต้ใบอยู่กับใบ ไม่ลอยแข่งกับปุ่มถัดไป */
+.save{position:static;box-shadow:none;border:0;background:none;padding:0;margin-top:1rem}.save>.hint{display:block}
