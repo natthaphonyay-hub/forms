@@ -62,7 +62,9 @@ const bare=n=>{const t=n.trim().replace(/\s+/g,' '),s=t.replace(TITLE,'');return
 /* ชื่อสมมติที่มากับโปรแกรม นามสกุล สมมติ ทุกคน */
 const fake=n=>/ สมมติ$/.test(n);
 function shorts(b){const o={},first=p=>bare(p.name).split(' ')[0]||'(ไม่มีชื่อ)';
- for(const p of b.people){const f=first(p),same=b.people.filter(q=>first(q)===f).length>1,last=bare(p.name).split(' ')[1];o[p.id]=!same||!last?f:/^\d+$/.test(last)?f+' '+last:f+' '+(/^[เแโใไ]/.test(last)?last.slice(0,2):last[0])+'.'}return o}
+ for(const p of b.people){const f=first(p),same=b.people.filter(q=>first(q)===f).length>1,last=bare(p.name).split(' ')[1];o[p.id]=!same||!last?f:/^\d+$/.test(last)?f+' '+last:f+' '+(/^[เแโใไ]/.test(last)?last.slice(0,2):last[0])+'.'}
+ /* ย่อแล้วยังซ้ำ ใช้นามสกุลเต็ม */
+ const N={};for(const k in o)N[o[k]]=(N[o[k]]||0)+1;for(const p of b.people)if(N[o[p.id]]>1){const[f,...l]=bare(p.name).split(' ');if(l.length)o[p.id]=f+' '+l.join(' ')}return o}
 /* ขึ้นเวรเดือนนั้นได้ไหม: ใส่ชื่อแล้ว เริ่มแล้ว และยังไม่พัก */
 const active=(p,ym)=>!!p.name&&(!p.from||p.from<=ym)&&(!p.to||ym<p.to);
 const hasDuty=(b,ym,pid)=>Object.keys(month(b,ym).duty[pid]||{}).length>0;
@@ -73,6 +75,12 @@ const team=(b,ym)=>b.people.filter(p=>active(p,ym)||hasDuty(b,ym,p.id));
 /* ใครเข้าใครออกแต่ละวัน เทียบเวรตอนนี้กับ old (เวรชุดก่อน รูปเดียวกับ duty) · ref ของเดือน = {duty, sent} ตารางที่ส่งให้ทีมแล้ว (sent) หรือที่จัดครั้งล่าสุด */
 function diff(b,ym,old){const o=[],now=month(b,ym).duty,at1=(x,p,d)=>(x[p.id]||{})[d],codes=[...new Set([...at(b,ym).shifts.map(s=>s.code),...[now,old].flatMap(x=>b.people.flatMap(p=>Object.values(x[p.id]||{})))])];
  for(let d=1;d<=daysIn(ym);d++)for(const code of codes)for(const g of b.groups){const P=b.people.filter(p=>p.group===g.id),a=P.filter(p=>at1(now,p,d)===code&&at1(old,p,d)!==code).map(p=>p.id),z=P.filter(p=>at1(old,p,d)===code&&at1(now,p,d)!==code).map(p=>p.id);if(a.length||z.length)o.push({d,code,g:g.id,in:a,out:z})}return o}
+
+/* แตกรายการของ diff เป็นคู่ [คนเข้า, คนออก] ตามที่จดตอนสลับ (swaps) · rest = ที่ไม่รู้ว่าใครแทนใคร */
+function pairs(x,swaps){const now=new Map(),step=(out,into)=>{const o=[...now].find(([,v])=>v===out);now.set(o?o[0]:out,into)};
+ for(const s of swaps){if(s.d===x.d&&s.c===x.code)step(s.p,s.q);if(s.z&&s.e===x.d&&s.z===x.code)step(s.q,s.p)}
+ const P=x.out.filter(o=>x.in.includes(now.get(o))).map(o=>[now.get(o),o]),rest={in:x.in.filter(i=>!P.some(p=>p[0]===i)),out:x.out.filter(o=>!P.some(p=>p[1]===o))};
+ if(rest.in.length===1&&rest.out.length===1)P.push([rest.in.pop(),rest.out.pop()]);return{pairs:P,rest}}
 
 /* ---------- สลับเวร ---------- */
 /* p วัน d สลับกับ q วัน e · วันเดียวกันและ q ไม่มีเวร = q ขึ้นแทน p · คืน {err} ถ้าสลับไม่ได้ หรือ {log ไว้จด, set:[[คน,วัน,กะ หรือ '']] ช่องที่เปลี่ยน} */
@@ -123,6 +131,9 @@ const clash=(b,ym,d,code)=>{const[a,z]=span(shift(b,ym,code));return regular(b,y
 /* วันที่ผ่านแล้วและมีคนขึ้นแล้ว = จดตามที่มาจริง โปรแกรมไม่ขยับและไม่เติมให้ */
 const done=(b,ym,d,today)=>iso(ym,d)<today&&b.people.some(p=>duty(b,ym,p.id,d));
 
+/* กะที่เปิดในวันที่ผ่านแล้ว แต่ยังไม่มีชื่อคนที่มา: [{d, code}] */
+const nobody=(b,ym,today)=>openDays(b,ym).filter(d=>iso(ym,d)<today).flatMap(d=>openOn(b,ym,d).filter(c=>!b.people.some(p=>duty(b,ym,p.id,d)===c)).map(code=>({d,code})));
+
 /* ---------- ตรวจกติกาจากตารางจริง (เขียนแยกจากตัวจัดเวร เพื่อจับกันเอง) ---------- */
 function check(b,ym){
  const out=[],D=daysIn(ym),people=team(b,ym),R=at(b,ym).rules;
@@ -166,11 +177,11 @@ function blockedBy(b,ym,p,d,code){
  const was=check(b,ym).filter(x=>x.pid===p.id),now=check(t,ym).filter(x=>x.pid===p.id);
  for(const k of['run','rest','night'])if(now.filter(x=>x.k===k).length>was.filter(x=>x.k===k).length||k==='run'&&now.some(x=>x.k==='run'&&!was.some(y=>y.k==='run'&&y.n>=x.n)))return k==='rest'&&now.some(x=>x.d===d&&x.office)?'office':k;
  return''}
-/* ทำไมวันนี้คนไม่พอ: แจงคนในกลุ่มที่ยังไม่ได้ขึ้น ว่าติดอะไร */
-function why(b,ym,d,code,gid){const o={};for(const p of team(b,ym)){if(p.group!==gid)continue;const r=blockedBy(b,ym,p,d,code);if(r!=='on')(o[r||'free']||(o[r||'free']=[])).push(p.id)}return o}
+/* ทำไมวันนี้คนไม่พอ: แจงคนในกลุ่มที่ยังไม่ได้ขึ้น ว่าติดอะไร · free ว่าง · asked ใส่ได้แต่ขอหยุดไว้ */
+function why(b,ym,d,code,gid){const o={};for(const p of team(b,ym)){if(p.group!==gid)continue;const r=blockedBy(b,ym,p,d,code);const k=r||(wish(b,ym,p.id,d)==='off'?'asked':'free');if(k!=='on')(o[k]||(o[k]=[])).push(p.id)}return o}
 
 /* ---------- โจทย์สำหรับตัวจัดเวร ---------- */
-/* mode 'all' = จัดทั้งเดือน เก็บเฉพาะช่องที่ใส่เอง · 'fill' = เก็บเวรเดิมทุกช่อง เติมที่ขาด · today (YYYY-MM-DD) เวรของวันที่ผ่านแล้วไม่ขยับ */
+/* mode 'all' = จัดทั้งเดือน เก็บเฉพาะช่องที่ใส่เอง · 'fill' = เก็บเวรเดิมทุกช่อง เติมที่ขาด · today (YYYY-MM-DD) วันที่ผ่านแล้วไม่ขยับและไม่เติม ต่อให้ยังว่าง เพราะใบเบิกรับรองว่ามาทำงานจริง ต้องเป็นชื่อที่คนใส่เอง */
 function problem(b,ym,{mode='all',today=''}={}){
  const{shifts,rules:R}=at(b,ym),D=daysIn(ym),people=team(b,ym),N=people.length,S=shifts.length,G=b.groups.length,days=openDays(b,ym);
  const P={ym,D,N,S,G,ids:people.map(p=>p.id),codes:shifts.map(s=>s.code),grp:people.map(p=>b.groups.findIndex(g=>g.id===p.group)),need:new Int16Array(D*S*G),allow:new Uint32Array(N*D),fix:new Int8Array(N*D).fill(-2),off:new Uint8Array(N*D),can:new Uint8Array(N*D),work:new Uint8Array(N*D),
@@ -182,7 +193,7 @@ function problem(b,ym,{mode='all',today=''}={}){
   for(let d=1;d<=D;d++){const c=i*D+d-1,w=wish(b,ym,p.id,d),v=duty(b,ym,p.id,d),open=openOn(b,ym,d);
    if(regular(b,ym,d)&&w!=='leave')P.work[c]=1;if(w==='off')P.off[c]=1;if(w==='can')P.can[c]=1;
    if(v&&(mode==='fill'||pinned(b,ym,p.id,d)||today&&iso(ym,d)<today)){P.fix[c]=P.codes.indexOf(v);continue}
-   if(w==='leave'||pinned(b,ym,p.id,d)||!active(p,ym)||!open.length||R.sunVol&&dow(ym,d)===0&&w!=='can'||today&&done(b,ym,d,today)){P.fix[c]=-1;continue}
+   if(w==='leave'||pinned(b,ym,p.id,d)||!active(p,ym)||!open.length||R.sunVol&&dow(ym,d)===0&&w!=='can'||today&&iso(ym,d)<today){P.fix[c]=-1;continue}
    /* วันแรกของเดือน ดูเวลาพักจากเวรคืนสุดท้ายของเดือนก่อนด้วย */
    for(const o of open){const s=shift(b,ym,o),w8=R.minRest?officeRest(b,ym,p.id,d,s):null;if((!p.only||p.only===o)&&!(d===1&&last&&R.minRest&&rest(last,s)<R.minRest)&&!(w8!==null&&w8<R.minRest))P.allow[c]|=1<<P.codes.indexOf(o)}
    if(!P.allow[c])P.fix[c]=-1}});
@@ -235,4 +246,4 @@ function pharmacy(){return{kind:'pharmacy',name:'เภสัช',unit:'กล�
  setup:[{from:'',shifts:[{code:'ช',name:'เช้าวันหยุด',start:'08:00',end:'16:00',pay:'day',auto:[0,6],hol:true,need:{ph:2}},{code:'บ',name:'บ่าย',start:'16:00',end:'00:00',pay:'day',auto:[0,1,2,3,4,5,6],hol:true,need:{ph:1}},{code:'ด',name:'ดึก',start:'00:00',end:'08:00',pay:'day',auto:[0,1,2,3,4,5,6],hol:true,need:{ph:1}}],
  rules:{maxRun:0,workweek:false,minRest:8,maxNight:2,sunVol:false}}],people:[1,2,3,4,5,6,7].map(i=>person({id:'t'+i,name:'เภสัชกร '+i+' สมมติ',pos:'เภสัชกร',group:'ph',set:'staff'})),months:{}}}
 
-return{MONTH,DAY,DAY2,HOLIDAYS,HOL_FROM,HOL_TO,HOL_GUESS,daysIn,dow,iso,addMonth,monthName,fiscal,fiscalBefore,month,ensure,at,edit,holiday,isOff,openOn,openDays,shift,need,duty,wish,pinned,span,hours,isNight,bare,fake,shorts,active,hasDuty,team,diff,swapPlan,swapApply,swapTrouble,orderOf,orderGaps,stamp,mark,stamped,count,total,carry,regular,works,check,BROKEN,blockedBy,why,problem,apply,rateOf,setRate,setOf,setSet,gaps,fillGaps,done,clash,pay,person,newId,factory,pharmacy}});
+return{MONTH,DAY,DAY2,HOLIDAYS,HOL_FROM,HOL_TO,HOL_GUESS,daysIn,dow,iso,addMonth,monthName,fiscal,fiscalBefore,month,ensure,at,edit,holiday,isOff,openOn,openDays,shift,need,duty,wish,pinned,span,hours,isNight,bare,fake,shorts,active,hasDuty,team,diff,pairs,nobody,swapPlan,swapApply,swapTrouble,orderOf,orderGaps,stamp,mark,stamped,count,total,carry,regular,works,check,BROKEN,blockedBy,why,problem,apply,rateOf,setRate,setOf,setSet,gaps,fillGaps,done,clash,pay,person,newId,factory,pharmacy}});

@@ -60,7 +60,8 @@ const put=(box,html)=>{const t=document.createElement(box.tagName);t.innerHTML=h
 function steady(f){const g=el('grid'),y=g.getBoundingClientRect().top;f();const dy=g.getBoundingClientRect().top-y;if(dy)scrollBy(0,dy)}
 
 /* ---------- กล่องถามก่อนทำเรื่องใหญ่ ---------- */
-function ask(title,text,yes){return new Promise(r=>{const d=el('ask0');el('askT').textContent=title;el('askP').textContent=text;el('askY').textContent=yes;d.returnValue='no';d.onclose=()=>r(d.returnValue==='yes');d.showModal()})}
+/* input = มีช่องให้กรอก คืนข้อความในช่อง · ไม่มี คืน true หรือ false */
+function ask(title,text,yes,input){return new Promise(r=>{const d=el('ask0'),i=el('askI');i.hidden=input===undefined;i.value=input??'';el('askT').textContent=title;el('askP').textContent=text;el('askY').textContent=yes;d.returnValue='no';d.onclose=()=>r(d.returnValue==='yes'?i.hidden||i.value:false);d.showModal();if(!i.hidden)i.select()})}
 function download(text,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
 
 /* ---------- ตาราง ---------- */
@@ -87,7 +88,7 @@ function renderGrid(keep){
  for(const g of b.groups){const P=people.filter(p=>p.group===g.id);
   o+='<tbody><tr class="gh"><th colspan="'+(days.length+3)+'" scope="colgroup"><span>'+h(g.name)+'</span></th></tr>';
   if(!P.length)o+='<tr><td class="empty" colspan="'+(days.length+3)+'">ยังไม่มีคนในกลุ่มนี้ เพิ่มที่ขั้น 1</td></tr>';
-  for(const p of P){o+='<tr><th scope="row" class="n">'+h(name[p.id])+(C.active(p,ym)?'':' <small>พักชื่อ</small>')+'</th>'+days.map(d=>{const c=C.duty(b,ym,p.id,d),w=C.wish(b,ym,p.id,d),pin=C.pinned(b,ym,p.id,d),err=bad.has(p.id+'|'+d);
+  for(const p of P){o+='<tr><th scope="row" class="n"><button type="button" tabindex="-1" class="who" data-cap="'+p.id+'" aria-label="'+h(name[p.id]+' ตั้งว่าเดือนละไม่เกินกี่เวร')+'">'+h(name[p.id])+'</button>'+(C.active(p,ym)?'':' <small>พักชื่อ</small>')+'</th>'+days.map(d=>{const c=C.duty(b,ym,p.id,d),w=C.wish(b,ym,p.id,d),pin=C.pinned(b,ym,p.id,d),err=bad.has(p.id+'|'+d);
     const text=c?h(c)+(w==='off'&&wide?' <small>ขอหยุด<span class="long">ไว้</span></small>':''):w?WISH[w][wide?0:1]:pin?(wide?'ไม่ขึ้น':'–'):'';
     const say=[name[p.id],C.DAY[C.dow(ym,d)]+'ที่ '+d,c?'ขึ้นเวร '+c+(pin?' ตรึงไว้':''):pin?'เอาออกไว้ ไม่จัดให้':'ไม่มีเวร',w?WISH[w][0]:'',err?'ผิดกติกา':'',chg.has(p.id+'|'+d)?'เพิ่งเปลี่ยน':'',a1&&a1.p===p.id&&a1.d===d?'เลือกไว้สลับ':''].filter(Boolean).join(' ');
     return'<td><button type="button" tabindex="-1" class="cell '+(c?'on '+shiftClass(b,c)+(w==='off'?' against':''):w||(pin?'out':'nil'))+(pin?' pin':'')+(err?' err':'')+(chg.has(p.id+'|'+d)?' chg':'')+(a1&&a1.p===p.id&&a1.d===d?' sel':'')+'" data-p="'+p.id+'" data-d="'+d+'" aria-label="'+h(say)+'">'+text+'</button></td>'}).join('')+'<td class="tot">'+C.count(b,ym,p.id).all+'<small>'+C.total(b,ym,p.id)+'</small></td><td class="tot fy">'+C.total(b,ym,p.id)+'</td></tr>'}
@@ -102,13 +103,15 @@ function renderGrid(keep){
 /* ส่งตารางให้ทีมแล้ว: เทียบกับที่ส่ง จนกว่าจะส่งใหม่ · ยังไม่ส่ง: บอกเฉพาะผลของการจัดหรือเติมครั้งล่าสุด (moved) */
 const isSent=()=>!!(C.month(B(),S.ym).ref||{}).sent,anyDuty=()=>C.team(B(),S.ym).some(p=>C.hasDuty(B(),S.ym,p.id));
 const changed=()=>!anyDuty()?[]:isSent()?C.diff(B(),S.ym,C.month(B(),S.ym).ref.duty||{}):moved&&moved.ym===S.ym&&moved.cur===S.cur?moved.list:[];
-function swapText(x,n){const a=x.in.map(i=>n[i]).join(', '),z=x.out.map(i=>n[i]).join(', ');return a&&z?a+' แทน '+z:a?'เพิ่ม '+a:'เอา '+z+' ออก'}
+/* หลายคนเปลี่ยนวันเดียวกัน บอกทีละคู่ตามที่จดตอนสลับ ที่ไม่รู้คู่บอกแค่ใครเข้าใครออก ไม่เดาว่าใครแทนใคร */
+function swapList(x,n){const m=C.month(B(),S.ym),{pairs:P,rest:r}=C.pairs(x,(m.swaps||[]).slice(isSent()?m.ref.swaps||0:0)),a=r.in.map(i=>n[i]).join(', '),z=r.out.map(i=>n[i]).join(', ');return[...P.map(([i,o])=>n[i]+' แทน '+n[o]),...(a&&z?['เข้า '+a+' ออก '+z]:a?['เพิ่ม '+a]:z?['เอา '+z+' ออก']:[])]}
+const swapText=(x,n)=>swapList(x,n).join(' และ ');
 function renderDiff(){const b=B(),ym=S.ym,L=changed(),n=C.shorts(b),g=id=>b.groups.find(q=>q.id===id).name,many=usedShifts(b).length>1,k=L.reduce((s,x)=>s+Math.max(x.in.length,x.out.length),0);el('diff').hidden=!L.length;
  put(el('diff'),L.length?'<b>'+(isSent()?'เปลี่ยนจากตารางที่ส่งแล้ว ':'เปลี่ยนจากเดิม ')+k+' ช่อง</b><ul>'+L.slice(0,5).map(x=>'<li><b>'+h(dayName(ym,x.d))+'</b> '+h(g(x.g)+(many?' เวร '+x.code:'')+' '+swapText(x,n))+'</li>').join('')+(L.length>5?'<li>และอีก '+(L.length-5)+' รายการ ดูช่องที่มีจุดเหลือง</li>':'')+'</ul><button type="button" class="small" data-news>คัดลอกเฉพาะที่เปลี่ยน</button>':'')}
 function newsText(){const b=B(),ym=S.ym,n=C.shorts(b),many=usedShifts(b).length>1,out=['แก้ตารางเวร'+b.name+' '+C.monthName(ym)];let was='';
- for(const x of changed()){const s=C.shift(b,ym,x.code),t=C.DAY[C.dow(ym,x.d)]+' '+x.d+(s?(many?' เวร'+s.name:'')+' ('+s.start.replace(':','.')+' ถึง '+s.end.replace(':','.')+' น.)':'');if(t!==was)out.push('',was=t);out.push(b.groups.find(g=>g.id===x.g).name+' '+swapText(x,n))}return out.join('\n')}
+ for(const x of changed()){const s=C.shift(b,ym,x.code),t=C.DAY[C.dow(ym,x.d)]+' '+x.d+(s?(many?' เวร'+s.name:'')+' ('+s.start.replace(':','.')+' ถึง '+s.end.replace(':','.')+' น.)':'');if(t!==was)out.push('',was=t);for(const l of swapList(x,n))out.push(b.groups.find(g=>g.id===x.g).name+' '+l)}return out.join('\n')}
 /* จดว่าตารางนี้ส่งให้ทีมแล้ว · พิมพ์ซ้ำไม่ขยับ (again=false) เพราะทีมอาจยังไม่รู้เรื่องที่เปลี่ยน คัดลอกลงไลน์จึงนับใหม่ */
-function markSent(again){const m=C.ensure(B(),S.ym);if(!anyDuty()||!again&&isSent())return;m.ref={duty:JSON.parse(JSON.stringify(m.duty)),sent:1};moved=null}
+function markSent(again){const m=C.ensure(B(),S.ym);if(!anyDuty()||!again&&isSent())return;m.ref={duty:JSON.parse(JSON.stringify(m.duty)),sent:1,swaps:(m.swaps||[]).length};moved=null}
 
 /* ---------- สลับเวร: แตะคนแรก แตะคนที่สอง ---------- */
 const picked=()=>first&&brush==='swap'&&first.ym===S.ym&&first.cur===S.cur&&C.duty(B(),S.ym,first.p,first.d)?first:(first=null);
@@ -120,32 +123,37 @@ async function swapTap(q,e){const b=B(),ym=S.ym,n=C.shorts(b),a=picked(),pick=()
  let x=C.swapPlan(b,ym,a.p,a.d,q,e);
  if(x.err)return tell(x.err==='same'?n[a.p]+' กับ '+n[q]+' ขึ้นเวรเดียวกันอยู่แล้ว':x.err==='busy'?n[x.pid]+' มีเวร '+dayName(ym,x.d)+' อยู่แล้ว สลับคู่นี้ไม่ได้':n[q]+' ไม่มีเวร '+dayName(ym,e)+' ถ้าให้ขึ้นแทน แตะช่อง '+dayName(ym,a.d)+' ของ '+n[q]);
  const bad=C.swapTrouble(b,ym,x),t=swapLine(x.log);
- if(bad.length&&!await ask('สลับแล้วมีเรื่องต้องรู้',t+'\n'+bad.map(i=>i.k==='short'?dayName(ym,i.d)+' '+b.groups.find(g=>g.id===i.g).name+' ขาด '+(i.need-i.got)+' คน':n[i.pid]+(i.d?' '+dayName(ym,i.d):'')+' '+(i.k==='order'?'ไม่มีชื่อในคำสั่งที่ออกแล้ว':i.k==='max'?'ขึ้น '+i.n+' เวร เกินที่ตั้งไว้':RULE_TEXT[i.k](i))).join('\n'),'สลับเลย'))return;
+ if(bad.length&&!await ask('สลับแล้วมีเรื่องต้องรู้',t+'\n'+bad.map(i=>troubleText(i,b,ym,n)).join('\n'),'สลับเลย'))return;
  /* ระหว่างกล่องถาม แท็บอื่นอาจแก้ตาราง จึงคิดใหม่จากข้อมูลล่าสุด */
  x=C.swapPlan(B(),ym,a.p,a.d,q,e);if(x.err||S.ym!==ym)return;snap('สลับเวร');C.swapApply(B(),ym,x,todayIso());first=null;say('');steady(()=>commit([q,e]));tell(t+' แล้ว',true)}
 
 /* ---------- ผลการจัดและเหตุที่ยังไม่ครบ ---------- */
-const REASON={leave:'ลา',busy:'ขึ้นเวรอื่นวันเดียวกัน',only:'ขึ้นกะนี้ไม่ได้',vol:'ยังไม่ได้แจ้งว่ามาได้',max:'ครบจำนวนเวรของเดือนแล้ว',run:'ทำงานติดกันครบแล้ว',rest:'พักไม่พอ',office:'เลิกเวรแล้วพักไม่พอก่อนเริ่มงานปกติ',night:'ดึกติดกันครบแล้ว',away:'พักชื่ออยู่',out:'เอาออกไว้',free:'ยังว่าง'};
+const REASON={leave:'ลา',busy:'ขึ้นเวรอื่นวันเดียวกัน',only:'ขึ้นกะนี้ไม่ได้',vol:'ยังไม่ได้แจ้งว่ามาได้',max:'ครบจำนวนเวรของเดือนแล้ว',run:'ทำงานติดกันครบแล้ว',rest:'พักไม่พอ',office:'เลิกเวรแล้วพักไม่พอก่อนเริ่มงานปกติ',night:'ดึกติดกันครบแล้ว',away:'พักชื่ออยู่',out:'เอาออกไว้',free:'ยังว่าง',asked:'ขอหยุดไว้'};
+/* เรื่องค้าง 1 เรื่องเป็นคำพูด ใช้ในกล่องถาม */
+const troubleText=(i,b,ym,n)=>i.k==='short'?dayName(ym,i.d)+' '+b.groups.find(g=>g.id===i.g).name+' ขาด '+(i.need-i.got)+' คน':n[i.pid]+(i.d?' '+dayName(ym,i.d):'')+' '+(i.k==='order'?'ไม่มีชื่อในคำสั่งที่ออกแล้ว':i.k==='max'?'ขึ้น '+i.n+' เวร เกินที่ตั้งไว้':RULE_TEXT[i.k](i));
+/* เรื่องที่ต้องแก้ก่อนส่ง: ผิดกติกา และคนขาดในวันที่ยังไม่ถึง */
+const pending=(b,ym)=>C.check(b,ym).filter(i=>C.BROKEN.includes(i.k)||i.k==='short'&&C.iso(ym,i.d)>=todayIso());
 const RULE_TEXT={leave:()=>'ลาอยู่แต่มีเวร',vol:()=>'เป็นวันอาทิตย์ แต่ยังไม่ได้ใส่ มาได้',only:()=>'ขึ้นกะนี้ไม่ได้',rest:x=>x.office?'เลิกเวรแล้วได้พักแค่ '+x.n+' ชั่วโมงก่อนเริ่มงานปกติ':'ได้พักแค่ '+x.n+' ชั่วโมงหลังเวรก่อน',run:x=>'ทำงานติดกัน '+x.n+' วัน (นับวันทำงานปกติด้วย)',night:x=>'ดึกติดกัน '+x.n+' คืน',closed:()=>'มีเวรในวันที่ปิด'};
 function renderIssues(issues){
- const b=B(),ym=S.ym,name=C.shorts(b),any=C.team(b,ym).some(p=>C.hasDuty(b,ym,p.id)),open=C.openDays(b,ym).length,past=x=>x.k==='short'&&C.done(b,ym,x.d,todayIso()),short=issues.filter(x=>x.k==='short'&&!past(x)),gone=issues.filter(past),empty=issues.filter(x=>x.k==='empty'),broken=issues.filter(x=>C.BROKEN.includes(x.k)),off=issues.filter(x=>x.k==='off'),gname=id=>b.groups.find(g=>g.id===id).name,some=a=>a.slice(0,6).join(', ')+(a.length>6?' และอีก '+(a.length-6)+' รายการ':'');
+ const b=B(),ym=S.ym,name=C.shorts(b),any=C.team(b,ym).some(p=>C.hasDuty(b,ym,p.id)),open=C.openDays(b,ym).length,past=x=>x.k==='short'&&C.iso(ym,x.d)<todayIso(),none=C.nobody(b,ym,todayIso()),noDays=[...new Set(none.map(x=>x.d))],short=issues.filter(x=>x.k==='short'&&!past(x)),gone=issues.filter(x=>past(x)&&!none.some(y=>y.d===x.d&&y.code===x.code)),empty=issues.filter(x=>x.k==='empty'&&C.iso(ym,x.d)>=todayIso()),broken=issues.filter(x=>C.BROKEN.includes(x.k)),off=issues.filter(x=>x.k==='off'),gname=id=>b.groups.find(g=>g.id===id).name,some=a=>a.slice(0,6).join(', ')+(a.length>6?' และอีก '+(a.length-6)+' รายการ':'');
  const st=el('status'),names=a=>a.map(i=>name[i]).join(', ');let head,k='';
  if(!open)head='เดือนนี้ยังไม่มีวันเปิดเวร';
- else if(!any)head='เปิดเวร '+open+' วัน ยังไม่ได้จัดเวร';
- else if(!short.length&&!empty.length&&!broken.length){head=gone.length?'ไม่มีเรื่องต้องแก้':'คนครบทุกวัน และไม่ผิดกติกา';k='good'}
- else{head=[short.length+empty.length?'คนยังไม่ครบ '+new Set([...short,...empty].map(x=>x.d)).size+' วัน':'',broken.length?'ผิดกติกา '+broken.length+' จุด':''].filter(Boolean).join(' และ');k='lack'}
+ else if(!any)head=noDays.length===open?'เดือนนี้ผ่านแล้ว ยังไม่มีชื่อคนที่มา':'เปิดเวร '+open+' วัน ยังไม่ได้จัดเวร';
+ else if(!short.length&&!empty.length&&!broken.length&&!none.length){head=gone.length?'ไม่มีเรื่องต้องแก้':'คนครบทุกวัน และไม่ผิดกติกา';k='good'}
+ else{head=[short.length+empty.length?'คนยังไม่ครบ '+new Set([...short,...empty].map(x=>x.d)).size+' วัน':'',broken.length?'ผิดกติกา '+broken.length+' จุด':'',none.length?'วันที่ผ่านแล้วยังไม่มีชื่อคนที่มา '+noDays.length+' วัน':''].filter(Boolean).join(' และ');k='lack'}
  const extra=last&&last.ym===ym&&last.cur===S.cur?last:null;
  /* เรื่องที่ควรรู้แต่ไม่ต้องแก้: ตั้งจำนวนไว้ต่ำกว่าปกติ วันที่ผ่านแล้วคนไม่ครบ เปิดเวรทับเวลางานปกติ */
  const less=[],over=[];for(const d of C.openDays(b,ym))for(const c of C.openOn(b,ym,d)){if(C.clash(b,ym,d,c))over.push(dayName(ym,d)+' เวร '+c);for(const g of b.groups){const n=C.need(b,ym,d,c,g.id),n0=C.shift(b,ym,c).need[g.id]||0;if(n<n0)less.push(dayName(ym,d)+' '+g.name+' '+n+' จาก '+n0)}}
  const note=(t,a)=>any&&a.length?'<span>'+h(t+some(a))+'</span>':'';
- st.className=k+(extra||over.length||!canSave?' tell':'');put(st,'<b>'+h(head)+'</b>'+(extra?'<span>'+h(extra.t)+'</span>':'')+(any&&off.length?'<span>ขอหยุดไว้แต่ต้องขึ้นเพราะคนไม่พอ '+off.length+' ช่อง: '+h(off.map(x=>name[x.pid]+' '+dayName(ym,x.d)).join(', '))+'</span>':'')+note('มีเวรแต่ไม่มีชื่อในคำสั่งที่ออกแล้ว: ',C.orderGaps(b,ym,'').extra.map(i=>name[i]))+note('ตั้งจำนวนไว้น้อยกว่าปกติ: ',less)+note('วันที่ผ่านไปแล้วคนไม่ครบ (นับตามที่มาจริง): ',gone.map(x=>dayName(ym,x.d)+' '+gname(x.g)+' '+x.got+' จาก '+x.need))+(over.length?'<span>'+h('ทับเวลางานปกติ 8.00 ถึง 16.00: '+some(over)+' ถ้าเป็นวันหยุด ให้ตั้งวันหยุดราชการที่ขั้น 2 วันที่เปิดเวร')+'</span>':'')+(canSave?'':'<span class="err">เบราว์เซอร์นี้ไม่ยอมให้จำข้อมูล บันทึกไฟล์สำรองที่ ตั้งค่า ก่อนปิดหน้านี้</span>'));
+ st.className=k+(extra||over.length||!canSave?' tell':'');put(st,'<b>'+h(head)+'</b>'+(extra?'<span>'+h(extra.t)+'</span>':'')+(any&&off.length?'<span>ขอหยุดไว้แต่มีเวร '+off.length+' ช่อง: '+h(off.map(x=>name[x.pid]+' '+dayName(ym,x.d)).join(', '))+'</span>':'')+note('มีเวรแต่ไม่มีชื่อในคำสั่งที่ออกแล้ว: ',C.orderGaps(b,ym,'').extra.map(i=>name[i]))+note('ตั้งจำนวนไว้น้อยกว่าปกติ: ',less)+note('วันที่ผ่านไปแล้วคนไม่ครบ (นับตามที่มาจริง): ',gone.map(x=>dayName(ym,x.d)+' '+gname(x.g)+' '+x.got+' จาก '+x.need))+(over.length?'<span>'+h('ทับเวลางานปกติ 8.00 ถึง 16.00: '+some(over)+' ถ้าเป็นวันหยุด ให้ตั้งวันหยุดราชการที่ขั้น 2 วันที่เปิดเวร')+'</span>':'')+(canSave?'':'<span class="err">เบราว์เซอร์นี้ไม่ยอมให้จำข้อมูล บันทึกไฟล์สำรองที่ ตั้งค่า ก่อนปิดหน้านี้</span>'));
  let o='',can=false;if(any){
-  for(const x of broken){const who=x.pid?name[x.pid]:'';o+='<li><div><b>'+h(who+(x.d?' '+dayName(ym,x.d):''))+'</b> '+h(x.k==='max'?'ขึ้น '+x.n+' เวร เกินที่ตั้งไว้':RULE_TEXT[x.k](x))+'</div>'+(x.d?'<button type="button" class="small" data-take="'+x.pid+'|'+x.d+'">เอาออก</button>':'')+'</li>'}
-  let shown=broken.length;for(const x of short){const w=shown++<4||el('issues').dataset.all?C.why(b,ym,x.d,x.code,x.g):{},g=gname(x.g),parts=Object.entries(w).sort((p,q)=>(q[0]==='free')-(p[0]==='free')).map(([r,a])=>REASON[r]+': '+names(a));if(w.free)can=true;
-   o+='<li><div><b>'+h(dayName(ym,x.d))+' '+h(g)+(usedShifts(b).length>1?' เวร '+h(x.code):'')+' ขาด '+(x.need-x.got)+' คน</b> <span class="why">'+h(parts.join(' · ')||'กลุ่มนี้ขึ้นครบทุกคนแล้ว')+'</span></div>'+(w.free?'<button type="button" class="small" data-fill>เติมที่ขาด</button>':'<button type="button" class="small" data-less="'+h(x.d+'|'+x.code+'|'+x.g)+'">'+(x.got?'ใช้ '+x.got+' คนวันนี้':'วันนี้ไม่ใช้'+h(g))+'</button>')+'</li>'}
+  for(const x of broken){const who=x.pid?name[x.pid]:'';o+='<li><div><b>'+h(who+(x.d?' '+dayName(ym,x.d):''))+'</b> '+h(x.k==='max'?'ขึ้น '+x.n+' เวร เกินที่ตั้งไว้':RULE_TEXT[x.k](x))+'</div>'+(x.d?'<button type="button" class="small" data-take="'+x.pid+'|'+x.d+'">เอาออก</button>':x.k==='max'?'<button type="button" class="small" data-over="'+x.pid+'">ให้คนอื่นขึ้นแทน</button>':'')+'</li>'}
+  for(const x of none)o+='<li><div><b>'+h(dayName(ym,x.d)+(usedShifts(b).length>1?' เวร '+x.code:''))+'</b> ผ่านแล้ว ยังไม่มีชื่อคนที่มา แตะช่องของคนที่มาจริง</div><button type="button" class="small" data-shut="'+h(x.d+'|'+x.code)+'">วันนั้นไม่ได้เปิดเวร</button></li>'
+  let shown=broken.length+none.length;for(const x of short){const w=shown++<4||el('issues').dataset.all?C.why(b,ym,x.d,x.code,x.g):{},g=gname(x.g),fill=w.free||w.asked,parts=Object.entries(w).sort((p,q)=>(q[0]==='free')-(p[0]==='free')||(q[0]==='asked')-(p[0]==='asked')).map(([r,a])=>REASON[r]+': '+names(a));if(fill)can=true;
+   o+='<li><div><b>'+h(dayName(ym,x.d))+' '+h(g)+(usedShifts(b).length>1?' เวร '+h(x.code):'')+' ขาด '+(x.need-x.got)+' คน</b> <span class="why">'+h(parts.join(' · ')||'กลุ่มนี้ขึ้นครบทุกคนแล้ว')+'</span></div>'+(fill?'<button type="button" class="small" data-fill>เติมที่ขาด</button>':w.vol?'<button type="button" class="small" data-can>เลือกคนที่มาได้</button>':'<button type="button" class="small" data-less="'+h(x.d+'|'+x.code+'|'+x.g)+'">'+(x.got?'ใช้ '+x.got+' คนวันนี้':'วันนี้ไม่ใช้'+h(g))+'</button>')+'</li>'}
   for(const x of empty)o+='<li><div><b>'+h(dayName(ym,x.d)+(usedShifts(b).length>1?' เวร '+x.code:''))+'</b> เปิดเวรไว้แต่ไม่มีใครขึ้น</div><button type="button" class="small" data-shut="'+h(x.d+'|'+x.code)+'">ปิดเวรวันนี้</button></li>'}
  /* ยังมีคนว่างให้เติมไหม · รายการที่ไม่ได้แสดงดูต่อไม่เกิน 30 ms ไม่ทันให้ถือว่ายังมี */
- if(!can&&any){const t=performance.now();can=short.slice(4).some(x=>performance.now()-t>30||C.why(b,ym,x.d,x.code,x.g).free)}
+ if(!can&&any){const t=performance.now();can=short.slice(4).some(x=>performance.now()-t>30||(w=>w.free||w.asked)(C.why(b,ym,x.d,x.code,x.g)))}
  const items=o?o.split('</li>').length-1:0,box=el('issues'),many=items>4&&!box.dataset.all;put(box,o+(many?'<li class="more"><button type="button" class="small" data-all>ดูทั้งหมด '+items+' เรื่อง</button></li>':''));box.classList.toggle('many',many);return can}
 
 /* ---------- ปฏิทินวันเปิดเวร ---------- */
@@ -165,13 +173,16 @@ const since=(b,starts)=>{const n=[...starts,...Object.keys(b.months).filter(k=>b
 /* ---------- คนและเงิน ---------- */
 const bahtText=v=>v===null||v===undefined||v===''?'':(v/100).toFixed(2).replace(/\.00$/,'');
 const parseBaht=t=>{t=t.replace(/[๐-๙]/g,c=>'๐๑๒๓๔๕๖๗๘๙'.indexOf(c)).replace(/[,\s฿]|บาท/g,'');if(!t)return null;return/^\d+(\.\d{1,2})?$/.test(t)?Math.round(+t*100):NaN};
+/* อัตราที่เพิ่งใส่ เสนอให้คนที่ยังว่างในกลุ่มเดียวกัน ไม่เติมเอง ต้องกด */
+let lastRate=null;const noRate=(g,code)=>B().people.filter(p=>p.group===g&&C.active(p,S.ym)&&C.rateOf(B(),S.ym,p,code)===null);
+const sameRate=g=>{const r=lastRate;if(!r||r.g!==g||r.v===null||!C.shift(B(),S.ym,r.code))return'';const n=noRate(g,r.code).length;return n?'<button type="button" class="small" data-same>ใส่ '+bahtText(r.v)+' บาท ให้อีก '+n+' คนที่ยังว่าง</button>':''};
 function renderPeople(){
  const b=B(),used=usedShifts(b).filter(s=>s.pay!=='none'),multi=usedShifts(b).length>1;put(el('rateLead'),'ชุดเบิกและอัตราเงินที่แก้ '+since(b,b.people.flatMap(p=>[p.set,...Object.values(p.rate)].flatMap(a=>a.map(x=>x[0])))));const gap=C.gaps(b,S.ym).length;el('gap').hidden=!gap;el('gapT').textContent='เดือนนี้มี '+gap+' ช่องที่ยังว่าง แต่เดือนอื่นใส่ไว้แล้ว';
  const opt=(a,v,none)=>(none?'<option value="">'+none+'</option>':'')+a.map(x=>'<option value="'+h(x.id)+'"'+(x.id===v?' selected':'')+'>'+h(x.name)+'</option>').join('');
  const F=(p,k,t,html,c='')=>'<div class="f '+c+'"><label for="'+k+p.id+'">'+h(t)+'</label>'+html+'</div>';
  el('people').style.setProperty('--cols','minmax(0,1.7fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.15fr) '+used.map(()=>'minmax(0,.75fr)').join(' ')+(multi?' minmax(0,1fr)':'')+' minmax(0,.75fr) 11.5rem');
  put(el('people'),b.groups.concat(b.people.some(p=>!b.groups.some(g=>g.id===p.group))?[{id:null,name:'ยังไม่ได้เลือกกลุ่ม'}]:[]).map(g=>{const P=b.people.filter(p=>g.id===null?!b.groups.some(q=>q.id===p.group):p.group===g.id);if(!P.length)return'';
-  return'<h3>'+h(g.name)+' <small>'+P.filter(p=>C.active(p,S.ym)).length+' คน</small></h3>'+P.map((p,i)=>{const on=C.active(p,S.ym),used1=Object.keys(b.months).some(k=>C.hasDuty(b,k,p.id)||(b.months[k].swaps||[]).some(x=>x.p===p.id||x.q===p.id));
+  return'<h3>'+h(g.name)+' <small>'+P.filter(p=>C.active(p,S.ym)).length+' คน</small>'+sameRate(g.id)+'</h3>'+P.map((p,i)=>{const on=C.active(p,S.ym),used1=Object.keys(b.months).some(k=>C.hasDuty(b,k,p.id)||(b.months[k].swaps||[]).some(x=>x.p===p.id||x.q===p.id));
    return'<div class="person'+(on||!p.name?'':' away')+'" data-pid="'+p.id+'">'+F(p,'name','ชื่อ สกุล','<input id="name'+p.id+'" data-k="name" value="'+h(p.name)+'"'+(p.name?'':' class="todo" placeholder="ใส่ชื่อก่อน จึงจะจัดเวรให้"')+'>','nm')+F(p,'pos','ตำแหน่ง','<input id="pos'+p.id+'" data-k="pos" value="'+h(p.pos)+'">','ps')
     +F(p,'group','กลุ่ม','<select id="group'+p.id+'" data-k="group">'+opt(b.groups,p.group,b.groups.some(q=>q.id===p.group)?'':'เลือกกลุ่ม')+'</select>')+F(p,'set','ชุดเบิก','<select id="set'+p.id+'" data-k="set"'+(C.setOf(p,S.ym)?'':' class="todo"')+'>'+opt(b.sets,C.setOf(p,S.ym),'ยังไม่เลือก')+'</select>')
     +used.map(s=>F(p,'r'+SH(b).indexOf(s),'เวร '+s.code+' บาทต่อ'+(s.pay==='hour'?'ชั่วโมง':'วัน'),'<input id="r'+SH(b).indexOf(s)+p.id+'" data-rate="'+h(s.code)+'" inputmode="decimal" class="money" value="'+bahtText(C.rateOf(b,S.ym,p,s.code))+'">')).join('')
@@ -206,44 +217,55 @@ function render(keep){
  const b=B(),sl=el('scroll').scrollLeft;el('bookT').textContent=b.name;el('monT').textContent=C.monthName(S.ym);document.title='จัดตารางเวร '+b.name;
  for(const v of['roster','people','rules','docs'])el('v-'+v).hidden=v!==view;
  notice();
- if(view==='roster'){renderBrush();const i=renderGrid(keep);fit();el('scroll').scrollLeft=sl;const can=renderIssues(i);renderDiff();renderSwaps();renderCal();const any=C.team(b,S.ym).some(p=>C.hasDuty(b,S.ym,p.id)),u=undo.at(-1);el('fill').hidden=!can;el('clear').hidden=el('toLine').hidden=!any;el('solve').textContent=busy?'กำลังจัด':any?'จัดใหม่ทั้งเดือน':'จัดเวรให้';el('solve').className=any?'small':'';el('keep0').hidden=!any||!old();el('keepT').textContent='ข้อมูลเก็บในเบราว์เซอร์ของเครื่องนี้ที่เดียว '+(S.backup?'สำรองล่าสุด '+thaiDate(S.backup)+' เกิน 30 วันแล้ว':'ยังไม่เคยสำรอง')+' ถ้าล้างประวัติเบราว์เซอร์จะหาย';el('undo').disabled=!u;put(el('undo'),'ย้อนกลับ'+(u?'<span class="long"> ('+h(u.name)+')</span>':''));
+ if(view==='roster'){renderBrush();const i=renderGrid(keep);fit();el('scroll').scrollLeft=sl;const can=renderIssues(i);renderDiff();renderSwaps();renderCal();const any=C.team(b,S.ym).some(p=>C.hasDuty(b,S.ym,p.id)),u=undo.at(-1);el('fill').hidden=!can;el('solve').hidden=!C.openDays(b,S.ym).some(d=>C.iso(S.ym,d)>=todayIso())&&!!C.openDays(b,S.ym).length;el('clear').hidden=el('toLine').hidden=!any;el('solve').textContent=busy?'กำลังจัด':any?'จัดใหม่ทั้งเดือน':'จัดเวรให้';el('solve').className=any?'small':'';el('keep0').hidden=!any||!old();el('keepT').textContent='ข้อมูลเก็บในเบราว์เซอร์ของเครื่องนี้ที่เดียว '+(S.backup?'สำรองล่าสุด '+thaiDate(S.backup)+' เกิน 30 วันแล้ว':'ยังไม่เคยสำรอง')+' ถ้าล้างประวัติเบราว์เซอร์จะหาย';el('undo').disabled=!u;put(el('undo'),'<span class="nb">ย้อนกลับ</span>'+(u?'<span class="what"> ('+h(u.ym===S.ym?u.name:C.monthName(u.ym))+')</span>':''));
   el('legend').textContent=any&&!(window.Steps&&Steps.at==='leave')?'ขีดเหลืองใต้ช่อง = แก้เองหรือตรึงไว้ โปรแกรมจะไม่ย้าย\n'+(C.openDays(b,S.ym).length>8?'–':'ไม่ขึ้น')+' = เอาออกเอง โปรแกรมจะไม่ใส่กลับ กด ลบ ซ้ำที่ช่องนั้นถ้าให้จัดได้'+(changed().length?'\nจุดเหลืองมุมช่อง = เพิ่งเปลี่ยน':''):'ลา = ห้ามจัดลงวันนั้น\nขอหยุด = เลี่ยงให้ก่อน จัดลงเมื่อคนไม่พอจริง\nมาได้ = แจ้งว่ามาได้ (วันอาทิตย์จัดเฉพาะคนกลุ่มนี้)'}
  if(view==='people')renderPeople();if(view==='rules')renderRules();if(view==='docs'&&window.Docs)Docs.show();poke()}
+/* คนที่ยังขึ้นเวรแต่ไม่มีชุดเบิก หรือไม่มีอัตราเงิน */
+const lacks=()=>{const b=B(),P=b.people.filter(p=>C.active(p,S.ym)),U=usedShifts(b).filter(s=>s.pay!=='none');return{set:b.sets.length?P.filter(p=>!C.setOf(p,S.ym)).length:0,rate:P.filter(p=>U.some(s=>(!p.only||p.only===s.code)&&C.rateOf(b,S.ym,p,s.code)===null)).length}};
 const old=()=>!S.backup||Date.parse(todayIso())-Date.parse(S.backup)>30*864e5;
 const commit=keep=>{save();render(keep)};
 function go(v){view=v;if(window.Steps)Steps.land(v);tell('');render()}
 
 /* ---------- จัดเวร ---------- */
-const score=(b,ym)=>{const i=C.check(b,ym);return[i.filter(x=>C.BROKEN.includes(x.k)).length,i.filter(x=>x.k==='short').reduce((n,x)=>n+x.need-x.got,0),i.filter(x=>x.k==='off').length]};
-async function solve(mode){
+const score=(b,ym)=>{const i=C.check(b,ym);return[i.filter(x=>C.BROKEN.includes(x.k)).length,i.filter(x=>x.k==='short'&&C.iso(ym,x.d)>=todayIso()).reduce((n,x)=>n+x.need-x.got,0),i.filter(x=>x.k==='off').length]};
+/* เอาเวรที่เกินจำนวนที่ตั้งไว้ของคนนี้ออก เลือกวันที่มีคนว่างมาแทนก่อน วันที่ผ่านแล้วไม่ขยับ */
+function shed(b,ym,m,pid){const p=b.people.find(q=>q.id===pid);let over=C.count(b,ym,pid).all-(+p.max||0);
+ while(over-->0){const L=Object.keys(m.duty[pid]).map(Number).filter(d=>C.iso(ym,d)>=todayIso()).map(d=>{const w=C.why(b,ym,d,m.duty[pid][d],p.group);return{d,s:(w.free?0:w.asked?2:4)+(C.pinned(b,ym,pid,d)?1:0)}}).sort((x,y)=>x.s-y.s||y.d-x.d);if(!L.length)return;delete m.duty[pid][L[0].d];(m.pin[pid]||(m.pin[pid]={}))[L[0].d]=1}}
+/* แตะชื่อในตาราง ตั้งว่าเดือนละไม่เกินกี่เวร (ช่องเดียวกับในขั้น 1) */
+async function capOf(pid){const p=B().people.find(q=>q.id===pid),n=C.count(B(),S.ym,pid).all,v=await ask(C.bare(p.name),'เดือนนี้ขึ้น '+n+' เวร ปีงบนี้ '+C.total(B(),S.ym,pid)+' เวร\nอยากให้ขึ้นเดือนละไม่เกินกี่เวร ใส่เลขข้างล่าง เว้นว่าง = ไม่จำกัด ใช้ทุกเดือนจนกว่าจะแก้','ตกลง',p.max||'');if(v===false)return;
+ const k=whole(v,60);if(k===null)return tell('กรอกเลข 0 ถึง 60 หรือเว้นว่าง');const q=B().people.find(z=>z.id===pid);if((q.max||0)===k)return;snap('ไม่เกินกี่เวร');q.max=k||'';say('');steady(commit);tell(C.bare(q.name)+(k?' ขึ้นเดือนละไม่เกิน '+k+' เวร'+(n>k?' ตอนนี้เกินอยู่ กดปุ่มในรายการเหนือตาราง':''):' ไม่จำกัดจำนวนเวร'),true)}
+async function solve(mode,prep){
  if(busy)return;const b=B(),ym=S.ym;if(!C.openDays(b,ym).length){say('เลือกวันเปิดเวรก่อน');el('calBox').open=true;return render()}
  snap(mode==='fill'?'เติมที่ขาด':'จัดเวร');busy=true;for(const x of['solve','fill','undo','clear'])el(x).disabled=true;el('solve').textContent='กำลังจัด';if(window.Steps)Steps.busy(true);
- const m=C.ensure(b,ym),old=JSON.stringify([m.duty,m.pin]),grid=()=>JSON.stringify(C.team(b,ym).map(p=>Object.entries(m.duty[p.id]||{}))),was=grid(),before=score(b,ym),had=C.team(b,ym).some(p=>C.hasDuty(b,ym,p.id));m.seed=(m.seed||0)+1;
+ const m=C.ensure(b,ym),old=JSON.stringify([m.duty,m.pin]),grid=()=>JSON.stringify(C.team(b,ym).map(p=>Object.entries(m.duty[p.id]||{}))),was=grid(),before=score(b,ym),had=C.team(b,ym).some(p=>C.hasDuty(b,ym,p.id));m.seed=(m.seed||0)+1;if(prep)prep(m);
  try{const P=C.problem(b,ym,{mode,today:todayIso()}),s=Solver.make(P,m.seed+ +ym.replace('-',''));let t=performance.now();
   while(!s.step())if(performance.now()-t>28){el('status').innerHTML='<b>กำลังจัด '+Math.round(s.progress*100)+'%</b>';await new Promise(r=>setTimeout(r));t=performance.now()}
   C.apply(b,ym,P,s.result());const after=score(b,ym),worse=had&&after.some((x,i)=>x>before[i]&&after.slice(0,i).every((y,j)=>y===before[j]));
   if(worse){[m.duty,m.pin]=JSON.parse(old);say('แบบเดิมดีที่สุดแล้ว จึงคงไว้',ym)}else if(mode==='fill'&&after[1]){say(after[1]<before[1]?'เติมได้ '+(before[1]-after[1])+' คน ยังขาดอีก '+after[1]+' คน เพราะคนที่เหลือติดเหตุตามรายการข้างล่าง':'เติมเพิ่มไม่ได้แล้ว คนที่เหลือติดเหตุตามรายการข้างล่าง',ym)}else{const G=b.groups.map(g=>{const n=C.team(b,ym).filter(p=>p.group===g.id).map(p=>C.count(b,ym,p.id).all);if(!n.length)return'';const a=Math.min(...n),z=Math.max(...n);return g.name+'ได้คนละ '+(a===z?a:a+' ถึง '+z)+' เวร'}).filter(Boolean);
    say(G.join('  ')+(had&&mode==='all'&&grid()===was?' (ได้แบบเดิม ไม่มีแบบอื่นที่ดีเท่า)':''),ym)}
-  if(grid()===was)undo.pop();else if(!isSent()){const pre=JSON.parse(old)[0],ref=m.ref,copy=()=>({duty:JSON.parse(JSON.stringify(m.duty))});if(mode==='all'||!ref)m.ref=mode==='all'||!had?copy():{duty:pre};if(had)moved={ym,cur:S.cur,list:C.diff(b,ym,mode==='all'||!ref?pre:ref.duty)}}}
+  if(grid()===was&&!prep)undo.pop();else if(!isSent()){const pre=JSON.parse(old)[0],ref=m.ref,copy=()=>({duty:JSON.parse(JSON.stringify(m.duty))});if(mode==='all'||!ref)m.ref=mode==='all'||!had?copy():{duty:pre};if(had)moved={ym,cur:S.cur,list:C.diff(b,ym,mode==='all'||!ref?pre:ref.duty)}}}
  finally{busy=false;if(window.Steps)Steps.busy(false);for(const x of['solve','fill','clear'])el(x).disabled=false;el('issues').dataset.all='';commit()}}
 /* เอาเวรในวันที่ปิดแล้วออก คืนจำนวนที่เอาออก */
 function dropClosed(){const b=B(),ym=S.ym,m=C.ensure(b,ym);let n=0;for(const p in m.duty)for(const d in m.duty[p])if(!C.openOn(b,ym,+d).includes(m.duty[p][d])){delete m.duty[p][d];n++}for(const p in m.pin)for(const d in m.pin[p])if(!C.openOn(b,ym,+d).length)delete m.pin[p][d];return n}
 function paint(pid,d,v=brush){
- const b=B(),ym=S.ym,name=C.shorts(b)[pid],m=C.ensure(b,ym),D=m.duty[pid]||(m.duty[pid]={}),W=m.wish[pid]||(m.wish[pid]={}),P=m.pin[pid]||(m.pin[pid]={}),had=D[d],old=JSON.stringify([had,W[d],P[d]]),was=JSON.stringify(S.books),who=name+' '+dayName(ym,d);
+ const b=B(),ym=S.ym,name=C.shorts(b)[pid],m=C.ensure(b,ym),D=m.duty[pid]||(m.duty[pid]={}),W=m.wish[pid]||(m.wish[pid]={}),P=m.pin[pid]||(m.pin[pid]={}),had=D[d],old=JSON.stringify([had,W[d],P[d]]),was=JSON.stringify(S.books),who=name+' '+dayName(ym,d),wrong=()=>C.check(b,ym).filter(i=>i.pid===pid&&C.BROKEN.includes(i.k)),key=i=>i.k+i.d+'|'+i.n,before=new Set(wrong().map(key));let can=false;
  /* เอาเวรออกเอง = ตรึงว่าง กดเติมหรือจัดใหม่แล้วคนเดิมไม่กลับมา */
- if(v[0]==='='){const c=v.slice(1);if(had===c){delete D[d];P[d]=1}else if(C.openOn(b,ym,d).includes(c)){D[d]=c;P[d]=1}else return tell(dayName(ym,d)+' ไม่ได้เปิดเวร '+c)}
+ if(v[0]==='='){const c=v.slice(1);if(had===c){delete D[d];P[d]=1}else if(C.openOn(b,ym,d).includes(c)){D[d]=c;P[d]=1;if(C.at(b,ym).rules.sunVol&&C.dow(ym,d)===0&&!W[d]){W[d]='can';can=true}}else return tell(dayName(ym,d)+' ไม่ได้เปิดเวร '+c)}
  else if(v==='pin'){if(P[d])delete P[d];else P[d]=1}
  else if(v==='none'){if(had)P[d]=1;else delete P[d];delete D[d];delete W[d]}
  else if(W[d]===v)delete W[d];else{W[d]=v;if(v!=='can')delete D[d];if(!D[d])delete P[d]}
  if(JSON.stringify([D[d],W[d],P[d]])!==old){moved=null;undo.push({name:who,ym,was});if(undo.length>30)undo.shift()}
- say('');tell(had&&!D[d]?who+' เอาเวร '+had+' ออกแล้ว':'',true);steady(()=>commit([pid,d]))}
+ say('');const err=D[d]&&D[d]!==had?wrong().find(i=>!before.has(key(i))):null;
+ if(err)tell(who+' '+(err.k==='max'?'ขึ้น '+err.n+' เวร เกินที่ตั้งไว้':RULE_TEXT[err.k](err)),true);else if(can)tell(who+' ใส่เวรแล้ว และจดว่า มาได้',true);else tell(had&&!D[d]?who+' เอาเวร '+had+' ออกแล้ว':'',true);steady(()=>commit([pid,d]))}
 function lineText(){const b=B(),ym=S.ym,n=C.shorts(b),used=usedShifts(b),out=['ตารางเวร'+b.name+' '+C.monthName(ym)];
  for(const d of C.openDays(b,ym))for(const c of C.openOn(b,ym,d)){const g=b.groups.map(g=>{const w=C.team(b,ym).filter(p=>p.group===g.id&&C.duty(b,ym,p.id,d)===c).map(p=>n[p.id]);return w.length?g.name+' '+w.join(' '):''}).filter(Boolean);if(g.length){const s=C.shift(b,ym,c);out.push('',C.DAY[C.dow(ym,d)]+' '+d+(used.length>1?' เวร'+s.name:'')+' ('+s.start.replace(':','.')+' ถึง '+s.end.replace(':','.')+' น.)',...g)}}return out.join('\n')}
 async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();return ok}}
 
 /* ข้อความตอบกลับ: หน้าตารางขึ้นในกล่องผล หน้าอื่นไม่มีกล่องนั้น จึงขึ้นล่างจอ */
 const reply=t=>{if(view==='roster'){say(t);render()}else tell(t)};
-async function share(news){const t=news?newsText():lineText(),ok=await copy(t);
+async function share(news){const L=news?[]:pending(B(),S.ym),n0=C.shorts(B());
+ if(L.length&&!await ask('ตารางยังมีเรื่องค้าง '+L.length+' เรื่อง',L.slice(0,6).map(i=>troubleText(i,B(),S.ym,n0)).join('\n')+(L.length>6?'\nและอีก '+(L.length-6)+' เรื่อง':''),'ส่งทั้งที่ยังค้าง'))return;
+ const t=news?newsText():lineText(),ok=await copy(t);
  /* เบราว์เซอร์ในแอปบางตัวไม่ให้คัดลอก แสดงข้อความให้คัดลอกเอง จะได้ไม่ติดอยู่ที่ขั้นนี้ */
  if(!ok&&!await ask('คัดลอกให้ไม่ได้ในเบราว์เซอร์นี้','แตะค้างที่ข้อความข้างล่างเพื่อคัดลอกเอง วางในไลน์แล้วกด ส่งแล้ว\n\n'+t,'ส่งแล้ว'))return;
  markSent(true);save();if(view==='docs')render();reply(ok?'คัดลอกแล้ว วางในไลน์ได้เลย':'จดว่าส่งให้ทีมแล้ว')}
@@ -257,7 +279,12 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
  if(busy)return;
  if(x.p){return brush==='swap'?swapTap(x.p,+x.d):paint(x.p,+x.d)}
  if(t.id==='solve'){if(isSent()&&anyDuty()&&!await ask('จัดใหม่ทั้งเดือน','ตารางเดือนนี้คัดลอกหรือพิมพ์ไปแล้ว จัดใหม่อาจย้ายวันของคนที่รู้เวรแล้ว ถ้าแค่มีคนลา ให้กดยกเลิก แล้วกด เติมเฉพาะที่ขาด','จัดใหม่'))return;return solve('all')}if(t.id==='fill'||'fill'in x)return solve('fill');
- if(t.id==='undo'||t.id==='toastU')return back();
+ if(t.id==='undo'){const u=undo.at(-1);if(u&&u.ym!==ym&&!await ask('ย้อนกลับเรื่องของ '+C.monthName(u.ym),'การกดล่าสุดคือ '+u.name+' ของเดือน '+C.monthName(u.ym)+' ไม่ใช่เดือนที่เปิดอยู่ ย้อนแล้วจะพาไปเดือนนั้น','ย้อนกลับ'))return;return back()}
+ if(t.id==='toastU')return back();
+ if('can'in x){if(window.Steps)Steps.go('leave');brush='can';render();return tell('แตะช่องวันอาทิตย์ของคนที่มาได้ แล้วกด เติมเฉพาะที่ขาด')}
+ if(x.cap)return capOf(x.cap);
+ if(x.over)return solve('fill',m=>shed(b,ym,m,x.over));
+ if('same'in x){const r=lastRate,L=noRate(r.g,r.code);snap('ใส่อัตราเงิน');for(const p of L)C.setRate(b,ym,p,r.code,r.v);commit();return tell('ใส่ '+bahtText(r.v)+' บาท ให้ '+L.length+' คนแล้ว',true)}
  if(t.id==='gapB'){const n=C.gaps(b,ym).length;snap('เติมช่องว่าง');C.fillGaps(b,ym);commit();return tell('เติมแล้ว '+n+' ช่อง',true)}
  if(t.id==='clear'){const n=C.team(b,ym).reduce((s,p)=>s+C.count(b,ym,p.id).all,0);if(!await ask('ล้างเวร '+C.monthName(ym),'เวรที่จัดไว้ '+n+' ช่องจะถูกเอาออก วันลาและวันขอหยุดยังอยู่','ล้างเวร'))return;
   snap('ล้างเวร');const m=C.ensure(B(),ym);m.duty={};m.pin={};m.swaps=[];m.printed={};m.claimed={};if(m.ref&&!m.ref.sent)delete m.ref;say('เอาเวรออกแล้ว วันลาและวันขอหยุดยังอยู่');commit();tell('ล้างเวร '+C.monthName(ym)+' แล้ว',true);return(el('go')||el('solve')).focus()}
@@ -267,7 +294,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
  if(x.shut){const[d,c]=x.shut.split('|');snap('ปิดเวร '+d);C.ensure(b,ym).open[d]=C.openOn(b,ym,+d).filter(o=>o!==c);dropClosed();say('');return commit()}
  if(x.less){const n=C.team(b,ym).filter(p=>{const[d,c,g]=x.less.split('|');return p.group===g&&C.duty(b,ym,p.id,+d)===c}).length;snap('ลดจำนวน');C.ensure(b,ym).need[x.less]=n;say('');return commit()}
  if(x.cal){const d=+x.cal,m=C.ensure(b,ym);snap(calMode==='hol'?'วันหยุด '+d:'วันที่ '+d);if(calMode==='hol')m.hol[d]=C.holiday(b,ym,d)?false:'วันหยุดเพิ่ม';else{const o=C.openOn(b,ym,d);m.open[d]=o.includes(calMode)?o.filter(c=>c!==calMode):[...o,calMode]}
-  const n=dropClosed();say(n?'ปิดเวรแล้ว เอาคนออก '+n+' ช่อง':'');commit();const f=$('[data-cal="'+d+'"]');if(f)f.focus({preventScroll:true});return}
+  const n=dropClosed();say(n?'ปิดเวรแล้ว เอาคนออก '+n+' ช่อง':'');commit();if(calMode!=='hol'&&C.at(b,ym).rules.sunVol&&C.dow(ym,d)===0&&C.openOn(b,ym,d).length)tell('วันอาทิตย์จัดเฉพาะคนที่แจ้งว่ามาได้ กด มาได้ แล้วแตะช่อง '+dayName(ym,d)+' ของคนนั้น');const f=$('[data-cal="'+d+'"]');if(f)f.focus({preventScroll:true});return}
  if(t.id==='addP'){const g=b.groups.at(-1).id,p=C.person({group:g,from:Object.keys(b.months).some(k=>k<ym&&b.people.some(q=>C.hasDuty(b,k,q.id)))?ym:''});snap('เพิ่มคน');b.people.push(p);commit();el('name'+p.id).focus();return}
  if(x.up){snap('เลื่อน');const i=b.people.findIndex(p=>p.id===x.up),g=b.people[i].group;let j=i-1;while(j>=0&&b.people[j].group!==g)j--;if(j>=0)b.people.splice(j,0,b.people.splice(i,1)[0]);commit();const f=$('[data-up="'+x.up+'"]');if(f)(f.disabled?f.nextSibling:f).focus();return}
  if(x.rest){const p=b.people.find(q=>q.id===x.rest);if(!C.active(p,ym)){snap('กลับมาขึ้นเวร');p.to='';p.from=ym;return commit()}
@@ -308,7 +335,7 @@ document.addEventListener('change',e=>{const i=e.target,x=i.dataset,b=B(),ym=S.y
   /* ลบเลขจนว่าง = กลับไปใช้จำนวนปกติของกะ ไม่ใช่ 0 คน */
   snap('จำนวนคน');if(i.value.trim()==='')delete C.ensure(b,ym).need[x.need];else C.ensure(b,ym).need[x.need]=n;i.value=N();say('');return steady(commit)}
  const card=i.closest('[data-pid]');if(card){const p=b.people.find(q=>q.id===card.dataset.pid);
-  if(x.rate){const v=parseBaht(i.value);if(Number.isNaN(v)){const r=C.rateOf(b,ym,p,x.rate);return badInput(i,'กรอกตัวเลข เช่น 300 หรือ 37.50 '+(r===null?'ช่องนี้ยังว่างอยู่':'ตอนนี้ยังใช้ '+bahtText(r)))}badInput(i);C.setRate(b,ym,p,x.rate,v);i.value=bahtText(v);return save()}
+  if(x.rate){const v=parseBaht(i.value);if(Number.isNaN(v)){const r=C.rateOf(b,ym,p,x.rate);return badInput(i,'กรอกตัวเลข เช่น 300 หรือ 37.50 '+(r===null?'ช่องนี้ยังว่างอยู่':'ตอนนี้ยังใช้ '+bahtText(r)))}badInput(i);C.setRate(b,ym,p,x.rate,v);i.value=bahtText(v);lastRate={code:x.rate,v,g:p.group};save();return renderPeople()}
   if(x.k==='max'){const n=whole(i.value,60);if(n===null)return badInput(i,'กรอกเลข 0 ถึง 60 หรือเว้นว่าง');badInput(i);p.max=n||'';return save()}
   if(x.k==='name'||x.k==='pos'){const v=i.value.trim().replace(/\s+/g,' ');if(x.k==='name'&&!v)return badInput(i,'ใส่ชื่อ หรือกดลบแถวนี้');badInput(i);const first=!p.name;p[x.k]=i.value=v;notice();save();return first&&x.k==='name'?render():undefined}
   if(x.k==='set'){C.setSet(b,ym,p,i.value);i.classList.toggle('todo',!i.value);return save()}
@@ -342,7 +369,7 @@ addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const x=JS
 /* สารบัญมีเฉพาะบนเว็บ เปิดจากไฟล์ในเครื่องไม่มีหน้านั้น จึงไม่ขึ้นปุ่ม */
 if(location.protocol.startsWith('http'))el('home').hidden=false;
 addEventListener('resize',fit);
-window.App={book:B,get ym(){return S.ym},save,render,go,sent:()=>markSent(false),ask,state:()=>S,tell,share,backup,old,today:todayIso,changed:()=>changed().length,brush:v=>{brush=v;first=null}};
+window.App={lacks,book:B,get ym(){return S.ym},save,render,go,sent:()=>markSent(false),ask,state:()=>S,tell,share,backup,old,today:todayIso,changed:()=>changed().length,brush:v=>{brush=v;first=null}};
 if(matchMedia('(min-width:1060px)').matches)el('calBox').open=true;
 save();render();
 })();

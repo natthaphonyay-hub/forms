@@ -59,7 +59,9 @@ button.small.quiet{background:none;border-color:var(--line);color:var(--ink);fon
 #swaps{padding:.7rem .95rem;border-radius:var(--r);background:var(--field);border:1px solid var(--soft)}#swaps[hidden]{display:none}#swaps ul{list-style:none;margin:.2rem 0 0;padding:0;line-height:1.6}#swaps small{color:var(--mut);font-size:.875rem;white-space:nowrap}
 .cell.sel{outline:3px solid var(--pin);outline-offset:0;box-shadow:0 0 0 5px var(--s3)}#swapT{margin:.4rem 0 0;font-weight:600}
 #issue{margin-top:1rem;display:grid;gap:.6rem;justify-items:start;padding:.8rem .95rem;border-radius:var(--r);background:var(--field);border:1px solid var(--soft)}#issue p{margin:0}#issue.on{border-color:var(--p)}
-#askP{white-space:pre-line;max-height:55vh;overflow:auto}
+#askP{white-space:pre-line;max-height:55vh;overflow:auto}#askI{margin:-.4rem 0 1.1rem;max-width:8rem}#askI[hidden]{display:none}
+/* แตะชื่อ ตั้งจำนวนเวรสูงสุด */
+#grid .who{all:unset;box-sizing:border-box;cursor:pointer;display:flex;width:100%;min-width:44px;align-items:center;min-height:44px;font:inherit;color:inherit;text-decoration:underline dotted var(--mut) 1px;text-underline-offset:.3em}#grid .who:focus-visible{outline:3px solid var(--p);outline-offset:2px;border-radius:4px}
 /* แถบเลือกก่อนกดช่อง ติดบนจอ จะได้ไม่ต้องเลื่อนกลับไปเปลี่ยน */
 .brushes{position:sticky;top:0;z-index:5;background:var(--sheet);padding:.35rem 0 .45rem;margin-bottom:-.35rem}
 #brush{display:flex;flex-wrap:wrap;gap:.4rem}
@@ -117,7 +119,7 @@ button.small.quiet{background:none;border-color:var(--line);color:var(--ink);fon
 /* ---------- คนและเงิน ---------- */
 .lead{margin:0 0 .9rem}
 #people{margin-bottom:1rem}
-#people h3,.shift h3{margin:0;font-size:1.1rem;font-weight:700;color:var(--p)}#people h3{margin:1.4rem 0 .5rem}#people h3:first-child{margin-top:0}#people h3 small{font-weight:400;font-size:.94rem;color:var(--mut)}
+#people h3,.shift h3{margin:0;font-size:1.1rem;font-weight:700;color:var(--p)}#people h3{margin:1.4rem 0 .5rem;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .8rem;min-height:44px}#people h3:first-child{margin-top:0}#people h3 small{font-weight:400;font-size:.94rem;color:var(--mut)}
 .person{display:grid;gap:.6rem .7rem;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;background:var(--field);border:1px solid var(--soft);border-radius:var(--r);padding:.8rem .9rem;margin-bottom:.6rem}
 .person .nm,.person .ps,.person .pb{grid-column:1/-1}.person label{font-size:.94rem;line-height:1.35}
 .person .pb{display:flex;gap:.4rem}.person.away{background:none;border-style:dashed}.person.away .f{opacity:.65}
@@ -204,7 +206,7 @@ html{scroll-padding-bottom:calc(var(--nb,0px) + 1rem)}body:is(*,:has(.saves)){pa
 
 /* แต่ละขั้นเห็นเฉพาะเครื่องมือของขั้นนั้น · ปุ่มใน .acts กับแถบล่างเรียกคำสั่งเดียวกัน จึงซ่อนตัวที่ซ้ำ */
 #brush label[hidden]{display:none}#sample:not(.lost){display:none}[data-at=send] #sample:not([hidden]),[data-at=claim] #sample:not([hidden]){display:block}
-[data-at] :is(#solve,#fill,#toLine,#clear),#undo:disabled{display:none!important}[data-at=solve].has :is(#solve,#clear){display:flex!important}
+[data-at] :is(#solve,#fill,#toLine,#clear),#undo:disabled{display:none!important}[data-at=solve].has :is(#solve,#clear):not([hidden]){display:flex!important}
 [data-at=leave] :is(#issues,#diff,#swaps,#grid .need,#grid .tot){display:none!important}[data-at=leave]:not(.has) :is(#v-roster .acts,#status:not(.tell)){display:none!important}
 [data-at=solve] :is(#calBox,#swaps),[data-at=during] #calBox{display:none!important}
 [data-at=solve] .board,[data-at=during] .board{grid-template-columns:minmax(0,1fr)}
@@ -215,3 +217,5 @@ html{scroll-padding-bottom:calc(var(--nb,0px) + 1rem)}body:is(*,:has(.saves)){pa
 #sendbox li{display:flex;align-items:center;gap:.5rem 1rem;justify-content:space-between;background:var(--field);border:1px solid var(--soft);border-radius:var(--r);padding:.55rem .55rem .55rem .95rem;line-height:1.45}#sendbox li.ok{border-color:var(--p)}#sendbox span{display:block;color:var(--mut);font-size:.94rem}#sendbox button{flex:none;width:auto;min-width:8.6rem}
 /* ปุ่มใต้ใบอยู่กับใบ ไม่ลอยแข่งกับปุ่มถัดไป */
 .save{position:static;box-shadow:none;border:0;background:none;padding:0;margin-top:1rem}.save>.hint{display:block}
+/* ปุ่มย้อนกลับ: ชื่อเรื่องยาวให้ลงบรรทัดใหม่ทั้งก้อน ไม่หักคำว่า ย้อนกลับ */
+#undo{flex-wrap:wrap;row-gap:0}#undo .nb{white-space:nowrap}

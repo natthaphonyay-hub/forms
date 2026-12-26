@@ -74,8 +74,8 @@
 <details id="more"><summary>ผู้ลงนามและหัวกระดาษ<span id="moreNow"></span></summary>
  <div class="in">
   <div class="g2">
-   <div class="f"><label for="sup">ผู้ควบคุมดูแลและผู้จัดทำ</label><input id="sup"></div><div class="f"><label for="supPos">ตำแหน่งผู้ควบคุมดูแล</label><input id="supPos"></div>
-   <div class="f"><label for="rev">ผู้ตรวจสอบรับรอง</label><input id="rev"></div><div class="f"><label for="revPos">ตำแหน่งผู้ตรวจสอบ</label><input id="revPos"></div>
+   <div class="f"><label for="sup">ผู้ควบคุมดูแลและผู้จัดทำ</label><input id="sup" list="names" autocomplete="off"></div><div class="f"><label for="supPos">ตำแหน่งผู้ควบคุมดูแล</label><input id="supPos"></div>
+   <div class="f"><label for="rev">ผู้ตรวจสอบรับรอง</label><input id="rev" list="names" autocomplete="off"></div><div class="f"><label for="revPos">ตำแหน่งผู้ตรวจสอบ</label><input id="revPos"></div>
    <div class="f"><label for="payer">ผู้จ่ายเงิน</label><input id="payer"><p class="hint">เว้นว่าง = เส้นให้เขียน</p></div><div class="f"><label for="payerPos">ตำแหน่งผู้จ่ายเงิน</label><input id="payerPos"></div>
   </div>
   <div class="f"><label for="dir">ชื่อผู้อำนวยการ</label><input id="dir"></div>
@@ -90,7 +90,8 @@
 </section>
 </main>
 <div id="toast" hidden><span id="toastT" role="status"></span><button type="button" class="small" id="toastU">ย้อนกลับ</button></div>
-<dialog id="ask0"><form method="dialog"><h2 id="askT"></h2><p id="askP"></p><div class="acts"><button value="no" class="small">ยกเลิก</button><button value="yes" id="askY"></button></div></form></dialog>
+<datalist id="names"></datalist>
+<dialog id="ask0"><form method="dialog"><h2 id="askT"></h2><p id="askP"></p><input id="askI" inputmode="numeric" aria-labelledby="askP" hidden><div class="acts"><button value="no" class="small">ยกเลิก</button><button value="yes" id="askY"></button></div></form></dialog>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <script src="core.js"></script>
 <script src="solver.js"></script>

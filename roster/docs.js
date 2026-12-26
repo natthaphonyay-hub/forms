@@ -35,6 +35,8 @@ function grid(C,top,rows){const LHZ=z=>z*1.2,bottom=top+rows.reduce((s,r)=>s+r.h
  return bottom}
 /* ข้อความในช่องตาราง: ย่อให้พอดีบรรทัดเดียว เล็กสุด 9 */
 const one=(t,w,z=13,o={})=>{while(z>9&&width(t,z,o.b)>w-6)z-=.25;if(width(t,z,o.b)>w-5)overflow.add('grid');return{t,z,...o}};
+/* ช่องชื่อกว้างขึ้นตามชื่อที่ยาวสุด ไม่เกิน more ชื่อยาวจะได้ไม่ตัวจิ๋วหรือล้นช่องข้างๆ ชื่อปกติกว้างเท่าเดิม */
+const wide=(T,w,z,more)=>Math.min(w+more,Math.max(w,...T.map(t=>width(t||'',z)+7)));
 const ct=(t,o)=>({t,a:'center',...o});
 /* ช่องลงชื่อ: หน้าที่ ที่เซ็น ชื่อ ตำแหน่ง */
 function signBox(x,y,max,role,name,pos,{lh=18,z=14.5,gap=30}={}){const fitZ=t=>{let q=z;while(q>10&&width(t,q)>max)q-=.25;return q};if(role)ink(role,x,y,{z,a:'center'});y+=role?gap:0;const n='( '+(name||DOT+DOT+DOT)+' )';ink(n,x,y,{z:fitZ(n),a:'center'});for(const p of[].concat(pos||[]).filter(Boolean)){y+=lh;ink(p,x,y,{z:fitZ(p),a:'center'})}return y}
@@ -48,7 +50,7 @@ function rosterPage(full,list,from,pageNo,pages){
  sheet(full,true);const b=BK(),ym=YM(),{m,y:Y,last:D}=mName(),X=421;
  const head='ตารางเวรปฏิบัติงานเจ้าหน้าที่ '+unitName()+' '+HOSP+' อำเภอพนา จังหวัดอำนาจเจริญ';let z=17;while(z>12&&width(head,z,1)>RX-LX)z-=.25;ink(head,X,40,{z,b:1,a:'center'});
  ink('ประจำเดือน '+m+' พ.ศ. '+Y+(pages>1?'  (แผ่นที่ '+pageNo+' จาก '+pages+')':''),X,62,{z:16,b:1,a:'center'});
- const W=[26,120,104],C=[LX];for(const w of W)C.push(C.at(-1)+w);const dw=(RX-78-C.at(-1))/D;for(let d=1;d<=D;d++)C.push(C.at(-1)+dw);C.push(RX);
+ const W=[26,wide(crew().map(p=>p.name),120,13,50),wide(crew().map(p=>p.pos),104,13,20)],C=[LX];for(const w of W)C.push(C.at(-1)+w);const dw=(RX-78-C.at(-1))/D;for(let d=1;d<=D;d++)C.push(C.at(-1)+dw);C.push(RX);
  const V=t=>ct(t,{v:'r',vh:36,b:1}),v={v:'c'},rh=list.length>16?17:19;
  const rows=[{h:18,c:[V(['ลำดับ']),V('ชื่อ - สกุล'),V('ตำแหน่ง'),ct('วันที่',{s:D,b:1}),V(['หมายเหตุ','(OT)'])]},{h:18,c:[v,v,v,...Array.from({length:D},(_,i)=>ct(i+1,{z:11.5,b:1,f:shade(i+1)})),v]}];
  list.forEach((p,i)=>{const n=Core.count(b,ym,p.id),k=Core.at(b,ym).shifts.filter(s=>n[s.code]).map(s=>s.code+' = '+n[s.code]).join('  ');rows.push({h:rh,c:[ct(from+i),one(p.name,W[1],13),one(p.pos,W[2],13),...Array.from({length:D},(_,j)=>ct(Core.duty(b,ym,p.id,j+1),{z:12.5,b:1,f:shade(j+1)})),one(k,78,12.5,{a:'center'})]})});
@@ -58,7 +60,8 @@ function rosterPage(full,list,from,pageNo,pages){
  return y}
 
 /* ---------- 2 บันทึกขออนุมัติ และคำสั่ง (แนวตั้ง) ---------- */
-const nameRow=(p,i,y,z,n)=>{const x=MT+(n>9?25:18);ink((i+1)+'.',MT,y,{z});let q=z;while(q>11&&width(p.name,q)>MT+170-x)q-=.25;ink(p.name,x,y,{z:q});ink('ตำแหน่ง',MT+176,y,{z});q=z;while(q>11&&width(p.pos,q)>MR-MT-222)q-=.25;ink(p.pos,MT+220,y,{z:q})};
+/* คอลัมน์ตำแหน่งขยับขวาตามชื่อที่ยาวสุด เท่าที่ตำแหน่งยาวสุดยังพอดีหน้า */
+const nameRow=(p,i,y,z,P)=>{const x=MT+(P.length>9?25:18),long=k=>Math.max(...P.map(p=>width(p[k],z))),col=Math.max(176,Math.min(x-MT+long('name')+8,MR-MT-46-long('pos')));ink((i+1)+'.',MT,y,{z});let q=z;while(q>11&&width(p.name,q)>MT+col-6-x)q-=.25;ink(p.name,x,y,{z:q});ink('ตำแหน่ง',MT+col,y,{z});q=z;while(q>11&&width(p.pos,q)>MR-MT-col-46)q-=.25;ink(p.pos,MT+col+44,y,{z:q})};
 /* รายชื่อยาวแล้วล้นหน้า: บีบระยะบรรทัดลงทีละนิดจนจบใน 1 หน้า */
 function squeeze(full,body,max=806){for(let lh=LH;;lh-=.6){if(REC)REC.length=0;sheet(full);const y=body(lh);if(y<=max)return y;if(lh<14.6){overflow.add('page');return y}}}
 const purpose='เพื่อสามารถผลิตยาสมุนไพรได้เพียงพอต่อความต้องการใช้ของผู้ใช้ยาสมุนไพร และภาระงานอื่นที่ไม่สามารถดำเนินการแล้วเสร็จในเวลาราชการได้';
@@ -68,17 +71,18 @@ function askPage(full){const P=orderCrew(),{m,y:Y}=mName();return squeeze(full,l
  let y=memoHead({office:sv('office')?sv('office')+' '+HOSP+' อำเภอพนา จังหวัดอำนาจเจริญ':'',no:bookNo('askNo'),date:thai(el('askDate').value),subject:'ขออนุมัติปฏิบัติงานนอกเวลาราชการ'});
  y=para(['ด้วย '+unitName()+' ',[HOSP+' '],'มีความประสงค์จะขอปฏิบัติงานนอกเวลาราชการและในวันหยุดราชการ '+purpose],y,lh)+1.5;
  y=para(['ในการนี้ เพื่อให้การปฏิบัติงานบังเกิดผลดีแก่ทางราชการ '+unitName()+' ',[HOSP+' '],'จึงขอปฏิบัติงานนอกเวลาราชการ ',['ประจำเดือน '+m+' พ.ศ. '+Y+' '],['จำนวน '+P.length+' ราย '],'ดังรายชื่อต่อไปนี้'],y,lh)+1.5;
- const z=lh<17?14.5:16;P.forEach((p,i)=>{nameRow(p,i,y,z,P.length);y+=lh*.96});
+ const z=lh<17?14.5:16;P.forEach((p,i)=>{nameRow(p,i,y,z,P);y+=lh*.96});
  y=para(supText(),y+2,lh)+1.5;y=para(['จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติ'],y,lh)+lh*2;
  y=signBox(425,y,226,'',sv('sup'),sv('supPos'),{lh,z:16})+lh*1.6;
  ink('เรียน ผู้อำนวยการโรงพยาบาลพนา',ML,y);ink('- เพื่อโปรดพิจารณาอนุมัติ',ML+20,y+lh);ink('อนุมัติ',425,y+lh,{a:'center'});
  const s=y+lh*3.4;signBox(195,s,216,'',sv('rev'),sv('revPos'),{lh,z:16});return signBox(425,s,232,'',sv('dir'),[sv('dir1'),sv('dir2')],{lh,z:16})})}
 function orderPage(full){const P=orderCrew(),{m,y:Y,last}=mName();return squeeze(full,lh=>{
- const w=64,H=70;note({k:'pic',x:297.6-w/2,y:44,w,h:H});if(GARUDA.complete&&GARUDA.naturalWidth)g.drawImage(GARUDA,297.6-w/2,44,w,H);
+ const w=64,H=70,gx=311.7-w/2; /* ครุฑแนวเดียวกับชื่อคำสั่ง (กลางระหว่างขอบซ้ายขวา ไม่ใช่กลางกระดาษ) ตามคำสั่ง รพ. จริง */
+ note({k:'pic',x:gx,y:44,w,h:H});if(GARUDA.complete&&GARUDA.naturalWidth)g.drawImage(GARUDA,gx,44,w,H);
  ink('คำสั่งโรงพยาบาลพนา',311.7,142,{b:1,z:18,a:'center'});ink('ที่ '+orderText(),311.7,163,{a:'center'});ink('เรื่อง ให้เจ้าหน้าที่ขึ้นปฏิบัติงานนอกเวลาราชการ และในวันหยุดราชการ',311.7,184,{a:'center',b:1});ink('---------------------------------',311.7,201,{a:'center'});
  let y=para([purpose+' ตลอดจนเพื่อให้การปฏิบัติงานบังเกิดผลดีแก่ทางราชการ และผลิตผลิตภัณฑ์ยาสมุนไพรดังกล่าวเป็นไปอย่างต่อเนื่องและมีประสิทธิภาพ ดังนั้น จึงให้เจ้าหน้าที่ขึ้นปฏิบัติงานนอกเวลาราชการ ',['ตั้งแต่วันที่ 1 ถึงวันที่ '+last+' '],[m+' พ.ศ. '+Y+' '],...supText(),' และขอให้ปฏิบัติหน้าที่ด้วยความเป็นระเบียบเรียบร้อย อย่าให้เกิดผลเสียหายแก่ทางราชการได้ หากมีปัญหาเกิดขึ้น ขอให้รายงานผู้บังคับบัญชาตามลำดับขั้นทราบ'],224,lh)+1.5;
  y=para(['รายนามเจ้าหน้าที่ที่ขอขึ้นปฏิบัติงานนอกเวลาราชการ และในวันหยุดราชการ มีดังต่อไปนี้'],y,lh)+1.5;
- const z=lh<17?14.5:16;P.forEach((p,i)=>{nameRow(p,i,y,z,P.length);y+=lh*.96});y+=lh*.6;
+ const z=lh<17?14.5:16;P.forEach((p,i)=>{nameRow(p,i,y,z,P);y+=lh*.96});y+=lh*.6;
  ink('ทั้งนี้ ตั้งแต่วันที่ 1 '+m+' พ.ศ. '+Y+' เป็นต้นไป',MT,y);y+=lh*1.6;ink('สั่ง ณ วันที่ '+(thai(el('orderDate').value)||DOT+DOT+DOT),MT+70,y);
  return signBox(388,y+lh*3,260,'',sv('dir'),[sv('dir1'),sv('dir2')],{lh,z:16})})}
 
@@ -88,7 +92,7 @@ function signRows(){const b=BK(),ym=YM(),P=crew(),o=[];for(let d=1;d<=Core.daysI
 function signPages(){const N=25,o=[[]];for(const day of signRows()){if(o.at(-1).length+day.length>N&&o.at(-1).length&&day.length<=N)o.push([]);for(const r of day){if(o.at(-1).length>=N)o.push([]);o.at(-1).push(r)}}return o}
 function signPage(full,rows,no,pages){sheet(full);const b=BK(),t=el('clock').checked,[Y,M]=YM().split('-').map(Number);
  const h1='บัญชีลงเวลาปฏิบัติราชการของ '+unitName();let z=18;while(z>12&&width(h1,z,1)>510)z-=.25;ink(h1,297.6,46,{z,b:1,a:'center'});ink(HOSP+' อำเภอพนา จังหวัดอำนาจเจริญ',297.6,67,{a:'center'});ink('ปฏิบัติงานนอกเวลาราชการ ประจำเดือน '+mName().m+' พ.ศ. '+mName().y+(pages>1?'  (แผ่นที่ '+no+' จาก '+pages+')':''),297.6,87,{a:'center'});
- const W=[30,66,134,74,48,74,48,40],C=[(595.28-514)/2];W.forEach(w=>C.push(C.at(-1)+w));const R0=[{h:26,c:['ลำดับ','วัน เดือน ปี','ชื่อ - สกุล','ลายมือชื่อ','เวลามา','ลายมือชื่อ','เวลากลับ',['หมาย','เหตุ']].map(x=>ct(x,{b:1,z:Array.isArray(x)?11:13.5}))}];
+ const W=[30,66,wide(crew().map(p=>p.name),134,13.5,30),74,48,74,48,40],C=[(595.28-W.reduce((a,b)=>a+b))/2];W.forEach(w=>C.push(C.at(-1)+w));const R0=[{h:26,c:['ลำดับ','วัน เดือน ปี','ชื่อ - สกุล','ลายมือชื่อ','เวลามา','ลายมือชื่อ','เวลากลับ',['หมาย','เหตุ']].map(x=>ct(x,{b:1,z:Array.isArray(x)?11:13.5}))}];
  let k=0;rows.forEach((r,i)=>{const first=!i||rows[i-1].d!==r.d;k=first?1:k+1;R0.push({h:26.4,c:[ct(k),ct(first?r.d+'/'+M+'/'+(Y+543):''),one(r.p.name,W[2],13.5),{},ct(t?clockT(r.s.start)+' น.':'',{z:12.5}),{},ct(t?clockT(r.s.end)+' น.':'',{z:12.5}),{}]})});
  return grid(C,100,R0)}
 
@@ -98,9 +102,9 @@ function payPages(){const N=14,o=[[]],R=PAY().rows;for(let i=0;i<R.length;){let 
 function payPage(full,rows,no,pages,before,from){
  sheet(full,true);const{m,y:Y,last:D}=mName(),X=421,A=PAY(),blankAll=A.missing.length>0,lastPage=no===pages;
  ink('หลักฐานการจ่ายเงินค่าตอบแทนในการปฏิบัติงานนอกเวลาราชการ',X,36,{z:17,b:1,a:'center'});ink('ชื่อส่วนราชการ '+HOSP+' อำเภอพนา จังหวัดอำนาจเจริญ  ประจำเดือน '+m+' พ.ศ. '+Y+(pages>1?'  (แผ่นที่ '+no+' จาก '+pages+')':''),X,57,{z:15,a:'center'});
- const W=[20,108,44],E=[28,50,52,48,62],C=[LX];for(const w of W)C.push(C.at(-1)+w);const rest=E.reduce((a,b)=>a+b),dw=(RX-rest-C.at(-1))/D;for(let d=1;d<=D;d++)C.push(C.at(-1)+dw);for(const w of E)C.push(C.at(-1)+w);
+ const W=[20,wide(A.rows.map(r=>r.name),108,13,40),44],E=[28,50,52,48,62],C=[LX];for(const w of W)C.push(C.at(-1)+w);const rest=E.reduce((a,b)=>a+b),dw=(RX-rest-C.at(-1))/D;for(let d=1;d<=D;d++)C.push(C.at(-1)+dw);for(const w of E)C.push(C.at(-1)+w);
  const V=(t,z=12)=>ct(t,{v:'r',vh:50,z,b:1}),v={v:'c'},order='ตามคำสั่ง'+HOSP+' ที่ '+orderText()+'  ลงวันที่ '+(thai(el('orderDate').value)||DOT+DOT);
- const R0=[{h:17,c:[V('ที่'),V('ชื่อ - สกุล',13),V(['อัตรา','ค่าตอบแทน'],11),one('วันที่ปฏิบัติงานนอกเวลาราชการ '+unitName(),dw*D,13,{a:'center',s:D,b:1}),V('รวม'),V(['จำนวนเงิน','(บาท)'],11.5),V('รวมต่อคน',11.5),V(['ว/ด/ป','ที่รับเงิน'],11.5),V(['ลายมือชื่อ','ผู้รับเงิน'],12)]},{h:16.5,c:[v,v,v,one(order,dw*D,13,{a:'center',s:D}),v,v,v,v,v]},{h:16.5,c:[v,v,v,...Array.from({length:D},(_,i)=>ct(i+1,{z:10.5,b:1,f:shade(i+1)})),v,v,v,v,v]}];
+ const R0=[{h:17,c:[V('ที่'),V('ชื่อ - สกุล',13),V(['อัตรา','ค่าตอบแทน'],11),one('วันที่ปฏิบัติงานนอกเวลาราชการ '+unitName(),dw*D,13,{a:'center',s:D,b:1}),V('รวม'),V(['จำนวนเงิน','(บาท)'],11.5),V('รวมต่อคน',11.5),V(['ว/ด/ป','ที่รับเงิน'],11.5),V(['ลายมือชื่อ','ผู้รับเงิน'],12)]},{h:16.5,c:[v,v,v,one(order,dw*D,13,{a:'center',s:D}),v,v,v,v,v]},{h:16.5,c:[v,v,v,...Array.from({length:D},(_,i)=>ct(i+1,{z:dw<11.6?9:10.5,b:1,f:shade(i+1)})),v,v,v,v,v]}];
  const H=19;let n=from;if(before)R0.push({h:H,c:[{t:'ยอดยกมา',s:3,a:'right',b:1},...Array.from({length:D},()=>({})),{},{},ct(blankAll?'':kbt(before),{a:'right',b:1}),{},{}]});
  rows.forEach((r,i)=>{const first=!i||rows[i-1].pid!==r.pid,cnt=rows.filter(q=>q.pid===r.pid).length,mg=t=>first?{...t,...(cnt>1?{v:'r',vh:H*cnt}:{})}:v,miss=r.rate===null;if(first)n++;
   R0.push({h:H,c:[mg(ct(n)),mg(one(r.name,W[1],13)),ct(miss?'':kbt(r.rate),{z:12.5}),...Array.from({length:D},(_,j)=>ct(r.days.includes(j+1)?+r.each.toFixed(2):'',{z:11.5,f:shade(j+1)})),ct(+r.qty.toFixed(2),{z:12.5}),ct(miss?'':kbt(r.amount),{a:'right',z:12.5}),mg(ct(A.missing.includes(r.pid)?'':kbt(A.per[r.pid]),{a:'right',z:12.5})),mg({}),mg({})]})});
@@ -144,9 +148,10 @@ function docWarnings(){const b=BK(),ym=YM(),n=Core.shorts(b),W=[],all=Core.team(
   if(has('ask')&&G.missing.length)W.push(G.missing.map(x=>x.name).join(', ')+' มีชื่อในคำสั่ง แต่ไม่มีเวรเดือนนี้แล้ว');if(G.renamed.length)W.push('ชื่อหรือตำแหน่งของ '+who(G.renamed)+' ไม่ตรงกับในคำสั่งที่ออกแล้ว');
   /* ใบที่รับรองว่ามาทำงานจริง พิมพ์ก่อนถึงวันเวรไม่ได้ · บัญชีลงเวลาแบบเว้นให้เขียนเอง พิมพ์เตรียมไว้ได้ */
   if(has('pay','claim')||has('sign')&&el('clock').checked){const t=iso0(),D=[...new Set(crew().flatMap(p=>dutyDays(p.id)))].filter(x=>Core.iso(ym,x)>=t).sort((a,z)=>a-z),z=D.at(-1);if(D.length)W.push('อย่าเพิ่งพิมพ์ไปเซ็น ยังเหลือเวรอีก '+D.length+' วัน วันสุดท้าย '+Core.DAY[Core.dow(ym,z)]+'ที่ '+z+' '+Core.monthName(ym)+' ใบนี้รับรองว่ามาทำงานจริงแล้ว')}
+  if(has('sign','pay','claim')){const D=[...new Set(Core.nobody(b,ym,iso0()).map(x=>x.d))];if(D.length)W.push(['วันที่ '+D.join(', ')+' ผ่านแล้ว แต่ยังไม่มีชื่อคนที่มา ใบนี้จึงไม่มีวันนั้น','roster','ไปแก้ตารางเวร'])}
   if(has('pay','claim')){const m=PAY().missing;if(m.length)W.push(['ยังไม่ได้ใส่อัตราเงินของ '+(m.length>6?m.length+' คน':who(m))+' ใบจึงเว้นยอดเงินไว้','people','ไปขั้น 1 ใส่อัตราเงิน'])}
   /* เวรทับวันลาและเวรในวันที่ปิด เตือนทุกใบ เพราะใบลงเวลากับใบจ่ายเงินนับเวรนั้นด้วย เรื่องอื่นเตือนเฉพาะใบก่อนเริ่มเดือน */
-  const k=Core.check(b,ym).filter(x=>['leave','closed'].includes(x.k)||has('roster','ask')&&(Core.BROKEN.includes(x.k)||x.k==='empty'||x.k==='short'&&!Core.done(b,ym,x.d,iso0())));if(k.length)W.push(['ตารางเดือนนี้ยังมีเรื่องค้าง '+k.length+' เรื่อง','roster','ไปแก้ตารางเวร'])}
+  const k=Core.check(b,ym).filter(x=>['leave','closed'].includes(x.k)||has('roster','ask')&&(Core.BROKEN.includes(x.k)||['empty','short'].includes(x.k)&&Core.iso(ym,x.d)>=iso0()));if(k.length)W.push(['ตารางเดือนนี้ยังมีเรื่องค้าง '+k.length+' เรื่อง','roster','ไปแก้ตารางเวร'])}
  if(['sup','rev','dir'].some(k=>has(...(k==='dir'?['roster','ask','claim']:['roster','ask','pay','claim']))&&Core.fake(val(k))))W.push('ผู้ลงนามยังเป็นชื่อสมมติ ใส่ชื่อจริงที่ ผู้ลงนามและหัวกระดาษ');
  return W}
 function sync(){const need=x=>has(...x.dataset.for.split(' '));let any=false;for(const x of document.querySelectorAll('[data-for]')){x.hidden=!need(x);any=any||!x.hidden}el('nums').hidden=!any;el('clockF').hidden=!has('sign');
@@ -179,10 +184,13 @@ const iso0=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth(
 function load(){const s={...store()},A=shared();for(const k in A)if(!s[k]&&A[k])s[k]=A[k];const sg=BK().sign||(BK().sign={});for(const k of FIELD)el(k).value=s[k]!==undefined?s[k]:k==='askDate'&&iso0().slice(0,7)<YM()||k==='claimDate'&&iso0().slice(0,7)>YM()?iso0():'';for(const k of SIGN)el(k).value=sg[k]!==undefined?sg[k]:SIGN0[k]||''}
 /* ปี 2 หลัก (70 = พ.ศ. 2570) แปลงเมื่อออกจากช่อง ไม่แปลงระหว่างพิมพ์ เพราะปี 4 หลักก็ผ่านช่วง 2 หลัก */
 form.addEventListener('focusout',e=>{const t=e.target,y=t.type==='date'?+t.value.slice(0,4):0;if(y>0&&y<100){t.value=String(1957+y)+t.value.slice(4);t.dispatchEvent(new Event('input',{bubbles:true}))}});
-form.addEventListener('input',e=>{const t=e.target;if(t.name==='doc'){cur=1}else if(t.name==='set'){cur=1;load()}else if(FIELD.includes(t.id)){store()[t.id]=t.value;App.save()}else if(SIGN.includes(t.id)){BK().sign[t.id]=t.value;App.save()}el('msg').textContent='';sync();redraw()});
+form.addEventListener('input',e=>{const t=e.target;if(t.name==='doc'){cur=1}else if(t.name==='set'){cur=1;load()}else if(FIELD.includes(t.id)){store()[t.id]=t.value;App.save()}else if(SIGN.includes(t.id)){BK().sign[t.id]=t.value;
+ /* เลือกชื่อจากรายชื่อ ใส่ตำแหน่งให้ด้วย */
+ const p=['sup','rev'].includes(t.id)&&BK().people.find(p=>p.name===t.value.trim());if(p&&p.pos)BK().sign[t.id+'Pos']=el(t.id+'Pos').value=p.pos;App.save()}el('msg').textContent='';sync();redraw()});
 const turn=d=>{cur+=d;flip();draw()};el('prev').addEventListener('click',()=>turn(-1));el('next').addEventListener('click',()=>turn(1));
 const fakeSigners=()=>['sup','rev','dir'].filter(k=>Core.fake(val(k)));
 const Docs={fakeSigners,show(){const b=BK(),was=SET(),fac=b.kind==='factory';for(const v of['ask','claim','pre','post']){const i=document.querySelector('[name=doc][value='+v+']');i.closest('label').hidden=!fac;if(!fac&&i.checked)document.querySelector('[name=doc][value=roster]').checked=true}
  const sets=[{id:'',name:'ทุกคน'},...(b.sets.length>1?b.sets:[])];el('sets').innerHTML=sets.map((s,i)=>'<label><input type="radio" name="set" value="'+esc(s.id)+'"'+((sets.some(x=>x.id===was)?s.id===was:!i)?' checked':'')+'>'+esc(s.name)+'</label>').join('');
+ el('names').replaceChildren(...b.people.filter(p=>p.name&&!Core.fake(p.name)).map(p=>new Option('',p.name)));
  cur=1;load();sync();draw()}};
 window.Docs=Docs;boot();if(!el('v-docs').hidden)Docs.show();
