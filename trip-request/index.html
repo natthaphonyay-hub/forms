@@ -139,7 +139,7 @@ function draw(full){
  sheet(full);const unit=unitName(),off=val('office')||unit,self=el('self').checked,role=val('headrole')||'หัวหน้า'+(unit||'กลุ่มงาน'+D),P=purpose();
  let y=memoHead({office:off?off+' โรงพยาบาลพนา อำเภอพนา จังหวัดอำนาจเจริญ':'',no:val('noPrefix')?val('noPrefix')+'/'+val('no'):val('no'),date:thai(el('date').value),subject:'ขออนุมัติเดินทางไปราชการ'+(P?'เพื่อ'+P:''),subjectId:'topic'});
  const why=val('why'),letter=val('let'),M=mates(),n=M.length+1,go=el('go').value,back=el('back').value,by=el('by').value,k=pay(),C=costs();
- y=para(['ด้วยข้าพเจ้า ',{t:(val('fullname')||D)+' '},'ตำแหน่ง',{t:(val('position')||D)+' '},'ปฏิบัติงานที่'+(unit||'กลุ่มงาน'+D)+' โรงพยาบาลพนา มีความประสงค์ขออนุมัติเดินทางไปราชการเพื่อ'+(P||D+D)+' ',range(el('from').value,el('to').value)||'ระหว่างวันที่ '+D,' ณ '+(val('place')||D)+' '+where(),val('org')?' จัดโดย'+val('org'):'',letter?' ตามหนังสือที่ ':'',letter?[letter]:'',letter?(el('letD').value?' ลงวันที่ '+thai(el('letD').value):''):'',why?' '+(why.startsWith('ทั้งนี้')?'':'ทั้งนี้ ')+why:''].filter(Boolean),y)+1.8;
+ y=para(['ด้วย ',{t:(val('fullname')||D)+' '},'ตำแหน่ง',{t:(val('position')||D)+' '},'ปฏิบัติงานที่'+(unit||'กลุ่มงาน'+D)+' โรงพยาบาลพนา มีความประสงค์ขออนุมัติเดินทางไปราชการเพื่อ'+(P||D+D)+' ',range(el('from').value,el('to').value)||'ระหว่างวันที่ '+D,' ณ '+(val('place')||D)+' '+where(),val('org')?' จัดโดย'+val('org'):'',letter?' ตามหนังสือที่ ':'',letter?[letter]:'',letter?(el('letD').value?' ลงวันที่ '+thai(el('letD').value):''):'',why?' '+(why.startsWith('ทั้งนี้')?'':'ทั้งนี้ ')+why:''].filter(Boolean),y)+1.8;
  const car=by==='พาหนะส่วนตัว',veh=val('veh');
  y=para(['ในการนี้ จึงขออนุมัติเดินทางไปราชการ',range(go,back)||'ระหว่างวันที่ '+D,nDays(go,back)?' รวม '+nDays(go,back)+' วัน':'',...(M.length?[' พร้อมด้วย',...M.flatMap((i,j)=>[(j?j===M.length-1?' และ':' ':''),{t:val('m'+i+'n')+' '},{t:'ตำแหน่ง'+(val('m'+i+'p')||D)}]),' รวม '+n+' คน']:[]),
   [' เดินทางโดย'+(by==='-'?veh||D:by||D)],(car?' หมายเลขทะเบียน '+(veh||D)+' ตลอดเส้นทาง':''),
@@ -191,7 +191,7 @@ function fromPlan(p,r,put){
  const has=k=>r.rows.some(x=>k.includes(x.k)&&x.sum>0),want={'ค่าเบี้ยเลี้ยง':has(['al']),'ค่าที่พัก':has(['lod']),'ค่าพาหนะ':has(['tr','taxi']),'ค่าลงทะเบียน':has(['fee']),'ค่าใช้จ่ายอื่นที่จำเป็น':has(['ot'])};
  document.querySelector('[name=pay][value="0"]').checked=true;for(const x of document.querySelectorAll('[name=cost]'))x.checked=want[x.value];
  const a=r.span.before,b=r.span.after,day=(x,y)=>x>=y?'วันที่ '+thai(x):'วันที่ '+thai(x)+' ถึง '+thai(y),add=TravelDays;
- if(!a&&!b)return'';put('why','ทั้งนี้ ข้าพเจ้าได้รับอนุมัติให้'+p.leaveK+(a?'ก่อนเริ่มปฏิบัติราชการ '+day(p.go,add(p.from,-1)):'')+(a&&b?' และ':'')+(b?'หลังเสร็จสิ้นการปฏิบัติราชการ '+day(add(p.to,1),p.back):'')+' จึงขออนุมัติช่วงเวลาดังกล่าวรวมในการเดินทางครั้งนี้ด้วย');
+ if(!a&&!b)return'';put('why','ทั้งนี้ ได้รับอนุมัติให้'+p.leaveK+(a?'ก่อนเริ่มปฏิบัติราชการ '+day(p.go,add(p.from,-1)):'')+(a&&b?' และ':'')+(b?'หลังเสร็จสิ้นการปฏิบัติราชการ '+day(add(p.to,1),p.back):'')+' จึงขออนุมัติช่วงเวลาดังกล่าวรวมในการเดินทางครั้งนี้ด้วย');
  return'ใบลาต้องได้รับอนุมัติก่อนเสนอบันทึกนี้ และแก้วันที่ลาให้ตรงกับใบลา'}
 const TravelDays=(s,n)=>new Date(Date.parse(s+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
 boot();el('self').checked=el('selfKeep').value==='1';moreNow();sync();draw();
